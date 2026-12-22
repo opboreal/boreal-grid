@@ -1,0 +1,10 @@
+{
+  "notFound": {
+    "title": "Page not found",
+    "message": "This page does not exist."
+  },
+  "serverError": {
+    "title": "Server Error"
+  },
+  "internal": "An internal error occurred. Please try again or check the console for details."
+}

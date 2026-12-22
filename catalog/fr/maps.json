@@ -1,0 +1,353 @@
+{
+  "spec_version": "2026-12-15",
+  "collections": [
+    {
+      "name": "Canada atlantique",
+      "slug": "atlantic",
+      "description": "Cartes topographiques hors ligne : Terre-Neuve-et-Labrador, Nouvelle-Écosse, Nouveau-Brunswick, Île-du-Prince-Édouard.",
+      "icon": "IconMap",
+      "language": "fr",
+      "resources": [
+        {
+          "id": "ca-nl",
+          "version": "2026-12",
+          "title": "Terre-Neuve-et-Labrador",
+          "description": "Carte topographique : Terre-Neuve-et-Labrador. Routes, sentiers, plans d'eau, courbes de niveau et noms de lieux.",
+          "url": "https://content.opboreal.ca/maps/ca-nl_2026-12.pmtiles",
+          "license": {
+            "id": "ODbL-1.0 AND OGL-Canada-2.0",
+            "name": "Open Database License 1.0 (OpenStreetMap) and Open Government Licence – Canada 2.0 (NRCan CanVec and Canadian Geographical Names)",
+            "url": "https://www.openstreetmap.org/copyright/en.html",
+            "commercial_use": true,
+            "attribution": "© Contributeurs d'OpenStreetMap (ODbL). Contient des informations visées par la Licence du gouvernement ouvert – Canada.",
+            "conditions": "Partage dans les mêmes conditions pour les données OpenStreetMap modifiées. La licence du gouvernement ouvert exclut les logos et symboles officiels."
+          },
+          "boreal": {
+            "status": "to-build",
+            "licence_checked": "verified 2026-12-14",
+            "bundle": "kit",
+            "notes": "À produire : aucun fichier n'existe encore, et l'adresse de téléchargement est provisoire tant que l'hébergement n'est pas décidé. Produire à partir d'OpenStreetMap (fond Protomaps), des courbes de niveau et de l'hydrographie de CanVec (RNCan), avec les Noms géographiques du Canada pour la recherche."
+          }
+        },
+        {
+          "id": "ca-ns",
+          "version": "2026-12",
+          "title": "Nouvelle-Écosse",
+          "description": "Carte topographique : Nouvelle-Écosse. Routes, sentiers, plans d'eau, courbes de niveau et noms de lieux.",
+          "url": "https://content.opboreal.ca/maps/ca-ns_2026-12.pmtiles",
+          "license": {
+            "id": "ODbL-1.0 AND OGL-Canada-2.0",
+            "name": "Open Database License 1.0 (OpenStreetMap) and Open Government Licence – Canada 2.0 (NRCan CanVec and Canadian Geographical Names)",
+            "url": "https://www.openstreetmap.org/copyright/en.html",
+            "commercial_use": true,
+            "attribution": "© Contributeurs d'OpenStreetMap (ODbL). Contient des informations visées par la Licence du gouvernement ouvert – Canada.",
+            "conditions": "Partage dans les mêmes conditions pour les données OpenStreetMap modifiées. La licence du gouvernement ouvert exclut les logos et symboles officiels."
+          },
+          "boreal": {
+            "status": "to-build",
+            "licence_checked": "verified 2026-12-14",
+            "bundle": "kit",
+            "notes": "À produire : aucun fichier n'existe encore, et l'adresse de téléchargement est provisoire tant que l'hébergement n'est pas décidé. Produire à partir d'OpenStreetMap (fond Protomaps), des courbes de niveau et de l'hydrographie de CanVec (RNCan), avec les Noms géographiques du Canada pour la recherche."
+          }
+        },
+        {
+          "id": "ca-nb",
+          "version": "2026-12",
+          "title": "Nouveau-Brunswick",
+          "description": "Carte topographique : Nouveau-Brunswick. Routes, sentiers, plans d'eau, courbes de niveau et noms de lieux.",
+          "url": "https://content.opboreal.ca/maps/ca-nb_2026-12.pmtiles",
+          "license": {
+            "id": "ODbL-1.0 AND OGL-Canada-2.0",
+            "name": "Open Database License 1.0 (OpenStreetMap) and Open Government Licence – Canada 2.0 (NRCan CanVec and Canadian Geographical Names)",
+            "url": "https://www.openstreetmap.org/copyright/en.html",
+            "commercial_use": true,
+            "attribution": "© Contributeurs d'OpenStreetMap (ODbL). Contient des informations visées par la Licence du gouvernement ouvert – Canada.",
+            "conditions": "Partage dans les mêmes conditions pour les données OpenStreetMap modifiées. La licence du gouvernement ouvert exclut les logos et symboles officiels."
+          },
+          "boreal": {
+            "status": "to-build",
+            "licence_checked": "verified 2026-12-14",
+            "bundle": "kit",
+            "notes": "À produire : aucun fichier n'existe encore, et l'adresse de téléchargement est provisoire tant que l'hébergement n'est pas décidé. Produire à partir d'OpenStreetMap (fond Protomaps), des courbes de niveau et de l'hydrographie de CanVec (RNCan), avec les Noms géographiques du Canada pour la recherche."
+          }
+        },
+        {
+          "id": "ca-pe",
+          "version": "2026-12",
+          "title": "Île-du-Prince-Édouard",
+          "description": "Carte topographique : Île-du-Prince-Édouard. Routes, sentiers, plans d'eau, courbes de niveau et noms de lieux.",
+          "url": "https://content.opboreal.ca/maps/ca-pe_2026-12.pmtiles",
+          "license": {
+            "id": "ODbL-1.0 AND OGL-Canada-2.0",
+            "name": "Open Database License 1.0 (OpenStreetMap) and Open Government Licence – Canada 2.0 (NRCan CanVec and Canadian Geographical Names)",
+            "url": "https://www.openstreetmap.org/copyright/en.html",
+            "commercial_use": true,
+            "attribution": "© Contributeurs d'OpenStreetMap (ODbL). Contient des informations visées par la Licence du gouvernement ouvert – Canada.",
+            "conditions": "Partage dans les mêmes conditions pour les données OpenStreetMap modifiées. La licence du gouvernement ouvert exclut les logos et symboles officiels."
+          },
+          "boreal": {
+            "status": "to-build",
+            "licence_checked": "verified 2026-12-14",
+            "bundle": "kit",
+            "notes": "À produire : aucun fichier n'existe encore, et l'adresse de téléchargement est provisoire tant que l'hébergement n'est pas décidé. Produire à partir d'OpenStreetMap (fond Protomaps), des courbes de niveau et de l'hydrographie de CanVec (RNCan), avec les Noms géographiques du Canada pour la recherche."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Québec",
+      "slug": "quebec",
+      "description": "Cartes topographiques hors ligne : Québec.",
+      "icon": "IconMap",
+      "language": "fr",
+      "resources": [
+        {
+          "id": "ca-qc",
+          "version": "2026-12",
+          "title": "Québec",
+          "description": "Carte topographique : Québec. Routes, sentiers, plans d'eau, courbes de niveau et noms de lieux.",
+          "url": "https://content.opboreal.ca/maps/ca-qc_2026-12.pmtiles",
+          "license": {
+            "id": "ODbL-1.0 AND OGL-Canada-2.0",
+            "name": "Open Database License 1.0 (OpenStreetMap) and Open Government Licence – Canada 2.0 (NRCan CanVec and Canadian Geographical Names)",
+            "url": "https://www.openstreetmap.org/copyright/en.html",
+            "commercial_use": true,
+            "attribution": "© Contributeurs d'OpenStreetMap (ODbL). Contient des informations visées par la Licence du gouvernement ouvert – Canada.",
+            "conditions": "Partage dans les mêmes conditions pour les données OpenStreetMap modifiées. La licence du gouvernement ouvert exclut les logos et symboles officiels."
+          },
+          "boreal": {
+            "status": "to-build",
+            "licence_checked": "verified 2026-12-14",
+            "bundle": "kit",
+            "notes": "À produire : aucun fichier n'existe encore, et l'adresse de téléchargement est provisoire tant que l'hébergement n'est pas décidé. Produire à partir d'OpenStreetMap (fond Protomaps), des courbes de niveau et de l'hydrographie de CanVec (RNCan), avec les Noms géographiques du Canada pour la recherche."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ontario",
+      "slug": "ontario",
+      "description": "Cartes topographiques hors ligne : Sud de l'Ontario, Nord de l'Ontario.",
+      "icon": "IconMap",
+      "language": "fr",
+      "resources": [
+        {
+          "id": "ca-on-south",
+          "version": "2026-12",
+          "title": "Sud de l'Ontario",
+          "description": "Carte topographique : Sud de l'Ontario. Routes, sentiers, plans d'eau, courbes de niveau et noms de lieux.",
+          "url": "https://content.opboreal.ca/maps/ca-on-south_2026-12.pmtiles",
+          "license": {
+            "id": "ODbL-1.0 AND OGL-Canada-2.0",
+            "name": "Open Database License 1.0 (OpenStreetMap) and Open Government Licence – Canada 2.0 (NRCan CanVec and Canadian Geographical Names)",
+            "url": "https://www.openstreetmap.org/copyright/en.html",
+            "commercial_use": true,
+            "attribution": "© Contributeurs d'OpenStreetMap (ODbL). Contient des informations visées par la Licence du gouvernement ouvert – Canada.",
+            "conditions": "Partage dans les mêmes conditions pour les données OpenStreetMap modifiées. La licence du gouvernement ouvert exclut les logos et symboles officiels."
+          },
+          "boreal": {
+            "status": "to-build",
+            "licence_checked": "verified 2026-12-14",
+            "bundle": "kit",
+            "notes": "À produire : aucun fichier n'existe encore, et l'adresse de téléchargement est provisoire tant que l'hébergement n'est pas décidé. Produire à partir d'OpenStreetMap (fond Protomaps), des courbes de niveau et de l'hydrographie de CanVec (RNCan), avec les Noms géographiques du Canada pour la recherche. Le Nord de l'Ontario suit la liste officielle des districts du Nord de la province ; le Sud de l'Ontario couvre le reste de la province."
+          }
+        },
+        {
+          "id": "ca-on-north",
+          "version": "2026-12",
+          "title": "Nord de l'Ontario",
+          "description": "Carte topographique : Nord de l'Ontario. Routes, sentiers, plans d'eau, courbes de niveau et noms de lieux.",
+          "url": "https://content.opboreal.ca/maps/ca-on-north_2026-12.pmtiles",
+          "license": {
+            "id": "ODbL-1.0 AND OGL-Canada-2.0",
+            "name": "Open Database License 1.0 (OpenStreetMap) and Open Government Licence – Canada 2.0 (NRCan CanVec and Canadian Geographical Names)",
+            "url": "https://www.openstreetmap.org/copyright/en.html",
+            "commercial_use": true,
+            "attribution": "© Contributeurs d'OpenStreetMap (ODbL). Contient des informations visées par la Licence du gouvernement ouvert – Canada.",
+            "conditions": "Partage dans les mêmes conditions pour les données OpenStreetMap modifiées. La licence du gouvernement ouvert exclut les logos et symboles officiels."
+          },
+          "boreal": {
+            "status": "to-build",
+            "licence_checked": "verified 2026-12-14",
+            "bundle": "kit",
+            "notes": "À produire : aucun fichier n'existe encore, et l'adresse de téléchargement est provisoire tant que l'hébergement n'est pas décidé. Produire à partir d'OpenStreetMap (fond Protomaps), des courbes de niveau et de l'hydrographie de CanVec (RNCan), avec les Noms géographiques du Canada pour la recherche. Le Nord de l'Ontario suit la liste officielle des districts du Nord de la province ; le Sud de l'Ontario couvre le reste de la province."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Prairies",
+      "slug": "prairies",
+      "description": "Cartes topographiques hors ligne : Manitoba, Saskatchewan, Alberta.",
+      "icon": "IconMap",
+      "language": "fr",
+      "resources": [
+        {
+          "id": "ca-mb",
+          "version": "2026-12",
+          "title": "Manitoba",
+          "description": "Carte topographique : Manitoba. Routes, sentiers, plans d'eau, courbes de niveau et noms de lieux.",
+          "url": "https://content.opboreal.ca/maps/ca-mb_2026-12.pmtiles",
+          "license": {
+            "id": "ODbL-1.0 AND OGL-Canada-2.0",
+            "name": "Open Database License 1.0 (OpenStreetMap) and Open Government Licence – Canada 2.0 (NRCan CanVec and Canadian Geographical Names)",
+            "url": "https://www.openstreetmap.org/copyright/en.html",
+            "commercial_use": true,
+            "attribution": "© Contributeurs d'OpenStreetMap (ODbL). Contient des informations visées par la Licence du gouvernement ouvert – Canada.",
+            "conditions": "Partage dans les mêmes conditions pour les données OpenStreetMap modifiées. La licence du gouvernement ouvert exclut les logos et symboles officiels."
+          },
+          "boreal": {
+            "status": "to-build",
+            "licence_checked": "verified 2026-12-14",
+            "bundle": "kit",
+            "notes": "À produire : aucun fichier n'existe encore, et l'adresse de téléchargement est provisoire tant que l'hébergement n'est pas décidé. Produire à partir d'OpenStreetMap (fond Protomaps), des courbes de niveau et de l'hydrographie de CanVec (RNCan), avec les Noms géographiques du Canada pour la recherche."
+          }
+        },
+        {
+          "id": "ca-sk",
+          "version": "2026-12",
+          "title": "Saskatchewan",
+          "description": "Carte topographique : Saskatchewan. Routes, sentiers, plans d'eau, courbes de niveau et noms de lieux.",
+          "url": "https://content.opboreal.ca/maps/ca-sk_2026-12.pmtiles",
+          "license": {
+            "id": "ODbL-1.0 AND OGL-Canada-2.0",
+            "name": "Open Database License 1.0 (OpenStreetMap) and Open Government Licence – Canada 2.0 (NRCan CanVec and Canadian Geographical Names)",
+            "url": "https://www.openstreetmap.org/copyright/en.html",
+            "commercial_use": true,
+            "attribution": "© Contributeurs d'OpenStreetMap (ODbL). Contient des informations visées par la Licence du gouvernement ouvert – Canada.",
+            "conditions": "Partage dans les mêmes conditions pour les données OpenStreetMap modifiées. La licence du gouvernement ouvert exclut les logos et symboles officiels."
+          },
+          "boreal": {
+            "status": "to-build",
+            "licence_checked": "verified 2026-12-14",
+            "bundle": "kit",
+            "notes": "À produire : aucun fichier n'existe encore, et l'adresse de téléchargement est provisoire tant que l'hébergement n'est pas décidé. Produire à partir d'OpenStreetMap (fond Protomaps), des courbes de niveau et de l'hydrographie de CanVec (RNCan), avec les Noms géographiques du Canada pour la recherche."
+          }
+        },
+        {
+          "id": "ca-ab",
+          "version": "2026-12",
+          "title": "Alberta",
+          "description": "Carte topographique : Alberta. Routes, sentiers, plans d'eau, courbes de niveau et noms de lieux.",
+          "url": "https://content.opboreal.ca/maps/ca-ab_2026-12.pmtiles",
+          "license": {
+            "id": "ODbL-1.0 AND OGL-Canada-2.0",
+            "name": "Open Database License 1.0 (OpenStreetMap) and Open Government Licence – Canada 2.0 (NRCan CanVec and Canadian Geographical Names)",
+            "url": "https://www.openstreetmap.org/copyright/en.html",
+            "commercial_use": true,
+            "attribution": "© Contributeurs d'OpenStreetMap (ODbL). Contient des informations visées par la Licence du gouvernement ouvert – Canada.",
+            "conditions": "Partage dans les mêmes conditions pour les données OpenStreetMap modifiées. La licence du gouvernement ouvert exclut les logos et symboles officiels."
+          },
+          "boreal": {
+            "status": "to-build",
+            "licence_checked": "verified 2026-12-14",
+            "bundle": "kit",
+            "notes": "À produire : aucun fichier n'existe encore, et l'adresse de téléchargement est provisoire tant que l'hébergement n'est pas décidé. Produire à partir d'OpenStreetMap (fond Protomaps), des courbes de niveau et de l'hydrographie de CanVec (RNCan), avec les Noms géographiques du Canada pour la recherche."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Colombie-Britannique",
+      "slug": "british-columbia",
+      "description": "Cartes topographiques hors ligne : Colombie-Britannique.",
+      "icon": "IconMap",
+      "language": "fr",
+      "resources": [
+        {
+          "id": "ca-bc",
+          "version": "2026-12",
+          "title": "Colombie-Britannique",
+          "description": "Carte topographique : Colombie-Britannique. Routes, sentiers, plans d'eau, courbes de niveau et noms de lieux.",
+          "url": "https://content.opboreal.ca/maps/ca-bc_2026-12.pmtiles",
+          "license": {
+            "id": "ODbL-1.0 AND OGL-Canada-2.0",
+            "name": "Open Database License 1.0 (OpenStreetMap) and Open Government Licence – Canada 2.0 (NRCan CanVec and Canadian Geographical Names)",
+            "url": "https://www.openstreetmap.org/copyright/en.html",
+            "commercial_use": true,
+            "attribution": "© Contributeurs d'OpenStreetMap (ODbL). Contient des informations visées par la Licence du gouvernement ouvert – Canada.",
+            "conditions": "Partage dans les mêmes conditions pour les données OpenStreetMap modifiées. La licence du gouvernement ouvert exclut les logos et symboles officiels."
+          },
+          "boreal": {
+            "status": "to-build",
+            "licence_checked": "verified 2026-12-14",
+            "bundle": "kit",
+            "notes": "À produire : aucun fichier n'existe encore, et l'adresse de téléchargement est provisoire tant que l'hébergement n'est pas décidé. Produire à partir d'OpenStreetMap (fond Protomaps), des courbes de niveau et de l'hydrographie de CanVec (RNCan), avec les Noms géographiques du Canada pour la recherche."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Le Nord",
+      "slug": "north",
+      "description": "Cartes topographiques hors ligne : Yukon, Territoires du Nord-Ouest, Nunavut.",
+      "icon": "IconMap",
+      "language": "fr",
+      "resources": [
+        {
+          "id": "ca-yt",
+          "version": "2026-12",
+          "title": "Yukon",
+          "description": "Carte topographique : Yukon. Routes, sentiers, plans d'eau, courbes de niveau et noms de lieux.",
+          "url": "https://content.opboreal.ca/maps/ca-yt_2026-12.pmtiles",
+          "license": {
+            "id": "ODbL-1.0 AND OGL-Canada-2.0",
+            "name": "Open Database License 1.0 (OpenStreetMap) and Open Government Licence – Canada 2.0 (NRCan CanVec and Canadian Geographical Names)",
+            "url": "https://www.openstreetmap.org/copyright/en.html",
+            "commercial_use": true,
+            "attribution": "© Contributeurs d'OpenStreetMap (ODbL). Contient des informations visées par la Licence du gouvernement ouvert – Canada.",
+            "conditions": "Partage dans les mêmes conditions pour les données OpenStreetMap modifiées. La licence du gouvernement ouvert exclut les logos et symboles officiels."
+          },
+          "boreal": {
+            "status": "to-build",
+            "licence_checked": "verified 2026-12-14",
+            "bundle": "kit",
+            "notes": "À produire : aucun fichier n'existe encore, et l'adresse de téléchargement est provisoire tant que l'hébergement n'est pas décidé. Produire à partir d'OpenStreetMap (fond Protomaps), des courbes de niveau et de l'hydrographie de CanVec (RNCan), avec les Noms géographiques du Canada pour la recherche."
+          }
+        },
+        {
+          "id": "ca-nt",
+          "version": "2026-12",
+          "title": "Territoires du Nord-Ouest",
+          "description": "Carte topographique : Territoires du Nord-Ouest. Routes, sentiers, plans d'eau, courbes de niveau et noms de lieux.",
+          "url": "https://content.opboreal.ca/maps/ca-nt_2026-12.pmtiles",
+          "license": {
+            "id": "ODbL-1.0 AND OGL-Canada-2.0",
+            "name": "Open Database License 1.0 (OpenStreetMap) and Open Government Licence – Canada 2.0 (NRCan CanVec and Canadian Geographical Names)",
+            "url": "https://www.openstreetmap.org/copyright/en.html",
+            "commercial_use": true,
+            "attribution": "© Contributeurs d'OpenStreetMap (ODbL). Contient des informations visées par la Licence du gouvernement ouvert – Canada.",
+            "conditions": "Partage dans les mêmes conditions pour les données OpenStreetMap modifiées. La licence du gouvernement ouvert exclut les logos et symboles officiels."
+          },
+          "boreal": {
+            "status": "to-build",
+            "licence_checked": "verified 2026-12-14",
+            "bundle": "kit",
+            "notes": "À produire : aucun fichier n'existe encore, et l'adresse de téléchargement est provisoire tant que l'hébergement n'est pas décidé. Produire à partir d'OpenStreetMap (fond Protomaps), des courbes de niveau et de l'hydrographie de CanVec (RNCan), avec les Noms géographiques du Canada pour la recherche."
+          }
+        },
+        {
+          "id": "ca-nu",
+          "version": "2026-12",
+          "title": "Nunavut",
+          "description": "Carte topographique : Nunavut. Routes, sentiers, plans d'eau, courbes de niveau et noms de lieux.",
+          "url": "https://content.opboreal.ca/maps/ca-nu_2026-12.pmtiles",
+          "license": {
+            "id": "ODbL-1.0 AND OGL-Canada-2.0",
+            "name": "Open Database License 1.0 (OpenStreetMap) and Open Government Licence – Canada 2.0 (NRCan CanVec and Canadian Geographical Names)",
+            "url": "https://www.openstreetmap.org/copyright/en.html",
+            "commercial_use": true,
+            "attribution": "© Contributeurs d'OpenStreetMap (ODbL). Contient des informations visées par la Licence du gouvernement ouvert – Canada.",
+            "conditions": "Partage dans les mêmes conditions pour les données OpenStreetMap modifiées. La licence du gouvernement ouvert exclut les logos et symboles officiels."
+          },
+          "boreal": {
+            "status": "to-build",
+            "licence_checked": "verified 2026-12-14",
+            "bundle": "kit",
+            "notes": "À produire : aucun fichier n'existe encore, et l'adresse de téléchargement est provisoire tant que l'hébergement n'est pas décidé. Produire à partir d'OpenStreetMap (fond Protomaps), des courbes de niveau et de l'hydrographie de CanVec (RNCan), avec les Noms géographiques du Canada pour la recherche."
+          }
+        }
+      ]
+    }
+  ]
+}

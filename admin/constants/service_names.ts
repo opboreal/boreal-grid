@@ -1,0 +1,22 @@
+export const SERVICE_NAMES = {
+  KIWIX: 'boreal_kiwix_server',
+  OLLAMA: 'boreal_ollama',
+  QDRANT: 'boreal_qdrant',
+  CYBERCHEF: 'boreal_cyberchef',
+  FLATNOTES: 'boreal_flatnotes',
+  KOLIBRI: 'boreal_kolibri',
+  KOLIBRI_GEN2: 'boreal_kolibri_2',
+  // Supply Depot — curated catalog (NOMAD ports 8400–8499; Op BOREAL adds 10000, app/boreal/names.ts)
+  STIRLING_PDF: 'boreal_stirling_pdf',
+  FILEBROWSER: 'boreal_filebrowser',
+  CALIBREWEB: 'boreal_calibreweb',
+  IT_TOOLS: 'boreal_it_tools',
+  EXCALIDRAW: 'boreal_excalidraw',
+  MESHTASTIC_WEB: 'boreal_meshtastic_web',
+  MESHTASTICD: 'boreal_meshtasticd',
+  MESHCORE_WEB: 'boreal_meshcore_web',
+  HOMEBOX: 'boreal_homebox',
+  VAULTWARDEN: 'boreal_vaultwarden',
+  JELLYFIN: 'boreal_jellyfin',
+  TRANSLATE: 'boreal_translate',
+}

@@ -2,7 +2,7 @@
 
 **Off-grid. Not disconnected.**
 
-BOREAL Grid is the planned Canadian-first, open-source offline resilience platform of [Operation BOREAL](https://opboreal.ca).
+BOREAL Grid is the Canadian-first, open-source offline resilience platform of [Op BOREAL™](https://opboreal.ca).
 
 Our mission is to keep knowledge accessible and communities connected without requiring persistent internet access.
 
@@ -13,14 +13,22 @@ Our mission is to keep knowledge accessible and communities connected without re
 - **BOREAL Relay** — decentralised communications integrations.
 
 ## Status
-Phase 0: research and architectural discovery. No installable release is available yet. We are evaluating [Project NOMAD](https://github.com/Crosstalk-Solutions/project-nomad) as an upstream foundation; no fork strategy has been finalised.
+Early testing. Version 0.3.0 is a **pre-release** for testers: a Base node with offline reference packs, maps, notes and other tools, served from a small computer on your own network, in English and French. The install run sheet and the French text are drafts. There is no login yet, so run it only on a network you trust.
+
+Op BOREAL is a downstream distribution of [Project N.O.M.A.D.](https://github.com/Crosstalk-Solutions/project-nomad) (Apache 2.0). What Op BOREAL changed is listed in [docs/boreal/CHANGES-FROM-NOMAD.md](docs/boreal/CHANGES-FROM-NOMAD.md). Op BOREAL is not affiliated with or endorsed by Crosstalk Solutions.
+
+## Install
+Follow the draft run sheet: [docs/run-sheet/INSTALL.en.md](docs/run-sheet/INSTALL.en.md). It needs a 64-bit Linux machine with Docker; supported kits are a Raspberry Pi 5 8 GB with NVMe or an Intel N100-class mini PC. Every install is still a test run, so please record what happened in the run sheet's dry-run record or in an issue.
 
 ## Principles
 Offline-first, Canadian-first, open-source, modular, privacy-preserving, affordable, interoperable, and designed for English and French accessibility.
 
 ## Contributing
-Use GitHub issues for proposals and feedback. See CONTRIBUTING.md when available. Do not post sensitive information or security vulnerabilities publicly.
+Use GitHub issues for proposals and feedback. See CONTRIBUTING.md. Do not post sensitive information or security vulnerabilities publicly.
 
-BOREAL is not a substitute for 911 or official emergency services.
+## Licence
+Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE). Offline content packs keep their own licences, recorded in the catalog.
+
+Op BOREAL is not a substitute for 911 or official emergency services.
 
 Canadian by design. Independent by necessity.

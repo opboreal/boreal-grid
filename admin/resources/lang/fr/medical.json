@@ -1,0 +1,238 @@
+{
+  "title": "Référence des médicaments",
+  "backToDrugReference": "Référence des médicaments",
+  "unknown": "Inconnu",
+  "unknownDrug": "Médicament inconnu",
+  "loading": "Chargement…",
+  "searching": "Recherche en cours…",
+  "badges": {
+    "rx": "Rx",
+    "otc": "Vente libre"
+  },
+  "errors": {
+    "searchFailed": "La recherche a échoué",
+    "searchFailedHttp": "La recherche a échoué : HTTP {{status}}",
+    "http": "HTTP {{status}}"
+  },
+  "footer": {
+    "index": "<b>Source :</b> étiquetage des médicaments de la Food and Drug Administration (FDA) des États-Unis, par l’intermédiaire d’<b>openFDA</b> — domaine public (CC0 1.0). Op BOREAL n’est ni affilié à la FDA ni approuvé par celle-ci. Les données des étiquettes et les correspondances avec des situations proviennent uniquement du texte des étiquettes; ne vous y fiez pas pour prendre des décisions médicales.",
+    "interactions": "<b>Source :</b> étiquetage des médicaments de la Food and Drug Administration (FDA) des États-Unis, par l’intermédiaire d’<b>openFDA</b> — domaine public (CC0 1.0). Op BOREAL n’est ni affilié à la FDA ni approuvé par celle-ci. Les données des étiquettes sont fournies telles quelles; ne vous y fiez pas pour prendre des décisions médicales.",
+    "base": "<b>Source :</b> étiquetage des médicaments de la Food and Drug Administration (FDA) des États-Unis, par l’intermédiaire d’<b>openFDA</b> — domaine public (CC0 1.0). Op BOREAL n’est ni affilié à la FDA ni approuvé par celle-ci."
+  },
+  "disclaimer": {
+    "title": "Avant d’utiliser la Référence des médicaments",
+    "intro": "Cet outil présente des renseignements généraux sur la santé tirés des <b>étiquettes officielles de médicaments de la FDA</b> et associe des symptômes à des options en vente libre. Il est fourni <b>à titre informatif seulement</b>.",
+    "notAdvice": "Il <b>ne constitue pas un avis médical</b> et ne remplace pas un médecin, un pharmacien ou un membre du personnel infirmier.",
+    "notChecker": "Ce <b>n’est pas un outil de vérification des interactions médicamenteuses</b>. Lisez toujours l’étiquette complète de chaque produit et consultez un professionnel avant de combiner des médicaments.",
+    "labelMatches": "Les correspondances avec une situation proviennent du texte des étiquettes et non de recommandations cliniques — elles peuvent être incomplètes ou inclure des produits auxquels vous ne vous attendriez pas.",
+    "followDirections": "Suivez toujours le mode d’emploi du <b>produit que vous avez réellement</b>; les posologies et les mises en garde varient d’un produit à l’autre.",
+    "emergency": "En cas d’urgence, ou si les symptômes sont graves, s’aggravent ou si vous avez un doute, <b>communiquez avec un professionnel de la santé ou appelez les services d’urgence</b>.",
+    "dataSource": "Les données proviennent d’openFDA (FDA des États-Unis, domaine public). Op BOREAL n’est ni affilié à la FDA ni approuvé par celle-ci.",
+    "acknowledge": "Je comprends — continuer"
+  },
+  "safety": {
+    "banner": {
+      "title": "Référence à titre informatif seulement — ne constitue pas un avis médical.",
+      "notRecommendation": "Ces résultats associent des indications figurant sur les étiquettes de médicaments de la FDA à une situation. Il ne s’agit <b>pas d’une recommandation</b> ni <b>d’une approbation de la FDA</b>.",
+      "notChecker": "Ce <b>n’est pas un outil de vérification des interactions médicamenteuses</b>. Lisez l’ensemble des mises en garde de chaque étiquette et consultez un pharmacien ou un clinicien avant de combiner des médicaments.",
+      "emergency": "En cas d’urgence, ou si les symptômes sont graves ou s’aggravent, <b>communiquez avec un professionnel de la santé ou appelez les services d’urgence</b>."
+    },
+    "remedy": {
+      "title": "À titre informatif seulement — ne constitue pas un avis médical.",
+      "evidence": "Les données probantes sur ces remèdes sont limitées ou mitigées; ils n’ont pas été évalués par la FDA et ne remplacent pas des soins professionnels. Consultez un clinicien avant d’utiliser l’un ou l’autre de ces remèdes, et avant d’en combiner un avec un médicament que vous prenez déjà.",
+      "emergency": "En cas d’urgence, ou si les symptômes sont graves ou s’aggravent, <b>obtenez de véritables soins médicaux — appelez les services d’urgence</b>."
+    }
+  },
+  "results": {
+    "labelCount_one": "{{count}} étiquette",
+    "labelCount_other": "{{count}} étiquettes",
+    "labelCount_many": "{{count}} étiquettes",
+    "productCount_one": "{{count}} produit",
+    "productCount_other": "{{count}} produits",
+    "productCount_many": "{{count}} produits"
+  },
+  "remedy": {
+    "selfCare": "Autosoins",
+    "herb": "Plante",
+    "source": "Source : {{name}}",
+    "how": "Mode d’emploi :",
+    "evidence": "Données probantes :",
+    "cautions": "Précautions :",
+    "naturalRemedies": "Remèdes naturels"
+  },
+  "ingest": {
+    "duration": {
+      "hm": "{{h}} h {{m}} min",
+      "ms": "{{m}} min {{s}} s",
+      "s": "{{s}} s"
+    },
+    "download": {
+      "title": "Télécharger les données de la FDA",
+      "failed": "Le téléchargement a échoué — il est relancé automatiquement; s’il échoue toujours, appuyez sur « Télécharger les données de la FDA » pour recommencer. Les parties terminées sont conservées et le téléchargement reprend là où il s’était arrêté.",
+      "completed": "Toutes les parties sont sur le disque. Leur indexation pour la recherche suit.",
+      "running": "Téléchargement de la partie {{part}} sur {{total}} — environ 1,7 Go au total pour l’ensemble des parties.",
+      "manifest": "Lecture du manifeste de téléchargement d’openFDA…",
+      "idle": "Non commencé."
+    },
+    "index": {
+      "title": "Intégrer à la recherche",
+      "failed": "L’indexation a échoué — appuyez sur « Intégrer à la recherche » pour réessayer à partir des fichiers téléchargés (sans nouveau téléchargement). Les étiquettes déjà indexées sont conservées (l’actualisation est idempotente).",
+      "completed_one": "{{n}} étiquette est maintenant consultable hors ligne.",
+      "completed_other": "{{n}} étiquettes sont maintenant consultables hors ligne.",
+      "completed_many": "{{n}} étiquettes sont maintenant consultables hors ligne.",
+      "running": "Écriture de la partie {{part}} sur {{total}} dans la base de données hors ligne.",
+      "writing": "Écriture des étiquettes dans la base de données hors ligne.",
+      "waiting": "En attente des données téléchargées."
+    },
+    "elapsed": "Temps écoulé : {{time}}",
+    "thisPart": "{{size}} pour cette partie",
+    "timeLeft": "Temps restant : ~{{time}}",
+    "estimate": "(estimation)",
+    "ofExpected": " sur ~{{expected}} étiquettes",
+    "background": "S’exécute en arrière-plan — vous pouvez quitter cette page, le processus se poursuit. La recherche s’active automatiquement à la fin de l’intégration.",
+    "version": "Version des données de la FDA : {{version}}."
+  },
+  "index": {
+    "intro": "Cherchez un médicament par son nom, ou partez d’un symptôme pour trouver des options en vente libre — le tout à partir des étiquettes de médicaments de la FDA, hors ligne.",
+    "compareButton": "Comparer les mises en garde des étiquettes",
+    "empty": {
+      "title": "Aucune donnée sur les médicaments de la FDA pour l’instant",
+      "body": "Téléchargez le jeu de données des étiquettes de médicaments d’openFDA pour activer la recherche hors ligne. Nécessite un téléchargement compressé d’environ 1,7 Go (environ 8 à 10 Go après l’intégration)."
+    },
+    "actions": {
+      "downloading": "Téléchargement…",
+      "indexing": "Indexation…",
+      "starting": "Démarrage…",
+      "restarting": "Redémarrage…",
+      "download": "Télécharger les données sur les médicaments de la FDA",
+      "ingest": "Intégrer à la recherche",
+      "restartIngest": "Relancer l’intégration",
+      "update": "Mettre à jour les données de la FDA"
+    },
+    "resetConfirm": "Relancer l’intégration? Cela efface la tâche d’intégration en cours (peut-être bloquée) et la relance à partir des fichiers déjà téléchargés.",
+    "tabs": {
+      "search": "Recherche par médicament",
+      "situation": "Par situation",
+      "data": "Données de la FDA"
+    },
+    "search": {
+      "placeholder": "Cherchez un médicament par son nom — ibuprofène, Benadryl, loratadine…",
+      "all": "Tous",
+      "otc": "En vente libre",
+      "rx": "Sur ordonnance",
+      "form": "Forme",
+      "formLabel": "Forme (mode d’administration)",
+      "anyForm": "Toutes les formes",
+      "sort": "Trier",
+      "sortBest": "Pertinence",
+      "sortName": "A–Z",
+      "promptLine1_one": "Saisissez le nom d’un médicament ci-dessus pour chercher parmi {{n}} étiquette de médicament de la FDA.",
+      "promptLine1_other": "Saisissez le nom d’un médicament ci-dessus pour chercher parmi {{n}} étiquettes de médicaments de la FDA.",
+      "promptLine1_many": "Saisissez le nom d’un médicament ci-dessus pour chercher parmi {{n}} étiquettes de médicaments de la FDA.",
+      "promptLine2": "Vous cherchez plutôt un traitement pour un symptôme? Essayez l’onglet <tab>Par situation</tab>.",
+      "ingredientCount_one": "{{count}} ingrédient",
+      "ingredientCount_other": "{{count}} ingrédients",
+      "ingredientCount_many": "{{count}} ingrédients",
+      "loadMore": "Charger plus de produits",
+      "noMatch": "Aucun médicament ne correspond à « {{query}} ».",
+      "otherIngredient": "Autre"
+    },
+    "routes": {
+      "ORAL": "Voie orale (comprimé, liquide)",
+      "TOPICAL": "Voie topique (crème, gel)",
+      "OPHTHALMIC": "Gouttes pour les yeux",
+      "OTIC": "Gouttes pour les oreilles",
+      "NASAL": "Vaporisateur nasal",
+      "INHALATION": "Inhalateur",
+      "SUBLINGUAL": "Sous la langue",
+      "RECTAL": "Voie rectale",
+      "VAGINAL": "Voie vaginale",
+      "TRANSDERMAL": "Timbre cutané",
+      "DENTAL": "Voie dentaire"
+    },
+    "situation": {
+      "selected": "Sélection :",
+      "clear": "Effacer",
+      "addAnother": "Ajouter une autre situation",
+      "pick": "Choisir une ou plusieurs situations",
+      "prompt": "Choisissez une situation (ou plusieurs) ci-dessus pour voir les médicaments en vente libre dont l’étiquette de la FDA la mentionne.",
+      "finding": "Recherche d’options…",
+      "treatsAll": "Traite les {{n}} situations choisies",
+      "otcCount": "{{n}} en vente libre",
+      "topN": " · {{n}} premiers",
+      "noneTreatsAll": "Aucune option ne traite à elle seule ces {{n}} situations — voici des options pour chacune d’elles.",
+      "noneFor": "Aucune autre option en vente libre trouvée pour <name/>.",
+      "forLabel": "Pour <hl>« <name/> »</hl>"
+    },
+    "data": {
+      "title": "Données sur les médicaments de la FDA",
+      "installed_one": "{{n}} étiquette de médicament installée. La mise à jour vérifie si openFDA offre un jeu de données plus récent et actualise la copie hors ligne.",
+      "installed_other": "{{n}} étiquettes de médicaments installées. La mise à jour vérifie si openFDA offre un jeu de données plus récent et actualise la copie hors ligne.",
+      "installed_many": "{{n}} étiquettes de médicaments installées. La mise à jour vérifie si openFDA offre un jeu de données plus récent et actualise la copie hors ligne."
+    }
+  },
+  "compare": {
+    "title": "Comparer les mises en garde des étiquettes",
+    "intro": "Affichez côte à côte les mises en garde sur les interactions figurant sur l’étiquette de la FDA de chaque médicament. Choisissez jusqu’à {{max}} médicaments.",
+    "disclaimer": "<b>Cette page présente, individuellement, les mises en garde sur les interactions figurant sur l’étiquette de la FDA de chaque médicament.</b> Ce <b>n’est pas</b> un outil de vérification des interactions entre médicaments et cela <b>ne remplace pas</b> un examen par un professionnel de la santé. L’absence de texte ici ne signifie pas qu’un médicament peut être combiné sans danger.",
+    "empty": {
+      "title": "Aucune donnée sur les médicaments de la FDA pour l’instant",
+      "body": "Téléchargez le jeu de données des étiquettes de médicaments d’openFDA pour activer la recherche et la comparaison hors ligne.",
+      "goTo": "Aller à la Référence des médicaments pour télécharger les données"
+    },
+    "selectHeading": "Choisir les médicaments à comparer",
+    "maxReached": "Maximum de {{max}} médicaments atteint",
+    "idFallback": "ID {{id}}",
+    "remove": "Retirer {{name}}",
+    "removeDrug": "Retirer le médicament {{id}}",
+    "removeFromComparison": "Retirer {{name}} de la comparaison",
+    "placeholder": "Chercher un médicament à ajouter…",
+    "noResults": "Aucun résultat pour « {{query}} »",
+    "selectPrompt": "Choisissez des médicaments ci-dessus pour comparer les mises en garde sur les interactions figurant sur leur étiquette.",
+    "added": "Ajouté",
+    "add": "Ajouter",
+    "noInteractionText": "Cette étiquette ne contient aucun texte sur les interactions."
+  },
+  "detail": {
+    "fallbackTitle": "Détails du médicament",
+    "addToComparison": "Ajouter à la comparaison des interactions",
+    "fields": {
+      "manufacturer": "Fabricant :",
+      "route": "Voie d’administration :",
+      "ndc": "NDC :",
+      "labelDate": "Date de l’étiquette :"
+    },
+    "sections": {
+      "boxedWarning": "Mise en garde encadrée",
+      "indications": "Indications et utilisation",
+      "commonlyUsedFor": "Couramment utilisé pour",
+      "dosage": "Posologie et administration",
+      "warnings": "Mises en garde",
+      "interactions": "Interactions médicamenteuses",
+      "interactionsFootnote": "Renseignements tirés de l’étiquette d’un seul médicament — ce n’est pas un outil de vérification des interactions entre médicaments",
+      "contraindications": "Contre-indications",
+      "whenUsing": "Lors de l’utilisation",
+      "stopUse": "Cesser l’utilisation"
+    },
+    "notForDecisions": "Ne vous fiez pas à ces données pour prendre des décisions concernant des soins médicaux. Bien que tous les efforts soient faits pour en assurer l’exactitude, vous devez considérer tous les résultats comme non validés.",
+    "lastRefreshed": "Dernière actualisation : {{date}}"
+  },
+  "condition": {
+    "fallbackTitle": "Problème de santé",
+    "noData": {
+      "title": "Aucune donnée sur les médicaments pour l’instant",
+      "body": "Téléchargez les étiquettes de médicaments de la FDA pour une utilisation hors ligne à partir de la Référence des médicaments pour voir les correspondances avec cette situation.",
+      "goTo": "Aller à la Référence des médicaments"
+    },
+    "noMatches": "Aucun médicament en vente libre ne correspond à « <name/> » dans les données d’étiquettes actuelles. Essayez de chercher par nom de médicament dans la <page>Référence des médicaments</page>.",
+    "otcOptions": "Options en vente libre",
+    "resultCount_one": "{{count}} résultat",
+    "resultCount_other": "{{count}} résultats",
+    "resultCount_many": "{{count}} résultats",
+    "remedyCount_one": "{{count}} remède",
+    "remedyCount_other": "{{count}} remèdes",
+    "remedyCount_many": "{{count}} remèdes",
+    "remedySources": "Sources : « Herbs at a Glance » du NCCIH (NIH) et conseils de santé du gouvernement des États-Unis (CDC, MedlinePlus/NLM, FDA). Domaine public (œuvres du gouvernement des États-Unis).",
+    "notRecommendations": "Les correspondances proviennent du texte des indications des étiquettes de la FDA et ne sont pas des recommandations médicales. Ne vous fiez pas à ces données pour prendre des décisions concernant des soins médicaux."
+  }
+}

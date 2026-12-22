@@ -1,0 +1,320 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "install": "Install",
+    "save": "Save",
+    "open": "Open",
+    "update": "Update",
+    "updating": "Updating...",
+    "start": "Start",
+    "stop": "Stop",
+    "restart": "Restart",
+    "delete": "Delete",
+    "uninstall": "Uninstall",
+    "edit": "Edit",
+    "refresh": "Refresh",
+    "loading": "Loading…",
+    "forceReinstall": "Force Reinstall",
+    "checkForUpdates": "Check for Updates",
+    "unknownError": "Unknown error",
+    "resourceWarning": "Resource warning",
+    "installAnyway": "I understand — install anyway",
+    "boundBy": "Currently bound by: {{usedBy}}. Installation may fail.",
+    "offlineCheckUpdates": "You must have an internet connection to check for updates.",
+    "checkUpdatesDispatchFailed": "Failed to dispatch update check",
+    "checkUpdatesFailed": "Failed to check for updates: {{message}}"
+  },
+  "categories": {
+    "all": "All",
+    "installed": "Installed",
+    "productivity": "Productivity",
+    "media": "Media",
+    "security": "Security",
+    "networking": "Networking",
+    "utility": "Utility",
+    "ai": "AI",
+    "education": "Education",
+    "custom": "Custom"
+  },
+  "settings": {
+    "pageTitle": "App Settings",
+    "heading": "Apps",
+    "intro": "Manage the applications that are available on your Op BOREAL node. Nightly update checks will automatically detect when new versions of these apps are available.",
+    "table": {
+      "name": "Name",
+      "location": "Location",
+      "installed": "Installed",
+      "version": "Version",
+      "actions": "Actions"
+    },
+    "errors": {
+      "offlineInstall": "You must have an internet connection to install services.",
+      "installInternal": "An internal error occurred while trying to install the service.",
+      "installFailed": "Failed to install service: {{message}}",
+      "affectInternal": "An internal error occurred while trying to affect the service.",
+      "startFailed": "Failed to start service: {{message}}",
+      "stopFailed": "Failed to stop service: {{message}}",
+      "restartFailed": "Failed to restart service: {{message}}",
+      "reinstallInternal": "An internal error occurred while trying to force reinstall the service.",
+      "reinstallFailed": "Failed to force reinstall service: {{message}}",
+      "updateFailed": "Update failed",
+      "updateServiceFailed": "Failed to update service: {{message}}"
+    },
+    "installModal": {
+      "title": "Install Service?",
+      "body": "Are you sure you want to install {{name}}? This will start the service and make it available on your Op BOREAL node. It may take some time to complete."
+    },
+    "forceReinstallModal": {
+      "title": "Force Reinstall?",
+      "body": "Are you sure you want to force reinstall {{name}}? This will <strong>WIPE ALL DATA</strong> for this service and cannot be undone. You should only do this if the service is malfunctioning and other troubleshooting steps have failed."
+    },
+    "startModal": {
+      "title": "Start Service?",
+      "body": "Are you sure you want to start {{name}}?"
+    },
+    "stopModal": {
+      "title": "Stop Service?",
+      "body": "Are you sure you want to stop {{name}}?"
+    },
+    "restartModal": {
+      "title": "Restart Service?",
+      "body": "Are you sure you want to restart {{name}}?"
+    }
+  },
+  "depot": {
+    "title": "Supply Depot",
+    "subtitle": "Browse and install curated apps, or add your own custom apps by providing a Docker image.",
+    "working": "Working...",
+    "offline": "No internet connection. You may not be able to download files.",
+    "searchPlaceholder": "Search apps...",
+    "addCustomApp": "Add Custom App",
+    "noMatch": "No apps match your filter.",
+    "installedCount": "Installed ({{count}})",
+    "availableCount": "Available ({{count}})",
+    "migrateToGen2": "How to migrate content to Gen 2",
+    "migrateFromGen1": "How to migrate content from Gen 1",
+    "migrationInstructions": "Migration instructions",
+    "errors": {
+      "installFailed": "Failed to start installation.",
+      "startFailed": "Failed to start service.",
+      "stopFailed": "Failed to stop service.",
+      "restartFailed": "Failed to restart service.",
+      "reinstallFailed": "Failed to start reinstall.",
+      "deleteFailed": "Failed to delete app.",
+      "uninstallFailed": "Failed to uninstall app.",
+      "updateAppFailed": "Failed to update app.",
+      "updateServiceFailed": "Failed to update service.",
+      "autoUpdateFailed": "Failed to update auto-update preference.",
+      "loadForEditFailed": "Could not load this app for editing."
+    },
+    "notifications": {
+      "autoUpdateOn": "Auto-updates for {{name}} are on.",
+      "autoUpdateOff": "Auto-updates for {{name}} are off."
+    },
+    "installModal": {
+      "title": "Install {{name}}",
+      "body": "This will download and start <strong>{{name}}</strong>.",
+      "bodyWithPort": "This will download and start <strong>{{name}}</strong> on port <strong>{{port}}</strong>.",
+      "poweredBy": "Powered by {{name}}",
+      "checkingConflicts": "Checking for conflicts…",
+      "portInUse": "Port {{port}} already in use"
+    },
+    "startModal": {
+      "title": "Start {{name}}",
+      "body": "This will start the container."
+    },
+    "stopModal": {
+      "title": "Stop {{name}}",
+      "body": "The container will be stopped. Your data is preserved."
+    },
+    "restartModal": {
+      "title": "Restart {{name}}",
+      "body": "The container will be briefly stopped and restarted."
+    },
+    "reinstallModal": {
+      "title": "Force Reinstall {{name}}",
+      "confirm": "Wipe & Reinstall",
+      "warning": "This will delete all app data and cannot be undone.",
+      "body": "The container and its associated volumes will be removed, then a fresh installation will begin."
+    },
+    "deleteModal": {
+      "title": "Delete {{name}}",
+      "warning": "This will permanently remove this custom app.",
+      "body": "The container will be stopped and removed. Host volume data will remain on disk."
+    },
+    "uninstallModal": {
+      "title": "Uninstall {{name}}",
+      "warning": "This will remove the app from this device.",
+      "body": "The container will be stopped and removed, and the app returns to the catalog below. App data under the storage folder stays on disk, so reinstalling brings it back as it was."
+    },
+    "removeImage": "Also remove the Docker image to reclaim disk space",
+    "card": {
+      "installing": "Installing",
+      "running": "Running",
+      "stopped": "Stopped",
+      "customBadge": "custom",
+      "modifiedBadge": "modified",
+      "modifiedTitle": "You've customized this app, so it won't be overwritten by catalog updates.",
+      "legacyBadge": "legacy",
+      "legacyTitle": "This is a legacy version that's no longer maintained. Install the current Education Platform from the catalog, then uninstall this one.",
+      "updateTo": "Update to {{version}}",
+      "updateAvailable": "Update available",
+      "manage": "Manage",
+      "docs": "Docs",
+      "logs": "Logs",
+      "stats": "Stats",
+      "setCustomUrl": "Set custom URL",
+      "autoUpdateOn": "Auto-update: On",
+      "autoUpdateOff": "Auto-update: Off",
+      "autoUpdatesMasterOff": "App auto-updates off — open Settings",
+      "updatePullLatest": "Update (pull latest)",
+      "inProgress": "In progress…"
+    }
+  },
+  "customApp": {
+    "titleAdd": "Add Custom App",
+    "titleEdit": "Edit App",
+    "saveRecreate": "Save & Recreate",
+    "dockerImage": "Docker Image",
+    "imagePlaceholder": "e.g. nginx:latest",
+    "displayName": "Display Name",
+    "displayNamePlaceholder": "My App",
+    "category": "Category",
+    "categoryHelp": "Select the most relevant category for this app. This helps with visual organization and filtering.",
+    "icon": "Icon",
+    "iconHelp": "Pick an icon shown on the app card.",
+    "iconPreview": "Icon preview",
+    "iconOptions": {
+      "docker": "Docker (default)",
+      "box": "Box",
+      "server": "Server",
+      "database": "Database",
+      "code": "Code",
+      "tool": "Tool",
+      "web": "Web",
+      "security": "Security",
+      "media": "Media",
+      "book": "Book",
+      "notes": "Notes",
+      "compute": "Compute",
+      "aiBot": "AI / Bot",
+      "network": "Network",
+      "home": "Home"
+    },
+    "portMappings": "Port Mappings",
+    "addPort": "Add Port",
+    "noPorts": "No port mappings — the app won't be accessible from a browser.",
+    "containerPort": "Container port",
+    "hostPort": "Host port (8600+)",
+    "portsHelp": "Host ports should be in the 8600+ range. Custom apps get ports starting at {{port}}.",
+    "checkingPorts": "Checking port availability…",
+    "volumeMounts": "Volume Mounts",
+    "addVolume": "Add Volume",
+    "noVolumes": "No volumes — data won't persist across restarts.",
+    "hostPath": "Host path (absolute)",
+    "containerPath": "Container path",
+    "envVars": "Environment Variables",
+    "addVariable": "Add Variable",
+    "noEnv": "No environment variables provided.",
+    "resourceLimits": "Resource Limits (optional)",
+    "memoryPlaceholder": "Memory (MB) — default 1024",
+    "cpusPlaceholder": "CPUs — default 1",
+    "limitsHelp": "Caps prevent a runaway container from starving the host. Leave blank to use the defaults (1024 MB / 1 CPU).",
+    "notAllowed": "Not allowed",
+    "portInUse": "Port {{port}} is already in use",
+    "restartNote": "Containers are created with <code>--restart=unless-stopped</code>. Data is not persisted unless you add volume mounts above.",
+    "errors": {
+      "nameImageRequired": "Name and image are required.",
+      "resolveBlocked": "Resolve the blocked issues before installing.",
+      "createFailed": "Failed to create custom app.",
+      "unexpected": "Unexpected error creating custom app."
+    }
+  },
+  "appUrl": {
+    "title": "Set Custom URL",
+    "thisApp": "this app",
+    "intro": "Set where <name>{{name}}</name> opens from — useful if you reach it through a reverse proxy or local DNS. Leave this empty to use the default address ({{address}}).",
+    "defaultAddress": "host + port",
+    "defaultAddressWithPort": "host + port {{location}}",
+    "label": "Custom URL",
+    "clear": "Clear",
+    "invalid": "Enter a valid http(s) address (e.g. https://jellyfin.myhomelab.net). A bare host like \"jellyfin.lan\" becomes http://jellyfin.lan.",
+    "noScheme": "No scheme? We'll default to <mono>http://</mono>.",
+    "opensAs": "Opens as: <link>{{link}}</link>",
+    "opensAsDefault": "Opens as: <link>{{link}}</link> (default)",
+    "saveFailed": "Failed to save custom URL."
+  },
+  "updateModal": {
+    "title": "Update Service",
+    "body": "Update <strong>{{name}}</strong> from <code>{{from}}</code> to <code>{{to}}</code>?",
+    "preserved": "Your data and configuration will be preserved during the update.",
+    "viewReleaseNotes": "View release notes",
+    "showVersions": "Show available versions",
+    "hideVersions": "Hide available versions",
+    "loadingVersions": "Loading versions...",
+    "noVersions": "No other versions available",
+    "latest": "Latest",
+    "releaseNotes": "Release notes",
+    "majorWarning": "It's not recommended to upgrade to a new major version (e.g. 1.8.2 → 2.0.0) unless you have verified compatibility with your current configuration. Always review the release notes and test in a staging environment if possible.",
+    "loadFailed": "Failed to load available versions"
+  },
+  "logs": {
+    "title": "Logs — {{name}}",
+    "loadFailed": "Unable to load logs for this container.",
+    "empty": "No log output."
+  },
+  "stats": {
+    "title": "Stats — {{name}}",
+    "notRunning": "This app is not running. Start it to see live resource usage.",
+    "empty": "No stats available.",
+    "cpu": "CPU",
+    "memory": "Memory",
+    "memoryValue": "{{used}} / {{limit}} ({{percent}})",
+    "updatesEvery": "Updates every 2 seconds."
+  },
+  "gpu": {
+    "title": "GPU Not Accessible to {{name}}",
+    "messageNvidia": "Your system has an NVIDIA GPU, but {{name}} can't access it. AI is running on CPU only, which is significantly slower.",
+    "messageAmd": "Your system has an AMD GPU, but {{name}} can't access it. AI is running on CPU only, which is significantly slower.",
+    "messageHsa": "Your system has an AMD GPU, but {{name}} is running on CPU only. Reinstalling won't fix this: the GPU isn't on ROCm's supported list and needs a GFX version override.",
+    "messageHsaWithTarget": "Your system has an AMD GPU, but {{name}} is running on CPU only. Reinstalling won't fix this: the GPU ({{target}}) isn't on ROCm's supported list and needs a GFX version override.",
+    "fixHsa": "Fix: Set GFX Override",
+    "fixReinstall": "Fix: Reinstall {{name}}",
+    "reinstallQueued": "{{name}} is being reinstalled with GPU support. This page will reload shortly.",
+    "forceReinstallFailed": "Force reinstall failed",
+    "reinstallFailed": "Failed to reinstall: {{message}}",
+    "reinstallModal": {
+      "title": "Reinstall {{name}}?",
+      "confirm": "Reinstall",
+      "body": "This will recreate the {{name}} container with GPU support enabled. Your downloaded models will be preserved. The service will be briefly unavailable during reinstall."
+    },
+    "hsaModal": {
+      "title": "Set AMD GFX Override",
+      "confirm": "Save and Reinstall",
+      "intro": "ROCm ships GPU kernels for a fixed list of AMD chips. Integrated Radeon GPUs outside that list run on CPU unless ROCm treats them as a supported chip, set through HSA_OVERRIDE_GFX_VERSION.",
+      "rdna2": "Radeon 680M / 660M and other RDNA 2 iGPUs (gfx1031 to gfx1036): 10.3.0",
+      "detected": "Detected GPU: {{gpu}}. Current override: {{current}}.",
+      "notReported": "not reported by Ollama",
+      "none": "none",
+      "recommended": "Recommended for this GPU: {{value}}.",
+      "label": "GFX version override",
+      "help": "Saving recreates the {{name}} container with this override. Downloaded models are preserved.",
+      "saveFailed": "Failed to save the GFX override: {{message}}"
+    }
+  },
+  "autoUpdate": {
+    "title": "Automatic App Updates",
+    "enabled": "App automatic updates enabled.",
+    "disabled": "App automatic updates disabled.",
+    "failed": "Failed to update app auto-update setting.",
+    "switchLabel": "Enable Automatic App Updates",
+    "switchDescription": "Automatically install minor and patch updates for apps you've opted in (toggle each app in Supply Depot). Major versions always require a manual update. Uses the same update window and cool-off period as the core schedule above.",
+    "windowLabel": "Update window:",
+    "windowInside": "{{start}}–{{end}} (currently inside); cool-off {{hours}}h.",
+    "windowOutside": "{{start}}–{{end}} (currently outside); cool-off {{hours}}h.",
+    "lastRun": "Last run:",
+    "noApps": "No apps are opted in yet. Enable auto-update on individual apps from the Supply Depot.",
+    "upToDate": "(up to date)"
+  }
+}

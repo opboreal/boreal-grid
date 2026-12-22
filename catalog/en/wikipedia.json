@@ -1,0 +1,118 @@
+{
+  "spec_version": "2026-12-15",
+  "options": [
+    {
+      "id": "none",
+      "name": "No Wikipedia",
+      "description": "Skip Wikipedia.",
+      "size_mb": 0,
+      "url": null,
+      "version": null
+    },
+    {
+      "id": "top-mini",
+      "name": "Quick Reference",
+      "description": "Top 100,000 articles with minimal images.",
+      "size_mb": 331,
+      "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_top_mini_2026-06.zim",
+      "version": "2026-06",
+      "license": {
+        "id": "CC-BY-SA-4.0",
+        "name": "Creative Commons Attribution-ShareAlike 4.0 (older edits CC BY-SA 3.0)",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "commercial_use": true,
+        "attribution": "Content from Wikimedia projects by their contributors, CC BY-SA, packaged by Kiwix/openZIM.",
+        "conditions": "Share-alike. Media files carry their own licences."
+      },
+      "boreal": {
+        "status": "ready",
+        "licence_checked": "verified 2026-12-14",
+        "bundle": "kit"
+      }
+    },
+    {
+      "id": "top-nopic",
+      "name": "Popular Articles",
+      "description": "Top articles without images.",
+      "size_mb": 2239,
+      "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_top_nopic_2026-06.zim",
+      "version": "2026-06",
+      "license": {
+        "id": "CC-BY-SA-4.0",
+        "name": "Creative Commons Attribution-ShareAlike 4.0 (older edits CC BY-SA 3.0)",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "commercial_use": true,
+        "attribution": "Content from Wikimedia projects by their contributors, CC BY-SA, packaged by Kiwix/openZIM.",
+        "conditions": "Share-alike. Media files carry their own licences."
+      },
+      "boreal": {
+        "status": "ready",
+        "licence_checked": "verified 2026-12-14",
+        "bundle": "kit"
+      }
+    },
+    {
+      "id": "all-mini",
+      "name": "Complete Wikipedia (Compact)",
+      "description": "Every article in condensed form.",
+      "size_mb": 12531,
+      "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_all_mini_2026-06.zim",
+      "version": "2026-06",
+      "license": {
+        "id": "CC-BY-SA-4.0",
+        "name": "Creative Commons Attribution-ShareAlike 4.0 (older edits CC BY-SA 3.0)",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "commercial_use": true,
+        "attribution": "Content from Wikimedia projects by their contributors, CC BY-SA, packaged by Kiwix/openZIM.",
+        "conditions": "Share-alike. Media files carry their own licences."
+      },
+      "boreal": {
+        "status": "ready",
+        "licence_checked": "verified 2026-12-14",
+        "bundle": "kit"
+      }
+    },
+    {
+      "id": "all-nopic",
+      "name": "Complete Wikipedia (No Images)",
+      "description": "Every article without images. The size planned for a Base node.",
+      "size_mb": 52690,
+      "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_all_nopic_2026-06.zim",
+      "version": "2026-06",
+      "license": {
+        "id": "CC-BY-SA-4.0",
+        "name": "Creative Commons Attribution-ShareAlike 4.0 (older edits CC BY-SA 3.0)",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "commercial_use": true,
+        "attribution": "Content from Wikimedia projects by their contributors, CC BY-SA, packaged by Kiwix/openZIM.",
+        "conditions": "Share-alike. Media files carry their own licences."
+      },
+      "boreal": {
+        "status": "ready",
+        "licence_checked": "verified 2026-12-14",
+        "bundle": "kit"
+      }
+    },
+    {
+      "id": "all-maxi",
+      "name": "Complete Wikipedia (Full)",
+      "description": "Every article with images and media.",
+      "size_mb": 123980,
+      "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_all_maxi_2026-02.zim",
+      "version": "2026-02",
+      "license": {
+        "id": "CC-BY-SA-4.0",
+        "name": "Creative Commons Attribution-ShareAlike 4.0 (older edits CC BY-SA 3.0)",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "commercial_use": true,
+        "attribution": "Content from Wikimedia projects by their contributors, CC BY-SA, packaged by Kiwix/openZIM.",
+        "conditions": "Share-alike. Media files carry their own licences."
+      },
+      "boreal": {
+        "status": "ready",
+        "licence_checked": "verified 2026-12-14",
+        "bundle": "kit"
+      }
+    }
+  ]
+}

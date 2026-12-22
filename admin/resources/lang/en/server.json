@@ -1,0 +1,524 @@
+{
+  "benchmark": {
+    "alreadyRunning": "A benchmark is already running",
+    "runFailed": "An internal error occurred while running the benchmark.",
+    "started": {
+      "full": "Full benchmark started",
+      "system": "System benchmark started",
+      "ai": "AI benchmark started"
+    },
+    "jobExists": "Benchmark job already exists",
+    "notFound": "Benchmark result not found",
+    "submitRateLimited": "You can only submit one benchmark per hour. Please wait a bit and try again.",
+    "submitFailed": "Failed to submit benchmark results.",
+    "invalidBuilderTag": "Invalid builder tag format. Expected: Word-Word-0000",
+    "progress": {
+      "detecting": "Detecting system hardware…",
+      "starting": "Starting benchmark…",
+      "calculating": "Calculating NOMAD score…",
+      "completed": "Benchmark completed successfully",
+      "failed": "Benchmark failed: {{error}}",
+      "cpuSingle": "Running CPU benchmark (single-thread)…",
+      "cpuMulti": "Running CPU benchmark ({{threads}}-thread)…",
+      "memory": "Running memory benchmark…",
+      "diskRead": "Running disk read benchmark…",
+      "diskWrite": "Running disk write benchmark…",
+      "ai": "Running AI benchmark…",
+      "aiWarmup": "Warming up AI model…",
+      "aiRun": "Running AI benchmark ({{run}}/{{total}})…",
+      "pullingSysbench": "Pulling sysbench image…"
+    },
+    "stage": {
+      "idle": "Idle",
+      "starting": "Starting",
+      "detecting_hardware": "Detecting Hardware",
+      "running_cpu": "CPU Benchmark",
+      "running_memory": "Memory Benchmark",
+      "running_disk_read": "Disk Read Test",
+      "running_disk_write": "Disk Write Test",
+      "downloading_ai_model": "Downloading AI Model",
+      "running_ai": "AI Inference Test",
+      "calculating_score": "Calculating Score",
+      "completed": "Complete",
+      "error": "Error"
+    },
+    "errors": {
+      "aiFailedHint": "AI benchmark failed: {{error}}. Make sure AI Assistant is installed and running.",
+      "aiLocationUnknown": "AI Assistant service location could not be determined. Ensure AI Assistant is installed and running.",
+      "ollamaUnreachable": "Ollama is not running or not accessible ({{code}}). Ensure AI Assistant is installed and running.",
+      "modelDownloadFailed": "Model does not exist and failed to download: {{error}}",
+      "aiFailed": "AI benchmark failed: {{error}}"
+    },
+    "submit": {
+      "noResult": "No benchmark result found to submit",
+      "onlyFull": "Only full benchmarks can be shared with the community. Run a Full Benchmark to share your results.",
+      "needsAi": "Benchmark must include AI performance data. Ensure AI Assistant is installed and run a Full Benchmark.",
+      "alreadySubmitted": "Benchmark result has already been submitted",
+      "remoteAi": "This NOMAD is set to use a remote AI host, so the AI portion of this benchmark measured that machine, not this one. Leaderboard results have to be measured entirely on the hardware being submitted. To share a result, clear the remote host under Settings → Models so AI runs locally, then run a Full Benchmark.",
+      "missingRaw": {
+        "cpuSingle": "This benchmark is missing the CPU single-thread raw measurement needed for the v2 leaderboard. Re-run a Full Benchmark to share your results.",
+        "cpuMulti": "This benchmark is missing the CPU multi-thread raw measurement needed for the v2 leaderboard. Re-run a Full Benchmark to share your results.",
+        "memory": "This benchmark is missing the memory raw measurement needed for the v2 leaderboard. Re-run a Full Benchmark to share your results.",
+        "diskRead": "This benchmark is missing the disk read raw measurement needed for the v2 leaderboard. Re-run a Full Benchmark to share your results.",
+        "diskWrite": "This benchmark is missing the disk write raw measurement needed for the v2 leaderboard. Re-run a Full Benchmark to share your results."
+      },
+      "missingTtft": "This benchmark is missing AI time-to-first-token data. Re-run a Full Benchmark to share your results.",
+      "missingCpuParams": "This benchmark is missing CPU test parameters needed for the v2 leaderboard. Re-run a Full Benchmark to share your results.",
+      "missingProvenance": "This benchmark is missing harness provenance (sysbench/Ollama version). Re-run a Full Benchmark to share your results."
+    },
+    "nomadLeaderboardOff": "Sharing with the Project N.O.M.A.D. leaderboard is not switched on for this node.",
+    "boreal": {
+      "onlyFullOrSystem": "Only Full and System benchmarks can be shared.",
+      "noNodeId": "This node has no sharing ID yet. Try again.",
+      "missingMeasurements": "This result is missing measurements. Run the benchmark again to share it.",
+      "missingAi": "This Full benchmark has no AI measurements. Run it again with the AI assistant installed, or share a System benchmark.",
+      "sharingOff": "Sharing with Op BOREAL is switched off. Switch it on in Settings > Benchmark first.",
+      "alreadyShared": "This result has already been shared with Op BOREAL.",
+      "remoteAi": "This node uses a remote AI host, so the AI part of this benchmark measured that machine. Share a System benchmark, or clear the remote host under Settings > Models and run a Full Benchmark.",
+      "unreachable": "Could not reach the Op BOREAL benchmark service. Check the internet connection and try again.",
+      "rejected": "The Op BOREAL benchmark service did not accept this result: {{detail}}"
+    }
+  },
+  "chats": {
+    "assistantNotInstalled": "AI Assistant service not installed",
+    "sessionNotFound": "Session not found",
+    "createFailed": "Failed to create session",
+    "suggestionsFailed": "Failed to get suggestions",
+    "updateFailed": "Failed to update session",
+    "deleteFailed": "Failed to delete session",
+    "addMessageFailed": "Failed to add message",
+    "deleteAllFailed": "Failed to delete all sessions"
+  },
+  "conditions": {
+    "invalid": "Invalid condition",
+    "notFound": "Condition not found",
+    "loadFailed": "Could not load condition",
+    "slugOrQuery": "Provide either slug or q, not both",
+    "slugOrQueryMissing": "Provide a slug or q query parameter"
+  },
+  "creatorPacks": {
+    "loadFailed": "Failed to load creator packs",
+    "downloadStarted": "Pack download started",
+    "alreadyInstalled": "Pack is already installed",
+    "alreadyDownloading": "Pack download is already in progress",
+    "notFound": "Creator pack not found: {{packId}}",
+    "notConfigured": "Creator Packs are not configured on this server",
+    "uninstalled": "Pack uninstalled",
+    "notInstalled": "Creator pack is not installed: {{packId}}"
+  },
+  "settings": {
+    "updated": "Setting updated successfully",
+    "validation": {
+      "timeWindow": "Time window values must be in 24-hour HH:MM format (e.g. \"20:00\").",
+      "cooloff": "Cool-off must be a whole number of hours between 0 and 8760.",
+      "testUrlString": "Test URL must be a string.",
+      "testUrlScheme": "Test URL must use http or https.",
+      "testUrlInvalid": "Test URL must be a valid URL (e.g. \"https://example.com\").",
+      "logsUrlString": "Service logs URL must be a string.",
+      "logsUrlScheme": "Service logs URL must use http or https.",
+      "logsUrlInvalid": "Service logs URL must be a valid URL (e.g. \"https://logs.example.com\").",
+      "dataCap": "The per-window data cap must be a whole number of bytes (0 = unlimited).",
+      "contextWindow": "Context window must be \"auto\" or one of: {{values}}.",
+      "minRelevance": "Relevance threshold must be a number between 0 and 1, or empty to use the recommended default.",
+      "responseStyle": "Response style must be one of: {{values}}.",
+      "keepAlive": "Keep-alive must be a duration like \"10m\", \"1h\", or \"-1\" to keep the model loaded indefinitely.",
+      "gfxOverride": "GFX override must be a version like \"11.0.0\", \"none\", or empty to use the detected default."
+    }
+  },
+  "nomadMd": {
+    "saved": "NOMAD.md saved successfully"
+  },
+  "system": {
+    "serviceNotFound": "Service {{service}} not found",
+    "serviceNotInstalledOrMissing": "Service {{service}} not found or not installed",
+    "serviceNotInstalled": "Service {{service}} is not installed",
+    "affectFailed": "Failed to affect service",
+    "forceReinstallFailed": "Failed to force reinstall service",
+    "sidecarUnavailable": "Update sidecar is not available. Ensure the updater container is running.",
+    "updateStatusFailed": "Failed to retrieve update status",
+    "autoUpdateStatusFailed": "Failed to retrieve auto-update status",
+    "appAutoUpdateStatusFailed": "Failed to retrieve app auto-update status",
+    "contentAutoUpdateStatusFailed": "Failed to retrieve content auto-update status",
+    "appAutoUpdatePreferenceUpdated": "App auto-update preference updated",
+    "updateCheckDispatched": "Service update check dispatched",
+    "versionsFailed": "Failed to fetch available versions for this service.",
+    "customAppExists": "A custom app named \"{{name}}\" already exists. Choose a different name.",
+    "duplicateHostPorts_one": "Duplicate host port: {{ports}}. Each host port can map to only one container.",
+    "duplicateHostPorts_other": "Duplicate host ports: {{ports}}. Each host port can map to only one container.",
+    "portInUse": "{{port}} (in use by {{usedBy}})",
+    "portConflict": "Port conflict: {{list}}.",
+    "onlyCustomDeletable": "Only custom apps can be deleted.",
+    "customAppDeleted": "Custom app {{service}} deleted",
+    "customRemovedViaDelete": "Custom apps are removed via delete.",
+    "dependencyNotUninstallable": "Dependency services cannot be uninstalled directly.",
+    "cannotConfigure": "This service cannot be configured.",
+    "customUrlInvalid": "Custom URL must be a valid http(s) address (e.g. https://jellyfin.myhomelab.net).",
+    "linkUrlInvalid": "Enter a valid URL, for example 192.168.1.50:8080 or https://nas.local.",
+    "unknownIcon": "Unknown icon.",
+    "linkNameInvalid": "Enter a name using letters or numbers.",
+    "linkExists": "A link named \"{{name}}\" already exists. Choose a different name.",
+    "linkNotFound": "Link not found",
+    "notALink": "That app is not a link.",
+    "onlyCustomPullable": "Only custom apps can be updated this way.",
+    "cannotEdit": "This service cannot be edited.",
+    "resources": {
+      "lowMemory": "Low memory: {{available}} MB available, this app recommends at least {{min}} MB free.",
+      "lowDisk": "Low disk space: {{available}} MB available on {{mount}}, this app recommends at least {{min}} MB free."
+    }
+  },
+  "downloads": {
+    "started": "Download started successfully"
+  },
+  "maps": {
+    "basemapDownloadFailed": "Could not download the base map. Please connect this NOMAD to the internet and try again.",
+    "collectionDownloadStarted": "Collection download started successfully",
+    "extractStarted": "Extract started successfully",
+    "baseAssetsMissing": "Base map assets are missing and could not be downloaded. Please check your connection and try again.",
+    "fileNotFound": "Map file with key {{filename}} not found",
+    "fileDeleted": "Map file deleted successfully",
+    "markerNotFound": "Marker not found",
+    "markerDeleted": "Marker deleted",
+    "preflightFailed": "Preflight check failed. Please verify the URL is valid and accessible.",
+    "preflightTimeout": "Estimating the size of this selection took longer than {{minutes}} minutes and was stopped. Try fewer countries or a lower max zoom."
+  },
+  "zim": {
+    "libraryRescanned": "Kiwix library rescanned",
+    "fileNotFound": "ZIM file with key {{filename}} not found",
+    "fileDeleted": "ZIM file deleted successfully",
+    "upload": {
+      "onlyZim": "Only .zim files are accepted",
+      "invalidFilename": "Invalid filename",
+      "duplicate": "A ZIM file with that name already exists",
+      "noFile": "No file received",
+      "done": "ZIM file uploaded and registered successfully",
+      "failed": "Upload failed"
+    },
+    "customLibrary": {
+      "added": "Custom library added",
+      "max": "Maximum of {{max}} custom libraries allowed",
+      "removed": "Custom library removed",
+      "notFound": "Custom library not found"
+    },
+    "privateUrl": "Download URL must not point to a loopback or link-local address: {{host}}",
+    "browseFailed": "Could not fetch directory listing from the provided URL",
+    "wikipediaDownloadInProgress": "Download already in progress"
+  },
+  "drugReference": {
+    "invalidId": "Invalid ID",
+    "labelNotFound": "Drug label not found",
+    "labelLoadFailed": "Could not load drug label",
+    "statusFailed": "Could not read ingest status",
+    "downloadFailed": "Could not trigger download",
+    "ingestFailed": "Could not trigger ingest",
+    "resetFailed": "Could not reset ingest",
+    "uninstallFailed": "Could not uninstall drug reference"
+  },
+  "rag": {
+    "noFile": "No file uploaded",
+    "jobNotFound": "Job not found for this file",
+    "required": {
+      "source": "source is required.",
+      "sourceActive": "source and active are required.",
+      "collectionActive": "collection and active are required.",
+      "collectionType": "collection must be a string or null.",
+      "names": "oldName and newName are required.",
+      "name": "name is required."
+    },
+    "failedJobsCleaned_one": "Cleaned up {{count}} failed job.",
+    "failedJobsCleaned_other": "Cleaned up {{count}} failed jobs.",
+    "jobsCancelled_one": "Cancelled {{count}} job.",
+    "jobsCancelled_other": "Cancelled {{count}} jobs.",
+    "filesDeleted_one": "Deleted {{count}} file.",
+    "filesDeleted_other": "Deleted {{count}} files.",
+    "scanFailed": "Error scanning and syncing storage",
+    "reembedFailed": "Error during re-embed all",
+    "rebuildFailed": "Error during reset and rebuild",
+    "fileNotViewable": "File not found or not viewable",
+    "fileNotFound": "File not found",
+    "movedTo": "Moved to \"{{collection}}\".",
+    "movedToUncategorized": "Moved to Uncategorized.",
+    "collectionUpdateError": "Error updating file collection.",
+    "fileActive": "File is now active.",
+    "fileInactive": "File is now inactive.",
+    "activeUpdateError": "Error updating file active state.",
+    "uncategorized": "Uncategorized",
+    "collectionTurnedOn_one": "Turned on {{count}} file in \"{{label}}\".",
+    "collectionTurnedOn_other": "Turned on {{count}} files in \"{{label}}\".",
+    "collectionTurnedOff_one": "Turned off {{count}} file in \"{{label}}\".",
+    "collectionTurnedOff_other": "Turned off {{count}} files in \"{{label}}\".",
+    "collectionActiveError": "Error updating collection active state.",
+    "invalidCollectionNames": "Invalid collection names.",
+    "collectionRenamed": "Renamed \"{{oldName}}\" to \"{{newName}}\".",
+    "renameError": "Error renaming collection.",
+    "invalidCollectionName": "Invalid collection name.",
+    "collectionRemoved": "\"{{name}}\" removed. Files moved to Uncategorized.",
+    "deleteCollectionError": "Error deleting collection.",
+    "fileRemoved": "File removed from knowledge base.",
+    "fileRemoveError": "Error deleting file from knowledge base.",
+    "embed": {
+      "notTracked": "File is not a tracked knowledge-base source.",
+      "inflight": "A job for this file is already in progress. Wait for it to finish before re-queuing.",
+      "deleteFailed": "Failed to clear prior embeddings before re-embed.",
+      "dispatchFailed": "Failed to dispatch embed job for this file.",
+      "reembedQueued": "Re-embed queued for this file.",
+      "indexQueued": "Indexing queued for this file."
+    },
+    "sync": {
+      "withheldEmpty_one": "; left {{count}} indexed source under {{root}} untouched because that folder has no files (is the drive mounted?)",
+      "withheldEmpty_other": "; left {{count}} indexed sources under {{root}} untouched because that folder has no files (is the drive mounted?)",
+      "withheldMost_one": "; left {{count}} indexed source under {{root}} untouched because removing them would clear most of that folder (is it pointing at the right drive?)",
+      "withheldMost_other": "; left {{count}} indexed sources under {{root}} untouched because removing them would clear most of that folder (is it pointing at the right drive?)",
+      "orphansPurged_one": "; purged {{count}} orphaned source",
+      "orphansPurged_other": "; purged {{count}} orphaned sources",
+      "inSync": "Knowledge base is already in sync{{note}}",
+      "alreadyQueued": " ({{count}} already queued)",
+      "scanned_one": "Scanned {{count}} file, queued {{queued}} for embedding{{dedupe}}{{note}}",
+      "scanned_other": "Scanned {{count}} files, queued {{queued}} for embedding{{dedupe}}{{note}}",
+      "failed": "Error scanning and syncing knowledge base"
+    },
+    "reembed": {
+      "inflight": "Embed jobs are already in progress. Wait for the queue to drain (or clean up failed jobs) before triggering a bulk re-embed.",
+      "started_one": "Re-embedding {{count}} file. Existing points were replaced.",
+      "started_other": "Re-embedding {{count}} files. Existing points were replaced.",
+      "failed": "Error during re-embed"
+    },
+    "rebuild": {
+      "inflight": "Embed jobs are already in progress. Wait for the queue to drain (or clean up failed jobs) before triggering a reset.",
+      "started_one": "Collection wiped. Queued {{count}} file for a full rebuild.",
+      "started_other": "Collection wiped. Queued {{count}} files for a full rebuild.",
+      "failed": "Error during reset & rebuild"
+    },
+    "dispatchFailedSuffix_one": "{{count}} file failed to dispatch and is temporarily unindexed — run a sync rescan to recover.",
+    "dispatchFailedSuffix_other": "{{count}} files failed to dispatch and are temporarily unindexed — run a sync rescan to recover."
+  },
+  "chatImages": {
+    "tooMany": "Attach no more than {{max}} images.",
+    "cannotProcess": "Could not process \"{{name}}\".",
+    "tooLarge": "\"{{name}}\" exceeds the 8 MB per-image limit.",
+    "invalid": "\"{{name}}\" is not a valid image upload.",
+    "unsupported": "\"{{name}}\" is not supported. Use JPEG, PNG, or WebP.",
+    "animated": "Animated images are not supported.",
+    "tooLargeAfter": "\"{{name}}\" remains too large after image processing.",
+    "undecodable": "\"{{name}}\" could not be decoded as an image.",
+    "needUserMessage": "Images require a user message."
+  },
+  "ollama": {
+    "visionUnconfirmed": "NOMAD cannot confirm that \"{{model}}\" accepts images, and this image request failed. Choose a model marked \"Supports images\", or remove the image and try again.",
+    "multipartNeedsJson": "Multipart chat requests require a JSON payload.",
+    "multipartInvalidJson": "The multipart chat payload is not valid JSON.",
+    "modelNoImages": "The selected model \"{{model}}\" does not support image input.",
+    "serviceRecordMissing": "Ollama service record not found.",
+    "remoteClearedLocalRestored": "Remote Ollama cleared. Local Ollama container restored.",
+    "remoteCleared": "Remote Ollama configuration cleared.",
+    "metadataUrl": "URL must not point to the cloud instance metadata endpoint: {{host}}",
+    "urlScheme": "URL must use http or https scheme: {{scheme}}",
+    "invalidUrl": "Invalid URL.",
+    "remoteHttpError": "Could not connect to {{url}} (HTTP {{status}}). Make sure the server is running and accessible. For Ollama, start it with OLLAMA_HOST=0.0.0.0.",
+    "remoteUnreachable": "Could not connect to {{url}}. Make sure the server is running and reachable. For Ollama, start it with OLLAMA_HOST=0.0.0.0.",
+    "remoteConfigured": "Remote Ollama configured.",
+    "modelDeleted": "Model deleted: {{model}}",
+    "modelDownloadDispatched": "Download job dispatched for model: {{model}}",
+    "download": {
+      "needsNewerOllama": "This model requires a newer version of Ollama. Please update AI Assistant from the Apps page.",
+      "notFound": "Ollama could not find this model: {{error}}",
+      "failed": "Failed to download model: {{error}}"
+    }
+  },
+  "docker": {
+    "progress": {
+      "reinstallStarting": "Starting force reinstall for {{service}}...",
+      "stopping": "Stopping container...",
+      "removing": "Removing container...",
+      "noContainer": "No existing container found, proceeding with installation...",
+      "cleanupWarning": "Warning during container cleanup. Check server logs for details.",
+      "clearingVolumes": "Checking for volumes to clear...",
+      "volumeRemoved": "Removed volume: {{volume}}",
+      "noVolumes": "No volumes found to clear",
+      "volumeCleanupWarning": "Warning during volume cleanup. Check server logs for details.",
+      "recreating": "Recreating container...",
+      "checkingDependencies": "Checking dependencies for service {{service}}...",
+      "dependencyNotInstalled": "Dependency service {{dependency}} is not installed. Installing it first...",
+      "dependencyInstalled": "Dependency service {{dependency}} is already installed.",
+      "imageExists": "Docker image {{image}} already exists locally. Skipping pull...",
+      "pullingImage": "Pulling Docker image {{image}}...",
+      "preinstallDone": "Pre-install actions for {{app}} completed successfully.",
+      "gpuNvidia": "NVIDIA container runtime detected. Configuring container with GPU support...",
+      "gpuAmd": "AMD GPU detected. Using ROCm image with /dev/kfd and /dev/dri passthrough...",
+      "gpuAmdDisabled": "AMD GPU detected but acceleration is disabled via ai.amdGpuAcceleration. Using CPU-only configuration.",
+      "gpuNvidiaNoToolkit": "NVIDIA GPU detected but NVIDIA Container Toolkit is not installed. Using CPU-only configuration. Install the toolkit and reinstall AI Assistant for GPU acceleration: https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html",
+      "gpuNone": "No GPU detected. Using CPU-only configuration...",
+      "creating": "Creating Docker container for service {{service}}...",
+      "starting": "Starting Docker container for service {{service}}...",
+      "gpuAmdNoRocm": "AMD GPU detected, but this system has no usable ROCm device (/dev/kfd is missing, which means the amdgpu/ROCm kernel driver is not loaded or does not support this GPU). Installing CPU-only instead so the AI Assistant still works.",
+      "finalizing": "Finalizing installation of service {{service}}...",
+      "completed": "Service {{service}} installation completed successfully.",
+      "installError": "Error installing service {{service}}: {{error}}",
+      "kiwix": {
+        "sampleReady": "Wikipedia sample ready at {{path}}",
+        "libraryGenerated": "Generated kiwix library XML.",
+        "downloadFailed": "Failed to download Wikipedia ZIM file: {{error}}",
+        "migrating": "Migrating kiwix to library mode...",
+        "migrateLibraryBuilt": "Built kiwix library XML from existing ZIM files.",
+        "migrateRecreating": "Recreating kiwix container with library mode config...",
+        "migrated": "Kiwix successfully migrated to library mode.",
+        "copyingSample": "Copying the bundled Wikipedia sample to {{path}}...",
+        "downloadingSample": "Downloading Wikipedia ZIM file from {{url}}. This may take some time..."
+      },
+      "calibre": {
+        "existing": "Existing Calibre library found in books folder — leaving it as-is.",
+        "seeded": "Seeded an empty Calibre library into the books folder.",
+        "failed": "Failed to prepare the Calibre library: {{error}}"
+      },
+      "vaultwarden": {
+        "ready": "Vaultwarden HTTPS certificate is ready.",
+        "failed": "Failed to prepare the Vaultwarden certificate: {{error}}"
+      },
+      "meshcore": {
+        "ready": "MeshCore Web HTTPS certificate and config are ready.",
+        "failed": "Failed to prepare MeshCore Web: {{error}}"
+      },
+      "jellyfin": {
+        "ready": "Prepared media folders: {{folders}}.",
+        "failed": "Failed to prepare the Jellyfin media folders: {{error}}"
+      },
+      "update": {
+        "gpuNvidia": "NVIDIA container runtime detected. Configuring updated container with GPU support...",
+        "pulling": "Pulling image {{image}}...",
+        "stopping": "Stopping current container...",
+        "creating": "Creating updated container...",
+        "createFailed": "Failed to create new container: {{error}}. Rolling back...",
+        "starting": "Starting updated container...",
+        "startFailed": "Updated container failed to start: {{error}}. Rolling back to previous version...",
+        "complete": "Successfully updated {{service}} to {{version}}",
+        "healthFailed": "New container failed health check. Rolling back to previous version..."
+      },
+      "preinstallRunning": "Running pre-install actions for {{app}}…"
+    },
+    "notFoundOrNotInstalled": "Service {{service}} not found or not installed",
+    "containerNotFound": "Container for service {{service}} not found",
+    "stopped": "Service {{service}} stopped successfully",
+    "kiwixMigrated": "Kiwix migrated to library mode successfully.",
+    "restarted": "Service {{service}} restarted successfully",
+    "alreadyRunning": "Service {{service}} is already running",
+    "started": "Service {{service}} started successfully",
+    "invalidAction": "Invalid action: {{action}}. Use 'start', 'stop', or 'restart'.",
+    "notFound": "Service {{service}} not found",
+    "alreadyInstalled": "Service {{service}} is already installed",
+    "installInProgress": "Service {{service}} installation is already in progress",
+    "installStarted": "Service {{service}} installation initiated successfully. You can receive updates via server-sent events.",
+    "reinstallStarted": "Service {{service}} force reinstall initiated successfully. You can receive updates via server-sent events.",
+    "reinstallFailed": "Failed to force reinstall service {{service}}. Check server logs for details.",
+    "notInstalled": "Service {{service}} is not installed",
+    "operationInProgress": "Service {{service}} already has an operation in progress",
+    "updateInProgress": "Service {{service}} already has an update in progress",
+    "updateCreateFailed": "Failed to create updated container: {{error}}",
+    "updateStartFailed": "Update failed: new container did not start ({{error}}). Rolled back to previous version.",
+    "updated": "Service {{service}} updated to {{version}}",
+    "updateHealthFailed": "Update failed: new container did not stay running. Rolled back to previous version.",
+    "updateFailed": "Update failed. Check server logs for details.",
+    "uninstalled": "Service {{service}} uninstalled",
+    "noContainerFor": "No container found for {{service}}",
+    "reconfigured": "Service {{service}} reconfigured successfully",
+    "reconfigureFailed": "Reconfigure failed and was rolled back: {{error}}",
+    "actionFailed": {
+      "start": "Failed to start service {{service}}. Check server logs for details.",
+      "stop": "Failed to stop service {{service}}. Check server logs for details.",
+      "restart": "Failed to restart service {{service}}. Check server logs for details."
+    },
+    "portInUse": {
+      "port": "port {{port}}",
+      "unknownPort": "a required port",
+      "ollama": "Couldn't start because {{portText}} is already in use on this machine. This usually means Ollama is already installed and running directly on the host (outside NOMAD). Stop and disable the host Ollama service (e.g. \"sudo systemctl stop ollama\" then \"sudo systemctl disable ollama\"), then try again.",
+      "other": "Couldn't start because {{portText}} is already in use on this machine. Stop whatever is using {{portText}} on the host, then try again."
+    }
+  },
+  "contentUpdates": {
+    "checkFailed": "Failed to check for content updates. Please try again later.",
+    "alreadyDownloading": "A download is already in progress for {{id}}",
+    "dispatchFailed": "Failed to dispatch download job"
+  },
+  "releaseNotes": {
+    "unavailable": "Release-note emails are not available on Op BOREAL yet.",
+    "subscribed": "Successfully subscribed to release notes",
+    "failed": "Failed to subscribe: {{error}}"
+  },
+  "systemUpdate": {
+    "inProgress": "Update already in progress (stage: {{stage}})",
+    "started": "System update initiated. The admin container will restart during the process.",
+    "requestFailed": "Failed to request system update. Check server logs for details.",
+    "couldNotCheck": "Couldn't reach Op BOREAL's update information. This is normal when the node is offline."
+  },
+  "drugJobs": {
+    "storageUnavailable": "Storage drive not available: cannot write to {{path}} ({{error}})",
+    "noInternet": "No internet — connect to download FDA drug data. ({{error}})",
+    "partMissing": "Part {{part}}/{{total}} not downloaded ({{path}}). Run Download FDA data first.",
+    "nothingDownloaded": "Nothing downloaded — run Download FDA data first."
+  },
+  "autoUpdate": {
+    "eligibility": {
+      "upToDate": "Up to date",
+      "disabledAfterFailures": "Auto-update disabled after repeated failures",
+      "cooloffPending": "Cool-off pending",
+      "inCooloff": "In cool-off ({{hours}}h remaining)",
+      "eligible": "Eligible → {{version}}",
+      "pinnedLatest": "Pinned to :latest — cannot version-check",
+      "majorVersion": "Major version — manual update required",
+      "exceedsCap": "Exceeds data cap — update manually"
+    },
+    "blockers": {
+      "downloads_one": "{{count}} download in progress",
+      "downloads_other": "{{count}} downloads in progress",
+      "appBusy": "App has an operation in progress (status: {{status}})",
+      "sidecar": "Update sidecar is not available",
+      "systemUpdate": "A system update is already in progress (stage: {{stage}})",
+      "installs_one": "{{count}} app install/update in progress",
+      "installs_other": "{{count}} app installs/updates in progress",
+      "disk": "Insufficient disk space: {{free}} free, {{required}} required"
+    },
+    "run": {
+      "disabled": "Auto-update is disabled",
+      "appDisabled": "App auto-update is disabled",
+      "contentDisabled": "Content auto-update is disabled",
+      "outsideWindow": "Outside update window ({{start}}-{{end}})",
+      "eligibilityError": "Failed to determine eligible version: {{error}}",
+      "noEligible": "No eligible minor/patch update available (or still in cool-off)",
+      "noEligibleApps": "No eligible app updates (all current, in cool-off, or major-only)",
+      "noEligibleContent": "No eligible content updates",
+      "blocked": "Pre-flight blocked: {{blockers}}",
+      "ready": "Ready to update to {{tag}}",
+      "requested": "Update requested: {{tag}}",
+      "requestFailed": "Update request failed: {{error}}",
+      "appSummary": "{{updated}} updated, {{failed}} failed, {{skipped}} skipped",
+      "contentStarted": "{{count}} started",
+      "contentFailed": "{{count}} failed",
+      "contentOversize": "{{count}} skipped (exceeds cap)",
+      "contentDeferred": "{{count}} deferred (over budget)",
+      "failed": "Failed: {{error}}"
+    },
+    "autoDisabled": "Auto-update disabled after {{count}} consecutive failures. Last error: {{error}}",
+    "contentAutoDisabled": "Content auto-update disabled after {{count}} consecutive failures. Last error: {{error}}"
+  },
+  "customAppGuard": {
+    "hostPathNotAbsolute": "Volume host path \"{{path}}\" must be an absolute path.",
+    "containerPathNotAbsolute": "Volume container path \"{{path}}\" must be an absolute path.",
+    "colonInPath": "Volume paths must not contain a colon (\":\"): \"{{host}}\" → \"{{container}}\".",
+    "dockerSocket": "Mounting the Docker socket (\"{{path}}\") is not allowed — it grants full host control.",
+    "systemDirectory": "Mounting system directory \"{{path}}\" is not allowed.",
+    "installTree": "Mounting \"{{path}}\" would expose project-nomad's own files and is not allowed.",
+    "outsideStorageRoot": "Volume \"{{path}}\" is outside the managed storage root ({{root}}). Make sure you trust this image with access to that path.",
+    "invalidImage": "\"{{image}}\" is not a valid image reference.",
+    "untrustedRegistry": "Image is from \"{{registry}}\", which is outside project-nomad's trusted registries. Only install images you trust.",
+    "movingTagLatest": "Image \"{{image}}\" uses a moving tag (:latest). Pin a specific version for reproducible installs.",
+    "movingTagNone": "Image \"{{image}}\" uses a moving tag (no tag). Pin a specific version for reproducible installs."
+  },
+  "language": {
+    "unknown": "Unknown language.",
+    "unknownKey": "That text key doesn't exist.",
+    "badText": "Enter some text (at most 4,000 characters).",
+    "placeholders": "The text must keep the same placeholders as the English. Missing: {{missing}}. Not in the English: {{extra}}.",
+    "saved": "Text saved for this node.",
+    "reset": "Back to the shipped text.",
+    "importEmpty": "That file has no text to import.",
+    "imported": "Imported {{count}} entries; {{rejected}} skipped."
+  }
+}

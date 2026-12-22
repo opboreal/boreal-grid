@@ -1,0 +1,320 @@
+{
+  "common": {
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "install": "Installer",
+    "save": "Enregistrer",
+    "open": "Ouvrir",
+    "update": "Mettre à jour",
+    "updating": "Mise à jour...",
+    "start": "Démarrer",
+    "stop": "Arrêter",
+    "restart": "Redémarrer",
+    "delete": "Supprimer",
+    "uninstall": "Désinstaller",
+    "edit": "Modifier",
+    "refresh": "Actualiser",
+    "loading": "Chargement…",
+    "forceReinstall": "Forcer la réinstallation",
+    "checkForUpdates": "Rechercher des mises à jour",
+    "unknownError": "Erreur inconnue",
+    "resourceWarning": "Avertissement sur les ressources",
+    "installAnyway": "Je comprends — installer quand même",
+    "boundBy": "Actuellement utilisé par : {{usedBy}}. L’installation pourrait échouer.",
+    "offlineCheckUpdates": "Une connexion Internet est nécessaire pour rechercher des mises à jour.",
+    "checkUpdatesDispatchFailed": "Impossible de lancer la recherche de mises à jour",
+    "checkUpdatesFailed": "Échec de la recherche de mises à jour : {{message}}"
+  },
+  "categories": {
+    "all": "Toutes",
+    "installed": "Installées",
+    "productivity": "Productivité",
+    "media": "Médias",
+    "security": "Sécurité",
+    "networking": "Réseau",
+    "utility": "Utilitaires",
+    "ai": "IA",
+    "education": "Éducation",
+    "custom": "Personnalisées"
+  },
+  "settings": {
+    "pageTitle": "Paramètres des applications",
+    "heading": "Applications",
+    "intro": "Gérez les applications offertes sur votre nœud Op BOREAL. Une vérification nocturne détecte automatiquement les nouvelles versions de ces applications.",
+    "table": {
+      "name": "Nom",
+      "location": "Emplacement",
+      "installed": "Installée",
+      "version": "Version",
+      "actions": "Actions"
+    },
+    "errors": {
+      "offlineInstall": "Une connexion Internet est nécessaire pour installer des services.",
+      "installInternal": "Une erreur interne s’est produite lors de l’installation du service.",
+      "installFailed": "Échec de l’installation du service : {{message}}",
+      "affectInternal": "Une erreur interne s’est produite lors de l’action sur le service.",
+      "startFailed": "Échec du démarrage du service : {{message}}",
+      "stopFailed": "Échec de l’arrêt du service : {{message}}",
+      "restartFailed": "Échec du redémarrage du service : {{message}}",
+      "reinstallInternal": "Une erreur interne s’est produite lors de la réinstallation forcée du service.",
+      "reinstallFailed": "Échec de la réinstallation forcée du service : {{message}}",
+      "updateFailed": "Échec de la mise à jour",
+      "updateServiceFailed": "Échec de la mise à jour du service : {{message}}"
+    },
+    "installModal": {
+      "title": "Installer le service?",
+      "body": "Voulez-vous vraiment installer {{name}}? Le service sera démarré et rendu disponible sur votre nœud Op BOREAL. L’opération peut prendre un certain temps."
+    },
+    "forceReinstallModal": {
+      "title": "Forcer la réinstallation?",
+      "body": "Voulez-vous vraiment forcer la réinstallation de {{name}}? Cette action <strong>EFFACERA TOUTES LES DONNÉES</strong> de ce service et est irréversible. Ne le faites que si le service fonctionne mal et que les autres étapes de dépannage ont échoué."
+    },
+    "startModal": {
+      "title": "Démarrer le service?",
+      "body": "Voulez-vous vraiment démarrer {{name}}?"
+    },
+    "stopModal": {
+      "title": "Arrêter le service?",
+      "body": "Voulez-vous vraiment arrêter {{name}}?"
+    },
+    "restartModal": {
+      "title": "Redémarrer le service?",
+      "body": "Voulez-vous vraiment redémarrer {{name}}?"
+    }
+  },
+  "depot": {
+    "title": "Dépôt d’approvisionnement",
+    "subtitle": "Parcourez et installez des applications sélectionnées, ou ajoutez vos propres applications personnalisées à partir d’une image Docker.",
+    "working": "Traitement en cours...",
+    "offline": "Aucune connexion Internet. Vous ne pourrez peut-être pas télécharger de fichiers.",
+    "searchPlaceholder": "Rechercher des applications...",
+    "addCustomApp": "Ajouter une application personnalisée",
+    "noMatch": "Aucune application ne correspond à votre filtre.",
+    "installedCount": "Installées ({{count}})",
+    "availableCount": "Disponibles ({{count}})",
+    "migrateToGen2": "Comment migrer le contenu vers la 2e génération",
+    "migrateFromGen1": "Comment migrer le contenu de la 1re génération",
+    "migrationInstructions": "Instructions de migration",
+    "errors": {
+      "installFailed": "Impossible de lancer l’installation.",
+      "startFailed": "Impossible de démarrer le service.",
+      "stopFailed": "Impossible d’arrêter le service.",
+      "restartFailed": "Impossible de redémarrer le service.",
+      "reinstallFailed": "Impossible de lancer la réinstallation.",
+      "deleteFailed": "Impossible de supprimer l’application.",
+      "uninstallFailed": "Impossible de désinstaller l’application.",
+      "updateAppFailed": "Impossible de mettre à jour l’application.",
+      "updateServiceFailed": "Impossible de mettre à jour le service.",
+      "autoUpdateFailed": "Impossible d’enregistrer la préférence de mise à jour automatique.",
+      "loadForEditFailed": "Impossible de charger cette application pour la modifier."
+    },
+    "notifications": {
+      "autoUpdateOn": "Les mises à jour automatiques de {{name}} sont activées.",
+      "autoUpdateOff": "Les mises à jour automatiques de {{name}} sont désactivées."
+    },
+    "installModal": {
+      "title": "Installer {{name}}",
+      "body": "Cette action téléchargera et démarrera <strong>{{name}}</strong>.",
+      "bodyWithPort": "Cette action téléchargera et démarrera <strong>{{name}}</strong> sur le port <strong>{{port}}</strong>.",
+      "poweredBy": "Propulsé par {{name}}",
+      "checkingConflicts": "Recherche de conflits…",
+      "portInUse": "Le port {{port}} est déjà utilisé"
+    },
+    "startModal": {
+      "title": "Démarrer {{name}}",
+      "body": "Le conteneur sera démarré."
+    },
+    "stopModal": {
+      "title": "Arrêter {{name}}",
+      "body": "Le conteneur sera arrêté. Vos données sont conservées."
+    },
+    "restartModal": {
+      "title": "Redémarrer {{name}}",
+      "body": "Le conteneur sera brièvement arrêté, puis redémarré."
+    },
+    "reinstallModal": {
+      "title": "Forcer la réinstallation de {{name}}",
+      "confirm": "Effacer et réinstaller",
+      "warning": "Toutes les données de l’application seront supprimées. Cette action est irréversible.",
+      "body": "Le conteneur et ses volumes associés seront supprimés, puis une nouvelle installation commencera."
+    },
+    "deleteModal": {
+      "title": "Supprimer {{name}}",
+      "warning": "Cette application personnalisée sera définitivement supprimée.",
+      "body": "Le conteneur sera arrêté et supprimé. Les données des volumes de l’hôte resteront sur le disque."
+    },
+    "uninstallModal": {
+      "title": "Désinstaller {{name}}",
+      "warning": "L’application sera retirée de cet appareil.",
+      "body": "Le conteneur sera arrêté et supprimé, et l’application retournera au catalogue ci-dessous. Les données de l’application dans le dossier de stockage restent sur le disque; une réinstallation les retrouvera telles quelles."
+    },
+    "removeImage": "Supprimer aussi l’image Docker pour libérer de l’espace disque",
+    "card": {
+      "installing": "Installation",
+      "running": "En marche",
+      "stopped": "Arrêtée",
+      "customBadge": "personnalisée",
+      "modifiedBadge": "modifiée",
+      "modifiedTitle": "Vous avez personnalisé cette application; elle ne sera donc pas écrasée par les mises à jour du catalogue.",
+      "legacyBadge": "ancienne version",
+      "legacyTitle": "Il s’agit d’une ancienne version qui n’est plus maintenue. Installez la plateforme d’éducation actuelle à partir du catalogue, puis désinstallez celle-ci.",
+      "updateTo": "Mettre à jour vers {{version}}",
+      "updateAvailable": "Mise à jour disponible",
+      "manage": "Gérer",
+      "docs": "Documentation",
+      "logs": "Journaux",
+      "stats": "Statistiques",
+      "setCustomUrl": "Définir une URL personnalisée",
+      "autoUpdateOn": "Mise à jour automatique : activée",
+      "autoUpdateOff": "Mise à jour automatique : désactivée",
+      "autoUpdatesMasterOff": "Mises à jour automatiques désactivées — ouvrir les paramètres",
+      "updatePullLatest": "Mettre à jour (dernière image)",
+      "inProgress": "En cours…"
+    }
+  },
+  "customApp": {
+    "titleAdd": "Ajouter une application personnalisée",
+    "titleEdit": "Modifier l’application",
+    "saveRecreate": "Enregistrer et recréer",
+    "dockerImage": "Image Docker",
+    "imagePlaceholder": "p. ex. nginx:latest",
+    "displayName": "Nom affiché",
+    "displayNamePlaceholder": "Mon application",
+    "category": "Catégorie",
+    "categoryHelp": "Choisissez la catégorie la plus pertinente pour cette application. Cela facilite l’organisation visuelle et le filtrage.",
+    "icon": "Icône",
+    "iconHelp": "Choisissez l’icône affichée sur la carte de l’application.",
+    "iconPreview": "Aperçu de l’icône",
+    "iconOptions": {
+      "docker": "Docker (par défaut)",
+      "box": "Boîte",
+      "server": "Serveur",
+      "database": "Base de données",
+      "code": "Code",
+      "tool": "Outil",
+      "web": "Web",
+      "security": "Sécurité",
+      "media": "Médias",
+      "book": "Livre",
+      "notes": "Notes",
+      "compute": "Calcul",
+      "aiBot": "IA / robot",
+      "network": "Réseau",
+      "home": "Maison"
+    },
+    "portMappings": "Mappages de ports",
+    "addPort": "Ajouter un port",
+    "noPorts": "Aucun mappage de port — l’application ne sera pas accessible depuis un navigateur.",
+    "containerPort": "Port du conteneur",
+    "hostPort": "Port de l’hôte (8600+)",
+    "portsHelp": "Les ports de l’hôte devraient être dans la plage 8600+. Les applications personnalisées reçoivent des ports à partir de {{port}}.",
+    "checkingPorts": "Vérification de la disponibilité des ports…",
+    "volumeMounts": "Montages de volumes",
+    "addVolume": "Ajouter un volume",
+    "noVolumes": "Aucun volume — les données ne seront pas conservées entre les redémarrages.",
+    "hostPath": "Chemin sur l’hôte (absolu)",
+    "containerPath": "Chemin dans le conteneur",
+    "envVars": "Variables d’environnement",
+    "addVariable": "Ajouter une variable",
+    "noEnv": "Aucune variable d’environnement fournie.",
+    "resourceLimits": "Limites de ressources (facultatif)",
+    "memoryPlaceholder": "Mémoire (Mo) — 1024 par défaut",
+    "cpusPlaceholder": "Processeurs — 1 par défaut",
+    "limitsHelp": "Ces plafonds empêchent un conteneur hors de contrôle d’accaparer les ressources de l’hôte. Laissez vide pour utiliser les valeurs par défaut (1024 Mo / 1 processeur).",
+    "notAllowed": "Non autorisé",
+    "portInUse": "Le port {{port}} est déjà utilisé",
+    "restartNote": "Les conteneurs sont créés avec <code>--restart=unless-stopped</code>. Les données ne sont conservées que si vous ajoutez des montages de volumes ci-dessus.",
+    "errors": {
+      "nameImageRequired": "Le nom et l’image sont obligatoires.",
+      "resolveBlocked": "Réglez les problèmes bloquants avant l’installation.",
+      "createFailed": "Impossible de créer l’application personnalisée.",
+      "unexpected": "Erreur inattendue lors de la création de l’application personnalisée."
+    }
+  },
+  "appUrl": {
+    "title": "Définir une URL personnalisée",
+    "thisApp": "cette application",
+    "intro": "Indiquez d’où <name>{{name}}</name> s’ouvre — utile si vous y accédez par un mandataire inverse ou un DNS local. Laissez ce champ vide pour utiliser l’adresse par défaut ({{address}}).",
+    "defaultAddress": "hôte + port",
+    "defaultAddressWithPort": "hôte + port {{location}}",
+    "label": "URL personnalisée",
+    "clear": "Effacer",
+    "invalid": "Entrez une adresse http(s) valide (p. ex. https://jellyfin.myhomelab.net). Un simple nom d’hôte comme « jellyfin.lan » devient http://jellyfin.lan.",
+    "noScheme": "Aucun protocole? Nous utiliserons <mono>http://</mono> par défaut.",
+    "opensAs": "S’ouvre à l’adresse : <link>{{link}}</link>",
+    "opensAsDefault": "S’ouvre à l’adresse : <link>{{link}}</link> (par défaut)",
+    "saveFailed": "Impossible d’enregistrer l’URL personnalisée."
+  },
+  "updateModal": {
+    "title": "Mettre à jour le service",
+    "body": "Mettre à jour <strong>{{name}}</strong> de <code>{{from}}</code> à <code>{{to}}</code>?",
+    "preserved": "Vos données et votre configuration seront conservées pendant la mise à jour.",
+    "viewReleaseNotes": "Voir les notes de version",
+    "showVersions": "Afficher les versions disponibles",
+    "hideVersions": "Masquer les versions disponibles",
+    "loadingVersions": "Chargement des versions...",
+    "noVersions": "Aucune autre version disponible",
+    "latest": "La plus récente",
+    "releaseNotes": "Notes de version",
+    "majorWarning": "Il n’est pas recommandé de passer à une nouvelle version majeure (p. ex. 1.8.2 → 2.0.0) à moins d’avoir vérifié la compatibilité avec votre configuration actuelle. Consultez toujours les notes de version et faites un essai dans un environnement de préproduction si possible.",
+    "loadFailed": "Impossible de charger les versions disponibles"
+  },
+  "logs": {
+    "title": "Journaux — {{name}}",
+    "loadFailed": "Impossible de charger les journaux de ce conteneur.",
+    "empty": "Aucune sortie de journal."
+  },
+  "stats": {
+    "title": "Statistiques — {{name}}",
+    "notRunning": "Cette application n’est pas en marche. Démarrez-la pour voir l’utilisation des ressources en direct.",
+    "empty": "Aucune statistique disponible.",
+    "cpu": "Processeur",
+    "memory": "Mémoire",
+    "memoryValue": "{{used}} / {{limit}} ({{percent}})",
+    "updatesEvery": "Mise à jour toutes les 2 secondes."
+  },
+  "gpu": {
+    "title": "Processeur graphique inaccessible pour {{name}}",
+    "messageNvidia": "Votre système a un processeur graphique NVIDIA, mais {{name}} ne peut pas y accéder. L’IA fonctionne uniquement sur le processeur central, ce qui est nettement plus lent.",
+    "messageAmd": "Votre système a un processeur graphique AMD, mais {{name}} ne peut pas y accéder. L’IA fonctionne uniquement sur le processeur central, ce qui est nettement plus lent.",
+    "messageHsa": "Votre système a un processeur graphique AMD, mais {{name}} fonctionne uniquement sur le processeur central. Une réinstallation ne corrigera pas le problème : ce processeur graphique ne figure pas dans la liste des puces prises en charge par ROCm et nécessite une substitution de version GFX.",
+    "messageHsaWithTarget": "Votre système a un processeur graphique AMD, mais {{name}} fonctionne uniquement sur le processeur central. Une réinstallation ne corrigera pas le problème : ce processeur graphique ({{target}}) ne figure pas dans la liste des puces prises en charge par ROCm et nécessite une substitution de version GFX.",
+    "fixHsa": "Corriger : définir la substitution GFX",
+    "fixReinstall": "Corriger : réinstaller {{name}}",
+    "reinstallQueued": "{{name}} est en cours de réinstallation avec la prise en charge du processeur graphique. Cette page se rechargera sous peu.",
+    "forceReinstallFailed": "Échec de la réinstallation forcée",
+    "reinstallFailed": "Échec de la réinstallation : {{message}}",
+    "reinstallModal": {
+      "title": "Réinstaller {{name}}?",
+      "confirm": "Réinstaller",
+      "body": "Le conteneur {{name}} sera recréé avec la prise en charge du processeur graphique. Vos modèles téléchargés seront conservés. Le service sera brièvement indisponible pendant la réinstallation."
+    },
+    "hsaModal": {
+      "title": "Définir la substitution GFX AMD",
+      "confirm": "Enregistrer et réinstaller",
+      "intro": "ROCm fournit des noyaux GPU pour une liste fixe de puces AMD. Les processeurs graphiques Radeon intégrés absents de cette liste fonctionnent sur le processeur central, à moins que ROCm les traite comme une puce prise en charge, ce qui se règle avec HSA_OVERRIDE_GFX_VERSION.",
+      "rdna2": "Radeon 680M / 660M et autres processeurs graphiques intégrés RDNA 2 (gfx1031 à gfx1036) : 10.3.0",
+      "detected": "Processeur graphique détecté : {{gpu}}. Substitution actuelle : {{current}}.",
+      "notReported": "non signalé par Ollama",
+      "none": "aucune",
+      "recommended": "Recommandée pour ce processeur graphique : {{value}}.",
+      "label": "Substitution de version GFX",
+      "help": "L’enregistrement recrée le conteneur {{name}} avec cette substitution. Les modèles téléchargés sont conservés.",
+      "saveFailed": "Impossible d’enregistrer la substitution GFX : {{message}}"
+    }
+  },
+  "autoUpdate": {
+    "title": "Mises à jour automatiques des applications",
+    "enabled": "Mises à jour automatiques des applications activées.",
+    "disabled": "Mises à jour automatiques des applications désactivées.",
+    "failed": "Impossible de modifier le paramètre de mise à jour automatique des applications.",
+    "switchLabel": "Activer les mises à jour automatiques des applications",
+    "switchDescription": "Installe automatiquement les mises à jour mineures et correctives des applications que vous avez choisies (activez chaque application dans le Dépôt d’approvisionnement). Les versions majeures exigent toujours une mise à jour manuelle. Utilise la même plage horaire et le même délai d’attente que le calendrier principal ci-dessus.",
+    "windowLabel": "Plage de mise à jour :",
+    "windowInside": "{{start}}–{{end}} (actuellement dans la plage); délai d’attente de {{hours}} h.",
+    "windowOutside": "{{start}}–{{end}} (actuellement hors de la plage); délai d’attente de {{hours}} h.",
+    "lastRun": "Dernière exécution :",
+    "noApps": "Aucune application n’est encore inscrite. Activez la mise à jour automatique de chaque application dans le Dépôt d’approvisionnement.",
+    "upToDate": "(à jour)"
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "pageTitle": "Easy Setup Wizard",
+  "steps": {
+    "apps": "Apps",
+    "maps": "Maps",
+    "content": "Content",
+    "creatorPacks": "Creator Packs",
+    "ai": "AI",
+    "review": "Review",
+    "ariaLabel": "Progress"
+  },
+  "capabilities": {
+    "poweredBy": "Powered by {{name}}",
+    "installed": "Installed",
+    "information": {
+      "name": "Information Library",
+      "description": "Offline access to Wikipedia, medical references, how-to guides, and encyclopedias",
+      "features": {
+        "wikipedia": "Complete Wikipedia offline",
+        "medical": "Medical references and first aid guides",
+        "diy": "DIY repair guides and how-to content",
+        "gutenberg": "Project Gutenberg books and literature"
+      }
+    },
+    "education": {
+      "name": "Education Platform",
+      "description": "Interactive learning platform with video courses and exercises",
+      "features": {
+        "khan": "Khan Academy math and science courses",
+        "k12": "K-12 curriculum content",
+        "exercises": "Interactive exercises and quizzes",
+        "progress": "Progress tracking for learners"
+      }
+    },
+    "ai": {
+      "description": "Local AI chat that runs entirely on your hardware - no internet required",
+      "features": {
+        "private": "Private conversations that never leave your device",
+        "noInternet": "No internet connection needed after setup",
+        "help": "Ask questions, get help with writing, brainstorm ideas",
+        "local": "Runs on your own hardware with local AI models"
+      },
+      "confirmTurnOff": "Turning off AI will discard your AI model picks, indexing policy, and remote Ollama configuration. Continue?"
+    }
+  },
+  "apps": {
+    "heading": "What do you want Op BOREAL to do?",
+    "intro": "Select the capabilities you need. You can always add more later.",
+    "allInstalled": "All available capabilities are already installed!",
+    "manageApps": "Manage Apps",
+    "coreHeading": "Core Capabilities",
+    "remoteOllama": "Use remote Ollama instance",
+    "remoteOllamaFailed": "Failed to configure remote Ollama.",
+    "moreHeading": "Looking for more apps?",
+    "moreBody": "Notes, data tools, and the full catalog of add-on apps are available any time in Supply Depot.",
+    "openSupplyDepot": "Open Supply Depot"
+  },
+  "maps": {
+    "heading": "Choose Map Regions",
+    "intro": "Select map region collections to download for offline use. You can always download more regions later.",
+    "hint": "Only need a specific country, or want the whole world? Individual countries and a full global map can be installed any time from the <link>Maps Manager</link>.",
+    "empty": "No map collections available at this time."
+  },
+  "content": {
+    "heading": "Choose Content",
+    "introInformation": "Select content categories for offline knowledge.",
+    "introOther": "Configure content for your selected capabilities.",
+    "additionalHeading": "Additional Content",
+    "additionalSubtitle": "Curated collections for offline reference",
+    "noContent": "No content-based capabilities selected. You can skip this step or go back to select capabilities that require content."
+  },
+  "creatorPacks": {
+    "heading": "Stock Creator Packs",
+    "intro": "Branded video collections from creators, downloaded for offline viewing in Kiwix.",
+    "empty": "No creator packs available right now."
+  },
+  "ai": {
+    "heading": "Configure {{name}}",
+    "intro": "Choose models to download and set how {{name}} handles new content.",
+    "modelsHeading": "AI Models",
+    "modelsSubtitle": "Select models to download for offline AI",
+    "remoteTitle": "Remote Ollama selected",
+    "remoteMessage": "Models are managed on the remote machine. You can add models from Settings > AI Assistant after setup, note this is only supported when using Ollama, not LM Studio and other OpenAI API software.",
+    "size": "Size: {{size}}",
+    "supportsImages": "Supports images",
+    "noModels": "No recommended AI models available at this time.",
+    "ingestHeading": "Auto-index new content for {{name}}?",
+    "ingestQuestion": "When you add new ZIMs, documents, or curated content, should {{name}} index them automatically so it can search them while answering your questions?",
+    "ingestAlways": "Yes, always",
+    "ingestManual": "Ask me first",
+    "ingestChangeLater": "You can change this any time from the Knowledge Base panel inside AI Chat."
+  },
+  "review": {
+    "heading": "Review Your Selections",
+    "intro": "Review your choices before starting the setup process.",
+    "noneTitle": "No Selections Made",
+    "noneMessage": "You haven't selected anything to install or download. You can go back to make selections or go back to the home page.",
+    "capabilities": "Capabilities to Install",
+    "mapCollections": "Map Collections to Download ({{n}})",
+    "creatorPacks": "Creator Packs to Install ({{n}})",
+    "contentCategories": "Content Categories ({{n}})",
+    "files_one": "({{count}} file)",
+    "files_other": "({{count}} files)",
+    "wikipedia": "Wikipedia",
+    "noDownload": "No download",
+    "aiModels": "AI Models to Download ({{n}})",
+    "autoIndexHeading": "Auto-index Setting",
+    "autoIndexAlways": "New content will be <b>indexed automatically</b> as it arrives so {{name}} can search it.",
+    "autoIndexManual": "New content will <b>wait for you to opt in</b> from the Knowledge Base panel before {{name}} indexes it.",
+    "readyTitle": "Ready to Start",
+    "readyMessage": "Click 'Complete Setup' to begin installing apps and downloading content. This may take some time depending on your internet connection and the size of the downloads."
+  },
+  "offline": {
+    "title": "No Internet Connection",
+    "message": "You'll need an internet connection to proceed. Please connect to the internet and try again."
+  },
+  "notifications": {
+    "offline": "You must have an internet connection to complete the setup.",
+    "success": "Setup wizard completed! Your selections are being processed.",
+    "error": "An error occurred during setup. Some items may not have been processed."
+  },
+  "nav": {
+    "back": "Back",
+    "cancelHome": "Cancel & Go to Home",
+    "next": "Next",
+    "complete": "Complete Setup"
+  },
+  "summary": {
+    "withPacks": "{{capabilities}}, {{maps}}, {{categories}}, {{packs}}, {{models}} selected",
+    "withoutPacks": "{{capabilities}}, {{maps}}, {{categories}}, {{models}} selected",
+    "capability_one": "{{count}} capability",
+    "capability_other": "{{count}} capabilities",
+    "mapRegion_one": "{{count}} map region",
+    "mapRegion_other": "{{count}} map regions",
+    "contentCategory_one": "{{count}} content category",
+    "contentCategory_other": "{{count}} content categories",
+    "creatorPack_one": "{{count}} creator pack",
+    "creatorPack_other": "{{count}} creator packs",
+    "aiModel_one": "{{count}} AI model",
+    "aiModel_other": "{{count}} AI models"
+  },
+  "complete": {
+    "pageTitle": "Easy Setup Wizard Complete",
+    "offlineMessage": "It looks like you're not connected to the internet. Installing apps and downloading content will require an internet connection.",
+    "activityHeading": "App Installation Activity",
+    "backgroundTitle": "Running in the Background",
+    "backgroundMessage": "Feel free to leave this page at any time - your app installs and downloads will continue in the background! Please note, the Information Library (if installed) may be unavailable until all initial downloads complete.",
+    "goHome": "Go to Home"
+  }
+}

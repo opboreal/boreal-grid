@@ -1,0 +1,303 @@
+{
+  "common": {
+    "notAvailable": "N/A",
+    "percent": "{{value}}%",
+    "save": "Save",
+    "close": "Close",
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "unknownError": "Unknown error",
+    "settingUpdated": "Setting updated successfully.",
+    "settingUpdateFailed": "There was an error updating the setting. Please try again."
+  },
+  "info": {
+    "pageTitle": "System Information",
+    "subtitle": "Real-time monitoring and diagnostics • Last updated: {{time}} • Refreshing data every 30 seconds",
+    "aiAssistant": "AI Assistant",
+    "highMemory": {
+      "title": "Very High Memory Usage Detected",
+      "message": "System memory usage exceeds 90%. Performance degradation may occur."
+    },
+    "resources": {
+      "heading": "Resource Usage",
+      "cpu": "CPU Usage",
+      "cores_one": "{{count}} core",
+      "cores_other": "{{count}} cores",
+      "memory": "Memory Usage",
+      "swap": "Swap Usage",
+      "usedOfTotal": "{{used}} / {{total}}"
+    },
+    "details": {
+      "heading": "System Details",
+      "os": {
+        "title": "Operating System",
+        "distribution": "Distribution",
+        "kernel": "Kernel Version",
+        "architecture": "Architecture",
+        "hostname": "Hostname",
+        "platform": "Platform"
+      },
+      "processor": {
+        "title": "Processor",
+        "manufacturer": "Manufacturer",
+        "brand": "Brand",
+        "cores": "Cores",
+        "physicalCores": "Physical Cores",
+        "virtualization": "Virtualization"
+      },
+      "graphics": {
+        "title": "Graphics",
+        "numbered": "GPU {{n}} {{label}}",
+        "model": "Model",
+        "vendor": "Vendor",
+        "vram": "VRAM",
+        "vramValue": "{{value}} MB"
+      }
+    },
+    "gpuUnsupported": {
+      "title": "No GPU acceleration available",
+      "message": "A GPU is present, but Op BOREAL can only accelerate the AI Assistant on NVIDIA (CUDA) and AMD (ROCm) hardware. Inference will run on the CPU, so expect lower throughput than the hardware suggests.",
+      "messageIntel": "An Intel GPU is present, but Op BOREAL can only accelerate the AI Assistant on NVIDIA (CUDA) and AMD (ROCm) hardware. Inference will run on the CPU, so expect lower throughput than the hardware suggests."
+    },
+    "memory": {
+      "heading": "Memory Allocation",
+      "total": "Total RAM",
+      "used": "Used RAM",
+      "available": "Available RAM",
+      "utilized": "{{percent}}% Utilized"
+    },
+    "storage": {
+      "heading": "Storage Devices",
+      "normal": "Normal",
+      "warning": "Warning - Usage High",
+      "critical": "Critical - Disk Almost Full",
+      "none": "No storage devices detected"
+    },
+    "status": {
+      "heading": "System Status",
+      "uptime": "System Uptime",
+      "cpuCores": "CPU Cores",
+      "storageDevices": "Storage Devices",
+      "uptimeDays": "{{d}}d {{h}}h {{m}}m",
+      "uptimeHours": "{{h}}h {{m}}m",
+      "uptimeMinutes": "{{m}}m"
+    }
+  },
+  "update": {
+    "pageTitle": "System Update",
+    "intro": "Keep your Op BOREAL node up to date with the latest features and improvements.",
+    "stages": {
+      "idle": "Preparing Update",
+      "starting": "Starting Update",
+      "pulling": "Pulling Images",
+      "pulled": "Images Pulled",
+      "recreating": "Recreating Containers",
+      "complete": "Update Complete",
+      "error": "Update Failed"
+    },
+    "errors": {
+      "startFailed": "Failed to start update",
+      "fetchLogsFailed": "Failed to fetch update logs",
+      "checkFailed": "Failed to check for updates"
+    },
+    "notify": {
+      "available": "Update available: {{version}}",
+      "upToDate": "System is up to date",
+      "subscribed": "Successfully subscribed to release notes!",
+      "subscribeFailed": "Failed to subscribe: {{error}}",
+      "subscribeError": "Error subscribing to release notes: {{error}}"
+    },
+    "alerts": {
+      "failedTitle": "Update Failed",
+      "restartingTitle": "Container Restarting",
+      "restartingMessage": "The admin container is restarting. This page will reload automatically when the update is complete.",
+      "connectionLostTitle": "Connection Temporarily Lost (Expected)",
+      "connectionLostMessage": "You may see error notifications while the backend restarts during the update. This is completely normal and expected. Connection should be restored momentarily.",
+      "backupTitle": "Backup Reminder",
+      "backupMessage": "While updates are designed to be safe, it's always recommended to backup any critical data before proceeding.",
+      "downtimeTitle": "Temporary Downtime",
+      "downtimeMessage": "Services will be briefly unavailable during the update process. This typically takes 2-5 minutes depending on your internet connection."
+    },
+    "status": {
+      "available": "Update Available",
+      "upToDate": "System Up to Date",
+      "availableMessage": "A new version ({{version}}) is available for your Op BOREAL node.",
+      "upToDateMessage": "Your system is running the latest version!",
+      "currentVersion": "Current Version",
+      "latestVersion": "Latest Version",
+      "progress": "{{percent}}% complete"
+    },
+    "actions": {
+      "start": "Start Update",
+      "noUpdate": "No Update Available",
+      "checkAgain": "Check Again",
+      "viewLogs": "View Update Logs"
+    },
+    "steps": {
+      "heading": "What happens during an update?",
+      "pullTitle": "Pull Latest Images",
+      "pullText": "Downloads the newest Docker images for all core containers",
+      "recreateTitle": "Recreate Containers",
+      "recreateText": "Safely stops and recreates all core containers with the new images",
+      "reloadTitle": "Automatic Reload",
+      "reloadText": "This page will automatically reload when the update is complete"
+    },
+    "earlyAccess": {
+      "heading": "Early Access",
+      "label": "Enable Early Access",
+      "description": "Receive release candidate (RC) versions before they are officially released. Note: RC versions may contain bugs and are not recommended for environments where stability and data integrity are critical."
+    },
+    "newsletter": {
+      "pitch": "Want to stay updated with the latest from Op BOREAL? Subscribe to receive release notes directly to your inbox. Unsubscribe anytime.",
+      "emailPlaceholder": "Your email address",
+      "subscribe": "Subscribe",
+      "privacy": "We care about your privacy. Op BOREAL will never share your email with third parties or send you spam."
+    },
+    "logs": {
+      "title": "Update Logs",
+      "empty": "No logs available yet..."
+    },
+    "boreal": {
+      "notCheckedTitle": "Not checked yet",
+      "notCheckedMessage": "This node hasn't checked for Op BOREAL updates yet. Press Check Again when it's online.",
+      "couldNotCheckTitle": "Couldn't check for updates",
+      "couldNotCheck": "Couldn't reach Op BOREAL's update information. This is normal when the node is offline. The answer below is from the last good check.",
+      "lastChecked": "Last checked {{when}}",
+      "readNotes": "Read the release notes",
+      "howHeading": "How Op BOREAL is updated",
+      "howText": "This node only checks whether a newer version exists. It never downloads or installs anything by itself. During testing, you update a node by hand on the node itself, following the steps in the release notes."
+    }
+  },
+  "autoUpdate": {
+    "heading": "Automatic Core Updates",
+    "cooloffOptions": {
+      "h24": "24 hours (1 day)",
+      "h48": "48 hours (2 days)",
+      "h72": "72 hours (3 days)",
+      "h168": "7 days"
+    },
+    "notify": {
+      "settingFailed": "Failed to update auto-update setting.",
+      "enabled": "Automatic updates enabled.",
+      "disabled": "Automatic updates disabled.",
+      "scheduleSaved": "Auto-update schedule saved.",
+      "scheduleFailed": "Failed to save auto-update schedule."
+    },
+    "disabledTitle": "Automatic Core Updates Disabled",
+    "disabledFallback": "Automatic core updates were disabled after repeated failures.",
+    "enableLabel": "Enable Automatic Core Updates",
+    "enableDescription": "Automatically install minor and patch updates during your chosen window. Major versions always require a manual update due to their potentially breaking nature.",
+    "windowStart": "Window Start",
+    "windowEnd": "Window End",
+    "serverTime": "Local server time",
+    "cooloffLabel": "Cool-off Period",
+    "cooloffHelp": "Delay after a release is published",
+    "saveSchedule": "Save Schedule",
+    "statusLabel": "Status:",
+    "eligible": "Eligible update ready: {{version}}",
+    "noEligible": "No eligible update — system is current or the latest release is a major version / still in cool-off.",
+    "windowLabel": "Update window:",
+    "insideWindow": "Currently inside the window",
+    "outsideWindow": "Currently outside the window",
+    "lastCheck": "Last check:",
+    "lastError": "Last error:"
+  },
+  "advanced": {
+    "pageTitle": "Advanced Settings | Op BOREAL",
+    "heading": "Advanced",
+    "intro": "Advanced configuration for operators. These settings are optional — the defaults work for most deployments.",
+    "connectivity": {
+      "heading": "Connectivity",
+      "text": "Op BOREAL periodically checks whether it can reach the internet. By default it probes Cloudflare's utility endpoint with a few fallbacks. Set a custom endpoint below if your network blocks the defaults. Leave blank to use the built-in defaults.",
+      "envTitle": "Managed by environment variable",
+      "envMessage": "The INTERNET_STATUS_TEST_URL environment variable is set and takes precedence over this setting. Remove it to manage the test URL here.",
+      "label": "Internet Status Test URL",
+      "help": "A single http(s) URL used to check connectivity. Any HTTP response counts as online."
+    },
+    "proxy": {
+      "heading": "Reverse Proxy",
+      "text": "If you reach Op BOREAL through a reverse proxy or a local DNS name, enter the address of the “Service Logs & Metrics” page here. Leave blank to use the default (port 19999 on this server).",
+      "label": "Service Logs & Metrics URL",
+      "help": "Where the Dozzle container is reachable, e.g. https://logs.example.com or logs.lan"
+    },
+    "validation": {
+      "testUrlProtocol": "Test URL must use http or https.",
+      "testUrlInvalid": "Test URL must be a valid URL (e.g. \"https://example.com\").",
+      "logsUrlProtocol": "Service logs URL must use http or https.",
+      "logsUrlInvalid": "Service logs URL must be a valid URL (e.g. \"https://logs.example.com\")."
+    }
+  },
+  "legal": {
+    "pageTitle": "Legal Notices | Op BOREAL",
+    "heading": "Legal Notices",
+    "license": {
+      "heading": "License Agreement",
+      "downstream": "Op BOREAL™ is a downstream distribution of Project N.O.M.A.D. by Crosstalk Solutions, LLC, with changes by the Op BOREAL project. Op BOREAL is not affiliated with or endorsed by Crosstalk Solutions, LLC.",
+      "englishNote": ""
+    },
+    "thirdParty": {
+      "heading": "Third-Party Software Attribution",
+      "intro": "Op BOREAL, through Project N.O.M.A.D., integrates the following open source projects. We are grateful to their developers and communities:",
+      "kiwix": "Offline Wikipedia and content reader (GPL-3.0 License)",
+      "kolibri": "Offline learning platform by Learning Equality (MIT License)",
+      "ollama": "Local large language model runtime (MIT License)",
+      "cyberchef": "Data analysis and encoding toolkit by GCHQ (Apache 2.0 License)",
+      "flatnotes": "Self-hosted note-taking application (MIT License)",
+      "qdrant": "Vector search engine for AI knowledge base (Apache 2.0 License)"
+    },
+    "privacy": {
+      "heading": "Privacy Statement",
+      "intro": "Op BOREAL is designed with privacy as a core principle:",
+      "telemetry": "<b>Zero Telemetry:</b> Op BOREAL does not collect, transmit, or store any usage data, analytics, or telemetry.",
+      "localFirst": "<b>Local-First:</b> All your data, downloaded content, AI conversations, and notes remain on your device.",
+      "noAccounts": "<b>No Accounts Required:</b> Op BOREAL operates without user accounts or authentication by default.",
+      "networkOptional": "<b>Network Optional:</b> An internet connection is only required to download content or updates. All installed features work fully offline."
+    },
+    "content": {
+      "heading": "Content Disclaimer",
+      "sources": "Op BOREAL provides tools to download and access content from third-party sources including Wikipedia, Wikibooks, medical references, educational platforms, and other publicly available resources.",
+      "noGuarantee": "Crosstalk Solutions, LLC does not create, control, verify, or guarantee the accuracy, completeness, or reliability of any third-party content. The inclusion of any content does not constitute an endorsement.",
+      "responsibility": "Users are responsible for evaluating the appropriateness and accuracy of any content they download and use."
+    },
+    "medical": {
+      "heading": "Medical and Emergency Information Disclaimer",
+      "intro": "Some content available through Op BOREAL includes medical references, first aid guides, and emergency preparedness information. This content is provided for general informational purposes only.",
+      "notSubstitute": "This information is NOT a substitute for professional medical advice, diagnosis, or treatment.",
+      "seekAdvice": "Always seek the advice of qualified health providers with questions about medical conditions.",
+      "neverDisregard": "Never disregard professional medical advice or delay seeking it because of something you read in offline content.",
+      "emergency": "In a medical emergency, call emergency services immediately if available.",
+      "outdated": "Medical information may become outdated. Verify critical information with current professional sources when possible."
+    },
+    "storage": {
+      "heading": "Data Storage",
+      "intro": "All data associated with Op BOREAL is stored locally on your device:",
+      "installDir": "Installation Directory:",
+      "content": "Downloaded Content:",
+      "appData": "<b>Application Data:</b> Stored in Docker volumes on your local system",
+      "control": "You maintain full control over your data. Uninstalling Op BOREAL or deleting these directories will permanently remove all associated data."
+    }
+  },
+  "support": {
+    "pageTitle": "Support the Project | Project NOMAD",
+    "heading": "Support the Project",
+    "intro": "Project NOMAD is 100% free and open source — no subscriptions, no paywalls, no catch. If you'd like to help keep the project going, here are a few ways to show your support.",
+    "coffee": {
+      "heading": "Buy Us a Coffee",
+      "text": "Every contribution helps fund development, server costs, and new content packs for NOMAD. Even a small donation goes a long way.",
+      "button": "Support on Ko-fi"
+    },
+    "rogue": {
+      "heading": "Need Help With Your Home Network?",
+      "bannerAlt": "Rogue Support — Conquer Your Home Network",
+      "text": "Rogue Support is a networking consultation service for home users. Think of it as Uber for computer networking — expert help when you need it.",
+      "visit": "Visit Rogue.Support"
+    },
+    "other": {
+      "heading": "Other Ways to Help",
+      "star": "<link>Star the project on GitHub</link> — it helps more people discover NOMAD",
+      "report": "<link>Report bugs and suggest features</link> — every report makes NOMAD better",
+      "share": "Share NOMAD with someone who'd use it — word of mouth is the best marketing",
+      "discord": "<link>Join the Discord community</link> — hang out, share your build, help other users"
+    }
+  }
+}

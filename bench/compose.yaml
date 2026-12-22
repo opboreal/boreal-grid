@@ -1,0 +1,137 @@
+# BOREAL bench Base node (Op BOREAL).
+#
+# Recreated 2026-12-16: the first version was never committed, because the
+# root .gitignore drops every compose.yaml (NOMAD keeps deployed copies with
+# real secrets out of git). bench/.gitignore now lets this one file through;
+# the secrets live in bench/.env, which stays ignored.
+#
+# Runs on amd64 and arm64 unchanged: every image below is multi-arch, and
+# Docker picks the host's architecture.
+#
+# Own names, network and ports (2026-12-18), so Op BOREAL runs beside NOMAD on
+# one machine: containers boreal_*, project boreal (network boreal_default),
+# dashboard on host port 1867. The dashboard uses the same names for the apps
+# it installs (admin/app/boreal/names.ts). NOMAD keeps nomad_*,
+# project-nomad_default and 8080; nothing here touches them.
+name: boreal
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  admin:
+    image: boreal/base-node:bench
+    build:
+      context: ..
+      dockerfile: Dockerfile
+      args:
+        VERSION: ${BOREAL_VERSION:-dev}   # up.sh sets it from ../VERSION
+    container_name: boreal_admin
+    logging: *default-logging
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${BOREAL_PORT:-1867}:8080"   # host 1867 -> container 8080 (PORT below stays 8080)
+    volumes:
+      - ${BOREAL_STORAGE:-/opt/boreal-bench/storage}:/app/storage
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - NODE_ENV=production
+      - NOMAD_STORAGE_PATH=${BOREAL_STORAGE:-/opt/boreal-bench/storage}
+      - PORT=8080
+      - LOG_LEVEL=info
+      - APP_KEY=${APP_KEY:?run ./up.sh to create bench/.env}
+      - HOST=0.0.0.0
+      - URL=${BOREAL_URL:-http://localhost:${BOREAL_PORT:-1867}}
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_DATABASE=nomad
+      - DB_USER=nomad_user
+      - DB_PASSWORD=${DB_PASSWORD:?run ./up.sh to create bench/.env}
+      - DB_NAME=nomad
+      - DB_SSL=false
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - DISABLE_COMPRESSION=false
+      - BOREAL_CATALOG_URL=${BOREAL_CATALOG_URL:-http://catalog/catalog}
+      # ADR 0006: node default language; an older BOREAL_CATALOG_LOCALE in .env still counts
+      - BOREAL_DEFAULT_LOCALE=${BOREAL_DEFAULT_LOCALE:-${BOREAL_CATALOG_LOCALE:-en}}
+      - BOREAL_SHOW_UNBUILT=${BOREAL_SHOW_UNBUILT:-false}
+      - BOREAL_UPSTREAM_UPDATES=false
+      # Op BOREAL's own services (admin/app/boreal/config.ts). Sharing benchmarks
+      # still needs the owner's switch in Settings > Benchmark.
+      - BOREAL_RELEASES_URL=${BOREAL_RELEASES_URL:-https://content.opboreal.ca/catalog/releases/latest.json}
+      - BOREAL_BENCHMARK_URL=${BOREAL_BENCHMARK_URL:-https://benchmarks.opboreal.ca}
+      # Hidden: also offer NOMAD's community leaderboard (off until agreed with NOMAD).
+      - BOREAL_NOMAD_LEADERBOARD=${BOREAL_NOMAD_LEADERBOARD:-false}
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      catalog:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  catalog:
+    image: nginx:1.27-alpine
+    container_name: boreal_catalog
+    logging: *default-logging
+    restart: unless-stopped
+    volumes:
+      - ../catalog:/usr/share/nginx/html/catalog:ro
+      - ./catalog-nginx.conf:/etc/nginx/conf.d/default.conf:ro
+
+  dozzle:
+    # Log viewer behind Settings > "Service Logs & Metrics" (port 19999, NOMAD's
+    # 9999 + 10000). Read-only: container actions and shell are off.
+    image: amir20/dozzle:v10.0
+    container_name: boreal_dozzle
+    logging: *default-logging
+    restart: unless-stopped
+    ports:
+      - "19999:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    environment:
+      - DOZZLE_ENABLE_ACTIONS=false
+      - DOZZLE_ENABLE_SHELL=false
+
+  mysql:
+    image: mysql:8.0
+    container_name: boreal_mysql
+    logging: *default-logging
+    restart: unless-stopped
+    environment:
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:?run ./up.sh to create bench/.env}
+      - MYSQL_DATABASE=nomad
+      - MYSQL_USER=nomad_user
+      - MYSQL_PASSWORD=${DB_PASSWORD:?run ./up.sh to create bench/.env}
+    volumes:
+      - ${BOREAL_DATA:-/opt/boreal-bench}/mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    container_name: boreal_redis
+    logging: *default-logging
+    restart: unless-stopped
+    volumes:
+      - ${BOREAL_DATA:-/opt/boreal-bench}/redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10

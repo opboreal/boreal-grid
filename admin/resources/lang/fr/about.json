@@ -1,0 +1,10 @@
+{
+  "page": {
+    "hello": "Bonjour de la page À propos!"
+  },
+  "brand": {
+    "logoAlt": "Logo d’Op BOREAL",
+    "upstreamCredit": "Conçu à partir de Project N.O.M.A.D.",
+    "slogan": "Initiative canadienne de résilience hors ligne"
+  }
+}

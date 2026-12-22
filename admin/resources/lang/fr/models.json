@@ -1,0 +1,145 @@
+{
+  "downloads": {
+    "title": "Téléchargements de modèles en cours",
+    "cancel": "Annuler le téléchargement",
+    "percentOfTotal": "{{percent}} % / 100 %",
+    "percent": "{{percent}} %",
+    "downloading": "Téléchargement…",
+    "downloadingWithSpeed": "Téléchargement… {{speed}}",
+    "empty": "Aucun téléchargement de modèle en cours",
+    "cancelModal": {
+      "title": "Annuler le téléchargement?",
+      "confirm": "Annuler le téléchargement",
+      "keep": "Continuer le téléchargement",
+      "question": "Arrêter le téléchargement de <model>{{model}}</model>?",
+      "body": "Les données déjà téléchargées resteront sur le disque. Si vous téléchargez de nouveau ce modèle plus tard, le téléchargement reprendra là où il s’est arrêté au lieu de recommencer."
+    }
+  },
+  "page": {
+    "headTitle": "Paramètres de {{name}} | Op BOREAL",
+    "intro": "Gérez facilement les paramètres et les modèles installés de {{name}}. Nous vous recommandons de commencer par de petits modèles pour voir comment ils se comportent sur votre système avant de passer à de plus gros.",
+    "notInstalled": "Les dépendances de {{name}} ne sont pas installées. Installez-les pour gérer les modèles d’IA.",
+    "notAvailable": "s. o.",
+    "delete": "Supprimer",
+    "notify": {
+      "refreshed": "Liste des modèles actualisée depuis le serveur distant.",
+      "downloadStarted": "Téléchargement du modèle {{model}} lancé. Cela peut prendre un certain temps.",
+      "installFailed": "Une erreur s’est produite lors de l’installation du modèle {{model}}. Veuillez réessayer.",
+      "deleted": "Modèle supprimé : {{model}}.",
+      "deleteFailed": "Une erreur s’est produite lors de la suppression du modèle {{model}}. Veuillez réessayer.",
+      "settingUpdated": "Paramètre mis à jour.",
+      "settingFailed": "Une erreur s’est produite lors de la mise à jour du paramètre. Veuillez réessayer."
+    },
+    "deleteModal": {
+      "title": "Supprimer le modèle?",
+      "confirm": "Supprimer",
+      "cancel": "Annuler",
+      "body": "Voulez-vous vraiment supprimer ce modèle? Vous devrez le télécharger de nouveau pour l’utiliser plus tard."
+    },
+    "settings": {
+      "title": "Paramètres",
+      "suggestions": {
+        "label": "Suggestions de clavardage",
+        "description": "Afficher des amorces de conversation générées par l’IA dans l’interface de clavardage"
+      },
+      "flashAttention": {
+        "label": "Flash Attention",
+        "description": "Active OLLAMA_FLASH_ATTENTION=1 pour une meilleure efficacité de la mémoire. Désactivez-le en cas d’instabilité. Prend effet après la réinstallation de l’assistant IA."
+      },
+      "autoThinking": {
+        "label": "Utiliser la réflexion automatiquement quand un modèle la prend en charge",
+        "description": "Définit la valeur par défaut pour les modèles capables de réfléchir. Vous pouvez toujours activer ou désactiver la réflexion pour un modèle donné dans la fenêtre de clavardage."
+      },
+      "rag": {
+        "label": "Recherche dans la base de connaissances",
+        "description": "Chercher des documents pertinents dans votre base de connaissances avant de répondre. Désactivez cette option pour économiser de la mémoire et accélérer les réponses quand votre base de connaissances est petite ou vide. C’est le même interrupteur que celui de la fenêtre de clavardage."
+      },
+      "assistantName": {
+        "label": "Nom de l’assistant",
+        "help": "Donnez à votre assistant IA un nom personnalisé qui sera utilisé dans l’interface de clavardage et ailleurs dans l’application.",
+        "placeholder": "Assistant IA"
+      },
+      "tasksModel": {
+        "label": "Modèle de tâches",
+        "help": "Petit modèle rapide utilisé pour le travail en arrière-plan, comme les titres de conversation et les suggestions. Laissez-le réglé sur le modèle de clavardage pour utiliser le même modèle que la conversation. Évitez les modèles de raisonnement ici — ils sont lents pour les tâches courtes et accessoires.",
+        "useChatModel": "Utiliser le modèle de clavardage",
+        "notInstalled": "{{model}} (non installé)"
+      },
+      "minRelevance": {
+        "label": "Pertinence de la base de connaissances",
+        "help": "À quel point un passage de la base de connaissances doit correspondre à votre question avant d’être utilisé dans une réponse. Un réglage plus strict écarte les passages sans rapport; trop strict, il écarte aussi des passages vraiment utiles. Quand aucun passage n’atteint le seuil, l’assistant répond plutôt à partir de ses propres connaissances.",
+        "custom": "Personnalisé ({{value}})",
+        "options": {
+          "off": "Désactivé — utiliser tous les passages trouvés",
+          "lenient": "Souple",
+          "balanced": "Équilibré (recommandé)",
+          "strict": "Strict"
+        }
+      },
+      "relevanceCheck": {
+        "label": "Revérifier les correspondances de la base de connaissances",
+        "description": "Avant de répondre, demander au modèle de tâches si les passages trouvés portent vraiment sur votre question, et les écarter (sans les citer) si ce n’est pas le cas. Utile surtout avec de grandes bibliothèques comme Wikipédia ou le Projet Gutenberg, où quelque chose semble toujours similaire. Exige un modèle de tâches performant (environ 8B paramètres ou plus); les modèles plus petits rejettent trop de bonnes correspondances. Ajoute un court délai à chaque réponse."
+      },
+      "responseStyle": {
+        "label": "Style de réponse",
+        "help": "À quel point l’assistant prend des risques en choisissant son prochain mot. Auto suit les recommandations de l’auteur du modèle et complète le reste; cela convient à la plupart des gens. Ciblé donne des réponses plus courtes, plus stables et plus reproductibles, et convient mieux à la recherche d’information. Créatif varie davantage sa formulation, au détriment d’une partie de l’exactitude.",
+        "options": {
+          "auto": "Auto (recommandé)",
+          "focused": "Ciblé (factuel, reproductible)",
+          "creative": "Créatif (varié, exploratoire)",
+          "off": "Valeurs par défaut du moteur (ne rien envoyer)"
+        }
+      },
+      "contextWindow": {
+        "label": "Fenêtre de contexte",
+        "help": "Quantité de conversation et de contexte de la base de connaissances que chaque réponse peut prendre en compte. Auto la dimensionne pour chaque modèle selon sa limite d’entraînement et la mémoire disponible. Choisir une valeur fixe un plafond — elle peut réduire la fenêtre pour économiser de la mémoire, mais ne l’agrandit jamais au-delà de ce que le modèle prend en charge.",
+        "auto": "Auto (recommandé)",
+        "tokens": "{{size}} jetons",
+        "inEffect": "Actuellement en vigueur : {{list}}. Les changements s’appliquent aux nouvelles conversations."
+      }
+    },
+    "installed": {
+      "title": "Modèles installés",
+      "empty": "Aucun modèle installé. Parcourez le catalogue de modèles ci-dessous pour commencer.",
+      "columns": {
+        "model": "Modèle",
+        "parameters": "Paramètres",
+        "diskSize": "Taille sur le disque",
+        "action": "Action"
+      }
+    },
+    "remote": {
+      "title": "Connexion à distance",
+      "intro": "Connectez-vous à n’importe quel serveur d’API compatible OpenAI — Ollama, LM Studio, llama.cpp et d’autres sont pris en charge. Pour une instance Ollama distante, l’hôte doit être démarré avec <code>OLLAMA_HOST=0.0.0.0</code>.",
+      "urlLabel": "URL de l’API Ollama/OpenAI distante",
+      "urlPlaceholder": "http://192.168.1.100:11434  (ou :1234 pour les applications compatibles avec l’API OpenAI)",
+      "saveAndTest": "Enregistrer et tester",
+      "clear": "Effacer",
+      "configureFailed": "Impossible de configurer l’Ollama distant.",
+      "cleared": "Configuration de l’Ollama distant effacée.",
+      "clearFailed": "Impossible d’effacer l’Ollama distant.",
+      "outsideWarning": "Cette adresse est hors de votre réseau local. Les questions, l’historique des conversations et des extraits de la bibliothèque de ce nœud y seraient envoyés, et l’assistant cesserait de fonctionner quand le nœud est hors ligne."
+    },
+    "catalog": {
+      "title": "Modèles",
+      "ollamaOnly": {
+        "title": "Le téléchargement de modèles n’est possible qu’avec un moteur Ollama.",
+        "message": "Si vous êtes connecté à un hôte d’API OpenAI (p. ex. LM Studio), téléchargez les modèles directement dans cette application."
+      },
+      "searchPlaceholder": "Rechercher des modèles de langage…",
+      "refresh": "Actualiser les modèles",
+      "install": "Installer",
+      "loadMore": "Charger plus",
+      "columns": {
+        "name": "Nom",
+        "estimatedPulls": "Téléchargements estimés",
+        "lastUpdated": "Dernière mise à jour",
+        "tag": "Étiquette",
+        "inputType": "Type d’entrée",
+        "contextSize": "Taille du contexte",
+        "modelSize": "Taille du modèle",
+        "action": "Action"
+      }
+    }
+  }
+}

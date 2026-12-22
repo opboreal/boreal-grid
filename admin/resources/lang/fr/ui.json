@@ -1,0 +1,196 @@
+{
+  "actions": {
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "close": "Fermer",
+    "save": "Enregistrer"
+  },
+  "loading": {
+    "plain": "Chargement",
+    "ellipsis": "Chargement..."
+  },
+  "nav": {
+    "backToHome": "Retour à l’accueil"
+  },
+  "brand": {
+    "lockup": "Tableau de bord {{mark}}",
+    "versionLine": "Tableau de bord {{name}} v{{version}}"
+  },
+  "settingsNav": {
+    "title": "Paramètres",
+    "supplyDepot": "Dépôt d’approvisionnement",
+    "benchmark": "Banc d’essai",
+    "contentExplorer": "Explorateur de contenu",
+    "contentManager": "Gestionnaire de contenu",
+    "creatorPacks": "Trousses de créateurs",
+    "mapsManager": "Gestionnaire de cartes",
+    "serviceLogs": "Journaux et mesures des services",
+    "checkForUpdates": "Rechercher des mises à jour",
+    "system": "Système",
+    "advanced": "Avancé",
+    "apiReference": "Référence de l’API",
+    "supportProject": "Soutenir le projet",
+    "legalNotices": "Mentions légales"
+  },
+  "sidebar": {
+    "close": "Fermer le panneau latéral"
+  },
+  "theme": {
+    "day": "Mode jour",
+    "night": "Mode nuit",
+    "switchToDay": "Passer au mode jour",
+    "switchToNight": "Passer au mode nuit"
+  },
+  "alert": {
+    "dismiss": "Fermer l’alerte"
+  },
+  "whatsNew": {
+    "title": "Nouveautés de la version {{version}}",
+    "releaseNotes": "Voir les notes de version",
+    "v1_34": {
+      "creatorPacks": "Trousses de créateurs – installez des trousses de vidéos choisies de vos créateurs préférés et regardez-les entièrement hors ligne.",
+      "medicationReference": "Référence sur les médicaments – consultation hors ligne des étiquettes de médicaments de la FDA pour une information rapide et fiable sur les médicaments.",
+      "benchmarkV2": "Score de banc d’essai v2 – un modèle de notation reconstruit, avec télémesure en direct pendant le test et votre score dévoilé à la fin.",
+      "nomadMd": "NOMAD.md – donnez à votre assistant IA des instructions permanentes qu’il suit dans chaque conversation.",
+      "kbCollections": "Collections de la base de connaissances – regroupez par sujet ce que l’assistant consulte, pour que les réponses restent pertinentes."
+    }
+  },
+  "fadingImage": {
+    "alt": "Image en fondu"
+  },
+  "linkTile": {
+    "addTitle": "Ajouter un lien",
+    "editTitle": "Modifier le lien",
+    "addConfirm": "Ajouter le lien",
+    "saveFailed": "Impossible d’enregistrer ce lien.",
+    "addFailed": "Impossible d’ajouter ce lien. Un lien portant ce nom existe peut-être déjà.",
+    "intro": "Ajoutez un raccourci vers un service que vous utilisez déjà, sur cet appareil ou ailleurs sur votre réseau. {{name}} ne le gère pas; il ajoute simplement un bouton à votre tableau de bord.",
+    "nameLabel": "Nom",
+    "namePlaceholder": "NAS du salon",
+    "urlLabel": "URL",
+    "urlInvalid": "Entrez une URL valide, par exemple {{example1}} ou {{example2}}.",
+    "opensAs": "S’ouvre à l’adresse : <url>{{url}}</url>",
+    "notSetYet": "pas encore définie",
+    "descriptionLabel": "Description (facultatif)",
+    "descriptionPlaceholder": "Photos et sauvegardes",
+    "iconLabel": "Icône",
+    "colorLabel": "Couleur",
+    "colorHelp": "Les liens restent en contour plutôt que remplis, quelle que soit la couleur choisie, pour qu’on les distingue des applications gérées par {{name}}.",
+    "colors": {
+      "green": "Vert",
+      "olive": "Olive",
+      "orange": "Orange",
+      "red": "Rouge",
+      "sand": "Sable",
+      "stone": "Pierre"
+    },
+    "icons": {
+      "IconServer": "Serveur",
+      "IconDatabase": "Base de données",
+      "IconWorld": "Monde",
+      "IconWifi": "Wi-Fi",
+      "IconAntenna": "Antenne",
+      "IconBroadcast": "Diffusion",
+      "IconBrandDocker": "Docker",
+      "IconCpu": "Processeur",
+      "IconHome": "Maison",
+      "IconBox": "Boîte",
+      "IconFolderOpen": "Dossier ouvert",
+      "IconMovie": "Film",
+      "IconBooks": "Livres",
+      "IconBook": "Livre",
+      "IconLibrary": "Bibliothèque",
+      "IconMap": "Carte",
+      "IconNotes": "Notes",
+      "IconFileDescription": "Document",
+      "IconCode": "Code",
+      "IconTool": "Outil",
+      "IconSettings": "Paramètres",
+      "IconShieldCheck": "Bouclier avec crochet",
+      "IconShieldLock": "Bouclier avec cadenas",
+      "IconRobot": "Robot",
+      "IconBrain": "Cerveau",
+      "IconPlant": "Plante",
+      "IconChefHat": "Toque de chef",
+      "IconSchool": "École",
+      "IconStethoscope": "Stéthoscope",
+      "IconSearch": "Recherche",
+      "IconCloudDownload": "Téléchargement infonuagique",
+      "IconCloudUpload": "Téléversement infonuagique",
+      "IconLogs": "Journaux",
+      "IconPlayerPlay": "Lecture",
+      "IconExternalLink": "Lien externe",
+      "IconWand": "Baguette magique"
+    }
+  },
+  "debugInfo": {
+    "button": "Infos de débogage",
+    "title": "Infos de débogage",
+    "intro": "Ces informations système ne sont pas sensibles; vous pouvez les communiquer lorsque vous signalez un problème. Aucun mot de passe, adresse IP ni clé d’API n’est inclus.",
+    "loadFailed": "Impossible de charger les infos de débogage. Veuillez réessayer.",
+    "copy": "Copier dans le presse-papiers",
+    "copied": "Copié!",
+    "openIssue": "Ouvrir un billet sur GitHub"
+  },
+  "infoTooltip": {
+    "moreInfo": "Plus d’information"
+  },
+  "progress": {
+    "downloadComplete": "Téléchargement terminé",
+    "estimatedSpeed": "Vitesse estimée : {{speed}}"
+  },
+  "storage": {
+    "title": "Stockage",
+    "selectedSuffix": "(+{{size}} sélectionnés)",
+    "current": "Actuel ({{size}})",
+    "selected": "Sélection (+{{size}})",
+    "exceeds": "Dépasse l’espace disponible de {{size}}",
+    "remainFree": "{{size}} resteront libres"
+  },
+  "downloads": {
+    "title": "Téléchargements en cours",
+    "failed": "Échec du téléchargement",
+    "failedWithReason": "Échec du téléchargement : {{reason}}",
+    "dismissFailed": "Retirer le téléchargement échoué",
+    "retryTitle": "Relancer le téléchargement",
+    "retry": "Réessayer",
+    "retrying": "Nouvel essai...",
+    "openPageTitle": "Ouvrir la page de téléchargement de la ressource",
+    "downloadPage": "Page de téléchargement",
+    "keep": "Conserver",
+    "cancelTitle": "Annuler le téléchargement",
+    "waiting": "En attente...",
+    "downloading": "Téléchargement...",
+    "downloadingWithSpeed": "Téléchargement... {{speed}}",
+    "stalled": "Aucune donnée reçue depuis {{minutes}} min...",
+    "none": "Aucun téléchargement en cours"
+  },
+  "installActivity": {
+    "title": "Activité d’installation",
+    "noMessage": "Aucun message fourni"
+  },
+  "table": {
+    "noRecords": "Aucun enregistrement trouvé",
+    "expandRow": "Développer la ligne",
+    "collapseRow": "Réduire la ligne"
+  },
+  "disks": {
+    "nasStorage": "Stockage NAS",
+    "unknown": "Inconnu"
+  },
+  "mapMarkers": {
+    "colors": {
+      "orange": "Orange",
+      "red": "Rouge",
+      "green": "Vert",
+      "blue": "Bleu",
+      "purple": "Violet",
+      "yellow": "Jaune"
+    }
+  },
+  "api": {
+    "httpError": "Erreur HTTP : {{status}}",
+    "benchmarkAlreadySubmitted": "Ce banc d’essai a déjà été soumis au dépôt",
+    "benchmarkSubmitFailed": "Impossible de soumettre le banc d’essai"
+  }
+}

@@ -1,0 +1,30 @@
+Op BOREAL
+Copyright 2026 Op BOREAL contributors
+
+This product is a downstream distribution of Project N.O.M.A.D.
+(https://github.com/Crosstalk-Solutions/project-nomad), Copyright Crosstalk
+Solutions, LLC, licensed under the Apache License, Version 2.0 (see LICENSE).
+The upstream source was imported unmodified at commit
+f0786a0fa5daf3f3fd6a8e9ee6d49f2bed0a836f (v1.35.3, 8 December 2026).
+
+Files changed by Op BOREAL are listed in docs/boreal/CHANGES-FROM-NOMAD.md,
+and changed source files carry a "Modified by Op BOREAL" note.
+
+"Project N.O.M.A.D." and "Crosstalk Solutions" are names of their owners.
+Op BOREAL is not affiliated with or endorsed by Crosstalk Solutions, LLC.
+
+Offline content packs listed in catalog/ keep their own licences; each
+catalog entry records its licence and credit line.
+
+Third-party files bundled in this repository:
+
+- install/wikipedia_en_100_mini_2026-01.zim: a sample of Wikipedia articles
+  by Wikipedia contributors, CC BY-SA 4.0
+  (https://creativecommons.org/licenses/by-sa/4.0/), packaged by Kiwix/openZIM.
+  Media files carry their own licences.
+- admin/resources/geodata/ne_50m_admin_0_countries.geojson: Natural Earth
+  (https://www.naturalearthdata.com), public domain.
+- admin/tests/eval/corpus/: test documents; each file's header names its
+  source and licence (Project Gutenberg public domain texts, MDN Web Docs by
+  Mozilla Contributors under CC BY-SA 2.5, Python documentation under the
+  PSF License Version 2).

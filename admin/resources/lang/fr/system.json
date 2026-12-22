@@ -1,0 +1,304 @@
+{
+  "common": {
+    "notAvailable": "S.O.",
+    "percent": "{{value}} %",
+    "save": "Enregistrer",
+    "close": "Fermer",
+    "enabled": "Activée",
+    "disabled": "Désactivée",
+    "unknownError": "Erreur inconnue",
+    "settingUpdated": "Paramètre mis à jour.",
+    "settingUpdateFailed": "Une erreur s’est produite lors de la mise à jour du paramètre. Veuillez réessayer."
+  },
+  "info": {
+    "pageTitle": "Information sur le système",
+    "subtitle": "Surveillance et diagnostics en temps réel • Dernière mise à jour : {{time}} • Données actualisées toutes les 30 secondes",
+    "aiAssistant": "Assistant IA",
+    "highMemory": {
+      "title": "Utilisation de la mémoire très élevée",
+      "message": "L’utilisation de la mémoire du système dépasse 90 %. Les performances pourraient se dégrader."
+    },
+    "resources": {
+      "heading": "Utilisation des ressources",
+      "cpu": "Utilisation du processeur",
+      "cores_one": "{{count}} cœur",
+      "cores_many": "{{count}} cœurs",
+      "cores_other": "{{count}} cœurs",
+      "memory": "Utilisation de la mémoire",
+      "swap": "Utilisation de l’espace d’échange",
+      "usedOfTotal": "{{used}} / {{total}}"
+    },
+    "details": {
+      "heading": "Détails du système",
+      "os": {
+        "title": "Système d’exploitation",
+        "distribution": "Distribution",
+        "kernel": "Version du noyau",
+        "architecture": "Architecture",
+        "hostname": "Nom d’hôte",
+        "platform": "Plateforme"
+      },
+      "processor": {
+        "title": "Processeur",
+        "manufacturer": "Fabricant",
+        "brand": "Marque",
+        "cores": "Cœurs",
+        "physicalCores": "Cœurs physiques",
+        "virtualization": "Virtualisation"
+      },
+      "graphics": {
+        "title": "Carte graphique",
+        "numbered": "{{label}} (GPU {{n}})",
+        "model": "Modèle",
+        "vendor": "Fabricant",
+        "vram": "Mémoire vidéo",
+        "vramValue": "{{value}} Mo"
+      }
+    },
+    "gpuUnsupported": {
+      "title": "Aucune accélération GPU disponible",
+      "message": "Un GPU est présent, mais Op BOREAL ne peut accélérer l’assistant IA que sur du matériel NVIDIA (CUDA) ou AMD (ROCm). L’inférence s’exécutera sur le processeur; attendez-vous donc à un débit inférieur à ce que le matériel laisse supposer.",
+      "messageIntel": "Un GPU Intel est présent, mais Op BOREAL ne peut accélérer l’assistant IA que sur du matériel NVIDIA (CUDA) ou AMD (ROCm). L’inférence s’exécutera sur le processeur; attendez-vous donc à un débit inférieur à ce que le matériel laisse supposer."
+    },
+    "memory": {
+      "heading": "Répartition de la mémoire",
+      "total": "Mémoire vive totale",
+      "used": "Mémoire vive utilisée",
+      "available": "Mémoire vive disponible",
+      "utilized": "{{percent}} % utilisée"
+    },
+    "storage": {
+      "heading": "Périphériques de stockage",
+      "normal": "Normal",
+      "warning": "Avertissement – utilisation élevée",
+      "critical": "Critique – disque presque plein",
+      "none": "Aucun périphérique de stockage détecté"
+    },
+    "status": {
+      "heading": "État du système",
+      "uptime": "Temps de fonctionnement",
+      "cpuCores": "Cœurs du processeur",
+      "storageDevices": "Périphériques de stockage",
+      "uptimeDays": "{{d}} j {{h}} h {{m}} min",
+      "uptimeHours": "{{h}} h {{m}} min",
+      "uptimeMinutes": "{{m}} min"
+    }
+  },
+  "update": {
+    "pageTitle": "Mise à jour du système",
+    "intro": "Gardez votre nœud Op BOREAL à jour avec les dernières fonctions et améliorations.",
+    "stages": {
+      "idle": "Préparation de la mise à jour",
+      "starting": "Démarrage de la mise à jour",
+      "pulling": "Téléchargement des images",
+      "pulled": "Images téléchargées",
+      "recreating": "Recréation des conteneurs",
+      "complete": "Mise à jour terminée",
+      "error": "Échec de la mise à jour"
+    },
+    "errors": {
+      "startFailed": "Impossible de lancer la mise à jour",
+      "fetchLogsFailed": "Impossible d’obtenir les journaux de mise à jour",
+      "checkFailed": "Impossible de vérifier les mises à jour"
+    },
+    "notify": {
+      "available": "Mise à jour disponible : {{version}}",
+      "upToDate": "Le système est à jour",
+      "subscribed": "Abonnement aux notes de version confirmé!",
+      "subscribeFailed": "Échec de l’abonnement : {{error}}",
+      "subscribeError": "Erreur lors de l’abonnement aux notes de version : {{error}}"
+    },
+    "alerts": {
+      "failedTitle": "Échec de la mise à jour",
+      "restartingTitle": "Redémarrage du conteneur",
+      "restartingMessage": "Le conteneur d’administration redémarre. Cette page se rechargera automatiquement une fois la mise à jour terminée.",
+      "connectionLostTitle": "Connexion temporairement perdue (normal)",
+      "connectionLostMessage": "Des notifications d’erreur peuvent s’afficher pendant que le serveur redémarre au cours de la mise à jour. C’est tout à fait normal. La connexion devrait être rétablie sous peu.",
+      "backupTitle": "Rappel de sauvegarde",
+      "backupMessage": "Les mises à jour sont conçues pour être sûres, mais il est toujours recommandé de sauvegarder vos données essentielles avant de continuer.",
+      "downtimeTitle": "Interruption temporaire",
+      "downtimeMessage": "Les services seront brièvement indisponibles pendant la mise à jour. Cela prend habituellement de 2 à 5 minutes, selon votre connexion Internet."
+    },
+    "status": {
+      "available": "Mise à jour disponible",
+      "upToDate": "Système à jour",
+      "availableMessage": "Une nouvelle version ({{version}}) est disponible pour votre nœud Op BOREAL.",
+      "upToDateMessage": "Votre système utilise la dernière version!",
+      "currentVersion": "Version actuelle",
+      "latestVersion": "Dernière version",
+      "progress": "{{percent}} % terminé"
+    },
+    "actions": {
+      "start": "Lancer la mise à jour",
+      "noUpdate": "Aucune mise à jour disponible",
+      "checkAgain": "Vérifier de nouveau",
+      "viewLogs": "Voir les journaux de mise à jour"
+    },
+    "steps": {
+      "heading": "Que se passe-t-il pendant une mise à jour?",
+      "pullTitle": "Téléchargement des dernières images",
+      "pullText": "Télécharge les plus récentes images Docker de tous les conteneurs principaux",
+      "recreateTitle": "Recréation des conteneurs",
+      "recreateText": "Arrête et recrée de façon sécuritaire tous les conteneurs principaux avec les nouvelles images",
+      "reloadTitle": "Rechargement automatique",
+      "reloadText": "Cette page se rechargera automatiquement une fois la mise à jour terminée"
+    },
+    "earlyAccess": {
+      "heading": "Accès anticipé",
+      "label": "Activer l’accès anticipé",
+      "description": "Recevez les versions candidates (RC) avant leur publication officielle. Remarque : les versions RC peuvent contenir des bogues et ne sont pas recommandées là où la stabilité et l’intégrité des données sont essentielles."
+    },
+    "newsletter": {
+      "pitch": "Vous voulez suivre les nouveautés d’Op BOREAL? Abonnez-vous pour recevoir les notes de version directement dans votre boîte de réception. Vous pouvez vous désabonner en tout temps.",
+      "emailPlaceholder": "Votre adresse courriel",
+      "subscribe": "S’abonner",
+      "privacy": "Nous respectons votre vie privée. Op BOREAL ne communiquera jamais votre adresse courriel à des tiers et ne vous enverra jamais de pourriel."
+    },
+    "logs": {
+      "title": "Journaux de mise à jour",
+      "empty": "Aucun journal disponible pour le moment…"
+    },
+    "boreal": {
+      "notCheckedTitle": "Pas encore vérifié",
+      "notCheckedMessage": "Ce nœud n’a pas encore vérifié s’il existe des mises à jour d’Op BOREAL. Appuyez sur Vérifier de nouveau quand il est en ligne.",
+      "couldNotCheckTitle": "Impossible de vérifier les mises à jour",
+      "couldNotCheck": "Impossible de joindre les informations de mise à jour d’Op BOREAL. C’est normal quand le nœud est hors ligne. La réponse ci-dessous vient de la dernière vérification réussie.",
+      "lastChecked": "Dernière vérification : {{when}}",
+      "readNotes": "Lire les notes de version",
+      "howHeading": "Comment Op BOREAL est mis à jour",
+      "howText": "Ce nœud vérifie seulement s’il existe une version plus récente. Il ne télécharge et n’installe jamais rien de lui-même. Pendant la phase d’essai, on met un nœud à jour à la main, sur le nœud lui-même, en suivant les étapes des notes de version."
+    }
+  },
+  "autoUpdate": {
+    "heading": "Mises à jour automatiques du système de base",
+    "cooloffOptions": {
+      "h24": "24 heures (1 jour)",
+      "h48": "48 heures (2 jours)",
+      "h72": "72 heures (3 jours)",
+      "h168": "7 jours"
+    },
+    "notify": {
+      "settingFailed": "Impossible de modifier le paramètre de mise à jour automatique.",
+      "enabled": "Mises à jour automatiques activées.",
+      "disabled": "Mises à jour automatiques désactivées.",
+      "scheduleSaved": "Horaire des mises à jour automatiques enregistré.",
+      "scheduleFailed": "Impossible d’enregistrer l’horaire des mises à jour automatiques."
+    },
+    "disabledTitle": "Mises à jour automatiques du système de base désactivées",
+    "disabledFallback": "Les mises à jour automatiques du système de base ont été désactivées après des échecs répétés.",
+    "enableLabel": "Activer les mises à jour automatiques du système de base",
+    "enableDescription": "Installe automatiquement les mises à jour mineures et correctives pendant la plage horaire choisie. Les versions majeures exigent toujours une mise à jour manuelle, car elles peuvent introduire des changements incompatibles.",
+    "windowStart": "Début de la plage",
+    "windowEnd": "Fin de la plage",
+    "serverTime": "Heure locale du serveur",
+    "cooloffLabel": "Délai de carence",
+    "cooloffHelp": "Délai après la publication d’une version",
+    "saveSchedule": "Enregistrer l’horaire",
+    "statusLabel": "État :",
+    "eligible": "Mise à jour admissible prête : {{version}}",
+    "noEligible": "Aucune mise à jour admissible — le système est à jour, ou la dernière version est une version majeure ou encore dans son délai de carence.",
+    "windowLabel": "Plage de mise à jour :",
+    "insideWindow": "Actuellement dans la plage",
+    "outsideWindow": "Actuellement hors de la plage",
+    "lastCheck": "Dernière vérification :",
+    "lastError": "Dernière erreur :"
+  },
+  "advanced": {
+    "pageTitle": "Paramètres avancés | Op BOREAL",
+    "heading": "Paramètres avancés",
+    "intro": "Configuration avancée pour les opérateurs. Ces paramètres sont facultatifs — les valeurs par défaut conviennent à la plupart des installations.",
+    "connectivity": {
+      "heading": "Connectivité",
+      "text": "Op BOREAL vérifie régulièrement s’il peut joindre Internet. Par défaut, il interroge le point de terminaison utilitaire de Cloudflare, avec quelques solutions de rechange. Indiquez ci-dessous un point de terminaison personnalisé si votre réseau bloque ceux par défaut. Laissez le champ vide pour utiliser les valeurs intégrées.",
+      "envTitle": "Géré par une variable d’environnement",
+      "envMessage": "La variable d’environnement INTERNET_STATUS_TEST_URL est définie et a priorité sur ce paramètre. Supprimez-la pour gérer l’URL de test ici.",
+      "label": "URL de test de la connexion Internet",
+      "help": "Une seule URL http(s) servant à vérifier la connectivité. Toute réponse HTTP signifie que le nœud est en ligne."
+    },
+    "proxy": {
+      "heading": "Mandataire inverse",
+      "text": "Si vous accédez à Op BOREAL par un mandataire inverse ou un nom DNS local, entrez ici l’adresse de la page « Journaux et métriques des services ». Laissez le champ vide pour utiliser l’adresse par défaut (port 19999 de ce serveur).",
+      "label": "URL des journaux et métriques des services",
+      "help": "Adresse où le conteneur Dozzle est accessible, p. ex. https://logs.example.com ou logs.lan"
+    },
+    "validation": {
+      "testUrlProtocol": "L’URL de test doit utiliser http ou https.",
+      "testUrlInvalid": "L’URL de test doit être une URL valide (p. ex. « https://example.com »).",
+      "logsUrlProtocol": "L’URL des journaux des services doit utiliser http ou https.",
+      "logsUrlInvalid": "L’URL des journaux des services doit être une URL valide (p. ex. « https://logs.example.com »)."
+    }
+  },
+  "legal": {
+    "pageTitle": "Mentions légales | Op BOREAL",
+    "heading": "Mentions légales",
+    "license": {
+      "heading": "Contrat de licence",
+      "downstream": "Op BOREAL™ est une distribution dérivée de Project N.O.M.A.D. de Crosstalk Solutions, LLC, modifiée par le projet Op BOREAL. Op BOREAL n’est ni affilié à Crosstalk Solutions, LLC ni approuvé par cette entreprise.",
+      "englishNote": "Le texte de la licence ci-dessous est reproduit dans sa version originale anglaise, qui seule fait foi."
+    },
+    "thirdParty": {
+      "heading": "Logiciels tiers",
+      "intro": "Op BOREAL, par l’intermédiaire de Project N.O.M.A.D., intègre les projets libres suivants. Nous remercions leurs développeurs et leurs communautés :",
+      "kiwix": "Lecteur hors ligne de Wikipédia et d’autres contenus (licence GPL-3.0)",
+      "kolibri": "Plateforme d’apprentissage hors ligne de Learning Equality (licence MIT)",
+      "ollama": "Moteur d’exécution local de grands modèles de langage (licence MIT)",
+      "cyberchef": "Boîte à outils d’analyse et d’encodage de données du GCHQ (licence Apache 2.0)",
+      "flatnotes": "Application de prise de notes autohébergée (licence MIT)",
+      "qdrant": "Moteur de recherche vectorielle pour la base de connaissances de l’IA (licence Apache 2.0)"
+    },
+    "privacy": {
+      "heading": "Déclaration de confidentialité",
+      "intro": "Op BOREAL est conçu avec la protection de la vie privée comme principe fondamental :",
+      "telemetry": "<b>Aucune télémétrie :</b> Op BOREAL ne recueille, ne transmet ni ne conserve aucune donnée d’utilisation, statistique ou télémétrie.",
+      "localFirst": "<b>Local d’abord :</b> toutes vos données, vos contenus téléchargés, vos conversations avec l’IA et vos notes restent sur votre appareil.",
+      "noAccounts": "<b>Aucun compte requis :</b> par défaut, Op BOREAL fonctionne sans comptes d’utilisateur ni authentification.",
+      "networkOptional": "<b>Réseau facultatif :</b> une connexion Internet n’est nécessaire que pour télécharger du contenu ou des mises à jour. Toutes les fonctions installées fonctionnent entièrement hors ligne."
+    },
+    "content": {
+      "heading": "Avis de non-responsabilité sur le contenu",
+      "sources": "Op BOREAL fournit des outils pour télécharger et consulter du contenu provenant de sources tierces, dont Wikipédia, Wikibooks, des ouvrages de référence médicaux, des plateformes éducatives et d’autres ressources accessibles au public.",
+      "noGuarantee": "Crosstalk Solutions, LLC ne crée, ne contrôle, ne vérifie ni ne garantit l’exactitude, l’exhaustivité ou la fiabilité d’aucun contenu tiers. L’inclusion d’un contenu ne constitue pas une approbation.",
+      "responsibility": "Il revient aux utilisateurs d’évaluer la pertinence et l’exactitude de tout contenu qu’ils téléchargent et utilisent."
+    },
+    "medical": {
+      "heading": "Avis de non-responsabilité sur l’information médicale et d’urgence",
+      "intro": "Certains contenus offerts par Op BOREAL comprennent des ouvrages de référence médicaux, des guides de premiers soins et de l’information sur la préparation aux urgences. Ce contenu est fourni à titre d’information générale seulement.",
+      "notSubstitute": "Cette information NE remplace PAS les conseils, le diagnostic ou le traitement d’un professionnel de la santé.",
+      "seekAdvice": "Consultez toujours un professionnel de la santé qualifié pour toute question sur un problème de santé.",
+      "neverDisregard": "Ne négligez jamais l’avis d’un professionnel de la santé et ne tardez jamais à le demander à cause d’une information lue dans du contenu hors ligne.",
+      "emergency": "En cas d’urgence médicale, appelez immédiatement les services d’urgence s’ils sont accessibles.",
+      "outdated": "L’information médicale peut devenir désuète. Lorsque c’est possible, vérifiez toute information critique auprès de sources professionnelles à jour."
+    },
+    "storage": {
+      "heading": "Stockage des données",
+      "intro": "Toutes les données associées à Op BOREAL sont stockées localement sur votre appareil :",
+      "installDir": "Répertoire d’installation :",
+      "content": "Contenu téléchargé :",
+      "appData": "<b>Données des applications :</b> stockées dans des volumes Docker sur votre système local",
+      "control": "Vous gardez le plein contrôle de vos données. La désinstallation d’Op BOREAL ou la suppression de ces répertoires effacera définitivement toutes les données associées."
+    }
+  },
+  "support": {
+    "pageTitle": "Soutenir le projet | Project NOMAD",
+    "heading": "Soutenir le projet",
+    "intro": "Project NOMAD est entièrement gratuit et libre — aucun abonnement, aucun accès payant, aucun piège. Si vous souhaitez aider à faire vivre le projet, voici quelques façons de nous soutenir.",
+    "coffee": {
+      "heading": "Offrez-nous un café",
+      "text": "Chaque contribution aide à financer le développement, les coûts des serveurs et de nouveaux paquets de contenu pour NOMAD. Même un petit don fait une grande différence.",
+      "button": "Nous soutenir sur Ko-fi"
+    },
+    "rogue": {
+      "heading": "Besoin d’aide avec votre réseau domestique?",
+      "bannerAlt": "Rogue Support — Maîtrisez votre réseau domestique",
+      "text": "Rogue Support est un service de consultation en réseautique pour les particuliers. Voyez-le comme un Uber de la réseautique : de l’aide experte quand vous en avez besoin.",
+      "visit": "Visiter Rogue.Support"
+    },
+    "other": {
+      "heading": "Autres façons d’aider",
+      "star": "<link>Ajoutez une étoile au projet sur GitHub</link> — cela aide plus de gens à découvrir NOMAD",
+      "report": "<link>Signalez des bogues et suggérez des fonctions</link> — chaque signalement améliore NOMAD",
+      "share": "Faites connaître NOMAD à quelqu’un qui l’utiliserait — le bouche-à-oreille est la meilleure publicité",
+      "discord": "<link>Joignez-vous à la communauté Discord</link> — venez échanger, montrer votre installation et aider d’autres utilisateurs"
+    }
+  }
+}

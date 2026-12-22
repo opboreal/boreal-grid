@@ -1,0 +1,228 @@
+@import 'tailwindcss';
+
+/* Modified by Op BOREAL: BOREAL palette (Boreal Green #0B4F3B, Northern Blue
+   #2B6F98, Maple Red #C7433C, Snow Birch #E9ECE6) on NOMAD's token names, so
+   components need no changes. "orange" tokens carry Northern Blue. */
+@theme {
+  --color-desert-white: #f5f7f3;
+  --color-desert-sand: #e9ece6;
+
+  --color-desert-green-darker: #052e22;
+  --color-desert-green-dark: #083f2f;
+  --color-desert-green: #0b4f3b;
+  --color-desert-green-light: #b5cbc2;
+  --color-desert-green-lighter: #d5e2dc;
+
+  --color-desert-orange-dark: #1e5072;
+  --color-desert-orange: #2b6f98;
+  --color-desert-orange-light: #3c86b5;
+  --color-desert-orange-lighter: #7fb1d3;
+
+  --color-desert-tan-dark: #4e5a5f;
+  --color-desert-tan: #66747a;
+  --color-desert-tan-light: #84939a;
+  --color-desert-tan-lighter: #b3bec3;
+
+  --color-desert-red-dark: #9a2f2a;
+  --color-desert-red: #c7433c;
+  --color-desert-red-light: #d4645e;
+  --color-desert-red-lighter: #e7a09c;
+
+  --color-desert-olive-dark: #3e5a4a;
+  --color-desert-olive: #4f715d;
+  --color-desert-olive-light: #678c76;
+  --color-desert-olive-lighter: #9db8a8;
+
+  --color-desert-stone-dark: #575c5a;
+  --color-desert-stone: #6f7572;
+  --color-desert-stone-light: #8a908d;
+  --color-desert-stone-lighter: #adb2af;
+
+  /* Semantic surface/text tokens (for replacing generic gray/white Tailwind classes) */
+  --color-surface-primary: #ffffff;
+  --color-surface-secondary: #f9fafb;
+  --color-surface-elevated: #ffffff;
+  --color-text-primary: #111827;
+  --color-text-secondary: #6b7280;
+  --color-text-muted: #9ca3af;
+  --color-border-default: #d1d5db;
+  --color-border-subtle: #e5e7eb;
+
+  /* Button interactive states (green hover/active swap conflicts with text color inversion) */
+  --color-btn-green-hover: #083f2f;
+  --color-btn-green-active: #052e22;
+}
+
+body {
+  background-color: var(--color-desert-sand);
+  color: var(--color-text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Dark mode: spruce night (BOREAL) */
+[data-theme="dark"] {
+  /* Backgrounds: light sand → warm charcoal */
+  --color-desert-sand: #111a17;
+  --color-desert-white: #1a2622;
+
+  /* Text greens: dark text → light text for readability */
+  --color-desert-green-darker: #e9ece6;
+  --color-desert-green-dark: #d5e2dc;
+
+  /* Accent green remains dark enough for white text on buttons */
+  --color-desert-green: #0f6149;
+  --color-desert-green-foreground: #8fc1ac;
+
+  /* Light variants → dark variants (hover bg, disabled states) */
+  --color-desert-green-light: #1f3a31;
+  --color-desert-green-lighter: #172b25;
+
+  /* Orange: brighter for contrast on dark surfaces */
+  --color-desert-orange-dark: #4a93c4;
+  --color-desert-orange: #4a93c4;
+  --color-desert-orange-light: #7fb1d3;
+  --color-desert-orange-lighter: #a9cce4;
+
+  /* Tan: lightened for readability */
+  --color-desert-tan-dark: #b3bec3;
+  --color-desert-tan: #84939a;
+  --color-desert-tan-light: #66747a;
+  --color-desert-tan-lighter: #4e5a5f;
+
+  /* Red: lightened for dark bg */
+  --color-desert-red-dark: #e7a09c;
+  --color-desert-red: #d4645e;
+  --color-desert-red-light: #c7433c;
+  --color-desert-red-lighter: #9a2f2a;
+
+  /* Olive: lightened */
+  --color-desert-olive-dark: #9db8a8;
+  --color-desert-olive: #678c76;
+  --color-desert-olive-light: #4f715d;
+  --color-desert-olive-lighter: #3e5a4a;
+
+  /* Stone: lightened */
+  --color-desert-stone-dark: #adb2af;
+  --color-desert-stone: #8a908d;
+  --color-desert-stone-light: #6f7572;
+  --color-desert-stone-lighter: #575c5a;
+
+  /* Semantic surface overrides */
+  --color-surface-primary: #1a2622;
+  --color-surface-secondary: #22302b;
+  --color-surface-elevated: #2a3934;
+  --color-text-primary: #e9ece6;
+  --color-text-secondary: #adb2af;
+  --color-text-muted: #8a908d;
+  --color-border-default: #2f4a40;
+  --color-border-subtle: #22302b;
+
+  /* Button interactive states: darker green for hover/active on dark bg */
+  --color-btn-green-hover: #137257;
+  --color-btn-green-active: #0f6149;
+
+  color-scheme: dark;
+}
+
+/* Keep foreground accents readable without lightening green button backgrounds. */
+[data-theme="dark"] .text-desert-green {
+  color: var(--color-desert-green-foreground);
+}
+
+[data-theme="dark"] .hover\:text-desert-green:hover {
+  color: var(--color-desert-green-foreground);
+}
+
+[data-theme="dark"] .hover\:text-desert-green\/80:hover {
+  color: color-mix(in oklab, var(--color-desert-green-foreground) 80%, transparent);
+}
+
+[data-theme="dark"] .group-hover\:text-desert-green:is(:where(.group):hover *) {
+  color: var(--color-desert-green-foreground);
+}
+
+/* MapLibre popup styling for dark mode */
+[data-theme="dark"] .maplibregl-popup-content {
+  background: #1a2622;
+  color: #e9ece6;
+}
+
+[data-theme="dark"] .maplibregl-popup-content input,
+[data-theme="dark"] .maplibregl-popup-content textarea {
+  background: #22302b;
+  color: #e9ece6;
+  border-color: #2f4a40;
+}
+
+[data-theme="dark"] .maplibregl-popup-content input::placeholder,
+[data-theme="dark"] .maplibregl-popup-content textarea::placeholder {
+  color: #8a908d;
+}
+
+[data-theme="dark"] .maplibregl-popup-tip {
+  border-top-color: #1a2622;
+}
+
+[data-theme="dark"] .maplibregl-popup-anchor-bottom .maplibregl-popup-tip {
+  border-top-color: #1a2622;
+}
+
+[data-theme="dark"] .maplibregl-popup-anchor-top .maplibregl-popup-tip {
+  border-bottom-color: #1a2622;
+}
+
+[data-theme="dark"] .maplibregl-popup-close-button {
+  color: #adb2af;
+}
+
+[data-theme="dark"] .maplibregl-popup-close-button:hover {
+  color: #e9ece6;
+  background: #22302b;
+}
+
+/* Base (hidden scrollbar + fade hint) */
+.themed-scrollbar {
+  scrollbar-width: none; /* Firefox */
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 8px,
+    black calc(100% - 8px),
+    transparent
+  );
+}
+
+/* Chrome / Safari */
+.themed-scrollbar::-webkit-scrollbar {
+  width: 0px;
+}
+
+/* Show scrollbar on hover OR focus */
+.themed-scrollbar:hover,
+.themed-scrollbar:focus {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-default) transparent;
+}
+
+.themed-scrollbar:hover::-webkit-scrollbar,
+.themed-scrollbar:focus::-webkit-scrollbar {
+  width: 8px;
+}
+
+.themed-scrollbar:hover::-webkit-scrollbar-track,
+.themed-scrollbar:focus::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.themed-scrollbar:hover::-webkit-scrollbar-thumb,
+.themed-scrollbar:focus::-webkit-scrollbar-thumb {
+  background-color: var(--color-border-default);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.themed-scrollbar:hover::-webkit-scrollbar-thumb:hover,
+.themed-scrollbar:focus::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-text-muted);
+}

@@ -1,0 +1,87 @@
+/*
+ * BOREAL settings (added by Op BOREAL; not part of upstream NOMAD).
+ *
+ * Everything BOREAL-specific that NOMAD hard-codes lives here, so upstream
+ * merges touch as few NOMAD files as possible. Values come from the
+ * environment so a bench, a Pi and a field node use the same image.
+ */
+
+function envString(name: string, fallback: string): string {
+  const value = process.env[name]?.trim()
+  return value ? value : fallback
+}
+
+function envBool(name: string, fallback: boolean): boolean {
+  const value = process.env[name]?.trim().toLowerCase()
+  if (value === undefined || value === '') return fallback
+  return value === '1' || value === 'true' || value === 'yes'
+}
+
+/** Base address of the BOREAL catalog (the repository's `catalog/` folder, published). */
+export const BOREAL_CATALOG_URL = envString(
+  'BOREAL_CATALOG_URL',
+  'https://content.opboreal.ca/catalog'
+).replace(/\/+$/, '')
+
+// BOREAL_CATALOG_LOCALE is retired (ADR 0006): which catalog the node offers now
+// follows its default language, and names follow each person's interface language
+// (app/boreal/catalog_i18n.ts). An old BOREAL_CATALOG_LOCALE is still read as the
+// node default when nothing else sets one (app/boreal/i18n.ts).
+
+/**
+ * Listing of published map packs, in the same shape as GitHub's contents API
+ * (an array of `{ name, download_url, size }`), which NOMAD's update check reads.
+ */
+export const BOREAL_MAP_LISTING_URL = envString(
+  'BOREAL_MAP_LISTING_URL',
+  `${BOREAL_CATALOG_URL}/maps/index.json`
+)
+
+/** Show packs whose catalog status is `to-build` (default: hide them). */
+export const BOREAL_SHOW_UNBUILT = envBool('BOREAL_SHOW_UNBUILT', false)
+
+/**
+ * NOMAD's self-update reads Crosstalk's GitHub releases and pulls Crosstalk's
+ * image, which would replace BOREAL with NOMAD. Off unless a BOREAL release
+ * channel is set up and this is switched on deliberately.
+ */
+export const BOREAL_UPSTREAM_UPDATES = envBool('BOREAL_UPSTREAM_UPDATES', false)
+
+/*
+ * Op BOREAL's own services (added 2026-12-22). Every address below can be
+ * pointed elsewhere, or at a bench catalog, through the environment.
+ */
+
+/**
+ * Op BOREAL benchmark service. Results go here only when the node's owner has
+ * switched sharing on and pressed Share for a result (app/boreal/benchmark_share.ts).
+ */
+export const BOREAL_BENCHMARK_URL = envString(
+  'BOREAL_BENCHMARK_URL',
+  'https://benchmarks.opboreal.ca'
+).replace(/\/+$/, '')
+
+/**
+ * Hidden switch: also offer sharing to Project N.O.M.A.D.'s community
+ * leaderboard. Off until Op BOREAL and NOMAD agree that BOREAL results belong there.
+ */
+export const BOREAL_NOMAD_LEADERBOARD = envBool('BOREAL_NOMAD_LEADERBOARD', false)
+
+/**
+ * Op BOREAL release file read by Settings > Update (shape: catalog/releases/README.md).
+ * Always the published copy by default, even on a bench whose catalog is local,
+ * because a local copy would only ever report the checkout's own version.
+ */
+export const BOREAL_RELEASES_URL = envString(
+  'BOREAL_RELEASES_URL',
+  'https://content.opboreal.ca/catalog/releases/latest.json'
+)
+
+/** AI model list offered in Settings > Models (shape: catalog/ai/README.md). */
+export const BOREAL_MODELS_URL = envString('BOREAL_MODELS_URL', `${BOREAL_CATALOG_URL}/ai/models.json`)
+
+/** Public page that lists shared benchmark results. */
+export const BOREAL_BENCHMARK_PAGE_URL = envString(
+  'BOREAL_BENCHMARK_PAGE_URL',
+  'https://opboreal.ca/benchmarks/'
+)

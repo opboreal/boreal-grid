@@ -1,0 +1,9 @@
+{
+  "version": "0.3.0",
+  "released": null,
+  "notes_url": "https://github.com/opboreal/boreal-grid/releases/tag/v0.3.0",
+  "summary": {
+    "en": "Op BOREAL's own update check, benchmark sharing with Op BOREAL, AI model list from the Op BOREAL catalog, and a corrected API reference.",
+    "fr": "Vérification des mises à jour propre à Op BOREAL, partage des bancs d’essai avec Op BOREAL, liste de modèles d’IA tirée du catalogue Op BOREAL et référence d’API corrigée."
+  }
+}

@@ -1,0 +1,37 @@
+// Modified by Op BOREAL (ADR 0006): strings moved to language files
+import type { BenchmarkType } from '../../types/benchmark'
+import i18n from '~/lib/i18n'
+
+/**
+ * How a benchmark result's headline score should be presented. A partial run
+ * (System Only / AI Only) is NOT the NOMAD Score -- the NOMAD Score is the full
+ * benchmark composite -- so partial results are relabelled and flagged to avoid
+ * users mistaking a partial number for their NOMAD Score. The stored score for
+ * a partial run is already renormalized to that category's own 0-100 range
+ * (see BenchmarkService._calculateNomadScore).
+ *
+ * Call it at render time: the label and CTA are translated when it runs.
+ */
+export function getScoreDisplay(type: BenchmarkType): {
+  label: string
+  isPartial: boolean
+  /** Which full benchmark to run to get the real NOMAD Score, for the CTA copy. */
+  cta: string
+} {
+  switch (type) {
+    case 'system':
+      return {
+        label: i18n.t('benchmark:score.systemScore'),
+        isPartial: true,
+        cta: i18n.t('benchmark:score.partialCta'),
+      }
+    case 'ai':
+      return {
+        label: i18n.t('benchmark:score.aiScore'),
+        isPartial: true,
+        cta: i18n.t('benchmark:score.partialCta'),
+      }
+    default:
+      return { label: i18n.t('benchmark:score.nomadScore'), isPartial: false, cta: '' }
+  }
+}

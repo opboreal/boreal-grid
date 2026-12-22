@@ -1,0 +1,353 @@
+{
+  "spec_version": "2026-12-15",
+  "collections": [
+    {
+      "name": "Atlantic Canada",
+      "slug": "atlantic",
+      "description": "Offline topographic maps for Newfoundland and Labrador, Nova Scotia, New Brunswick, Prince Edward Island.",
+      "icon": "IconMap",
+      "language": "en",
+      "resources": [
+        {
+          "id": "ca-nl",
+          "version": "2026-12",
+          "title": "Newfoundland and Labrador",
+          "description": "Topographic map of Newfoundland and Labrador: roads, trails, water, contours and place names.",
+          "url": "https://content.opboreal.ca/maps/ca-nl_2026-12.pmtiles",
+          "license": {
+            "id": "ODbL-1.0 AND OGL-Canada-2.0",
+            "name": "Open Database License 1.0 (OpenStreetMap) and Open Government Licence – Canada 2.0 (NRCan CanVec and Canadian Geographical Names)",
+            "url": "https://www.openstreetmap.org/copyright/en.html",
+            "commercial_use": true,
+            "attribution": "© OpenStreetMap contributors (ODbL). Contains information licensed under the Open Government Licence – Canada.",
+            "conditions": "Share-alike on altered OpenStreetMap data. OGL-Canada excludes logos and official symbols."
+          },
+          "boreal": {
+            "status": "to-build",
+            "licence_checked": "verified 2026-12-14",
+            "bundle": "kit",
+            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search."
+          }
+        },
+        {
+          "id": "ca-ns",
+          "version": "2026-12",
+          "title": "Nova Scotia",
+          "description": "Topographic map of Nova Scotia: roads, trails, water, contours and place names.",
+          "url": "https://content.opboreal.ca/maps/ca-ns_2026-12.pmtiles",
+          "license": {
+            "id": "ODbL-1.0 AND OGL-Canada-2.0",
+            "name": "Open Database License 1.0 (OpenStreetMap) and Open Government Licence – Canada 2.0 (NRCan CanVec and Canadian Geographical Names)",
+            "url": "https://www.openstreetmap.org/copyright/en.html",
+            "commercial_use": true,
+            "attribution": "© OpenStreetMap contributors (ODbL). Contains information licensed under the Open Government Licence – Canada.",
+            "conditions": "Share-alike on altered OpenStreetMap data. OGL-Canada excludes logos and official symbols."
+          },
+          "boreal": {
+            "status": "to-build",
+            "licence_checked": "verified 2026-12-14",
+            "bundle": "kit",
+            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search."
+          }
+        },
+        {
+          "id": "ca-nb",
+          "version": "2026-12",
+          "title": "New Brunswick",
+          "description": "Topographic map of New Brunswick: roads, trails, water, contours and place names.",
+          "url": "https://content.opboreal.ca/maps/ca-nb_2026-12.pmtiles",
+          "license": {
+            "id": "ODbL-1.0 AND OGL-Canada-2.0",
+            "name": "Open Database License 1.0 (OpenStreetMap) and Open Government Licence – Canada 2.0 (NRCan CanVec and Canadian Geographical Names)",
+            "url": "https://www.openstreetmap.org/copyright/en.html",
+            "commercial_use": true,
+            "attribution": "© OpenStreetMap contributors (ODbL). Contains information licensed under the Open Government Licence – Canada.",
+            "conditions": "Share-alike on altered OpenStreetMap data. OGL-Canada excludes logos and official symbols."
+          },
+          "boreal": {
+            "status": "to-build",
+            "licence_checked": "verified 2026-12-14",
+            "bundle": "kit",
+            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search."
+          }
+        },
+        {
+          "id": "ca-pe",
+          "version": "2026-12",
+          "title": "Prince Edward Island",
+          "description": "Topographic map of Prince Edward Island: roads, trails, water, contours and place names.",
+          "url": "https://content.opboreal.ca/maps/ca-pe_2026-12.pmtiles",
+          "license": {
+            "id": "ODbL-1.0 AND OGL-Canada-2.0",
+            "name": "Open Database License 1.0 (OpenStreetMap) and Open Government Licence – Canada 2.0 (NRCan CanVec and Canadian Geographical Names)",
+            "url": "https://www.openstreetmap.org/copyright/en.html",
+            "commercial_use": true,
+            "attribution": "© OpenStreetMap contributors (ODbL). Contains information licensed under the Open Government Licence – Canada.",
+            "conditions": "Share-alike on altered OpenStreetMap data. OGL-Canada excludes logos and official symbols."
+          },
+          "boreal": {
+            "status": "to-build",
+            "licence_checked": "verified 2026-12-14",
+            "bundle": "kit",
+            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Quebec",
+      "slug": "quebec",
+      "description": "Offline topographic maps for Quebec.",
+      "icon": "IconMap",
+      "language": "en",
+      "resources": [
+        {
+          "id": "ca-qc",
+          "version": "2026-12",
+          "title": "Quebec",
+          "description": "Topographic map of Quebec: roads, trails, water, contours and place names.",
+          "url": "https://content.opboreal.ca/maps/ca-qc_2026-12.pmtiles",
+          "license": {
+            "id": "ODbL-1.0 AND OGL-Canada-2.0",
+            "name": "Open Database License 1.0 (OpenStreetMap) and Open Government Licence – Canada 2.0 (NRCan CanVec and Canadian Geographical Names)",
+            "url": "https://www.openstreetmap.org/copyright/en.html",
+            "commercial_use": true,
+            "attribution": "© OpenStreetMap contributors (ODbL). Contains information licensed under the Open Government Licence – Canada.",
+            "conditions": "Share-alike on altered OpenStreetMap data. OGL-Canada excludes logos and official symbols."
+          },
+          "boreal": {
+            "status": "to-build",
+            "licence_checked": "verified 2026-12-14",
+            "bundle": "kit",
+            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ontario",
+      "slug": "ontario",
+      "description": "Offline topographic maps for Southern Ontario, Northern Ontario.",
+      "icon": "IconMap",
+      "language": "en",
+      "resources": [
+        {
+          "id": "ca-on-south",
+          "version": "2026-12",
+          "title": "Southern Ontario",
+          "description": "Topographic map of Southern Ontario: roads, trails, water, contours and place names.",
+          "url": "https://content.opboreal.ca/maps/ca-on-south_2026-12.pmtiles",
+          "license": {
+            "id": "ODbL-1.0 AND OGL-Canada-2.0",
+            "name": "Open Database License 1.0 (OpenStreetMap) and Open Government Licence – Canada 2.0 (NRCan CanVec and Canadian Geographical Names)",
+            "url": "https://www.openstreetmap.org/copyright/en.html",
+            "commercial_use": true,
+            "attribution": "© OpenStreetMap contributors (ODbL). Contains information licensed under the Open Government Licence – Canada.",
+            "conditions": "Share-alike on altered OpenStreetMap data. OGL-Canada excludes logos and official symbols."
+          },
+          "boreal": {
+            "status": "to-build",
+            "licence_checked": "verified 2026-12-14",
+            "bundle": "kit",
+            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search. Northern Ontario follows the province's official list of Northern Ontario districts; Southern Ontario is the rest of the province."
+          }
+        },
+        {
+          "id": "ca-on-north",
+          "version": "2026-12",
+          "title": "Northern Ontario",
+          "description": "Topographic map of Northern Ontario: roads, trails, water, contours and place names.",
+          "url": "https://content.opboreal.ca/maps/ca-on-north_2026-12.pmtiles",
+          "license": {
+            "id": "ODbL-1.0 AND OGL-Canada-2.0",
+            "name": "Open Database License 1.0 (OpenStreetMap) and Open Government Licence – Canada 2.0 (NRCan CanVec and Canadian Geographical Names)",
+            "url": "https://www.openstreetmap.org/copyright/en.html",
+            "commercial_use": true,
+            "attribution": "© OpenStreetMap contributors (ODbL). Contains information licensed under the Open Government Licence – Canada.",
+            "conditions": "Share-alike on altered OpenStreetMap data. OGL-Canada excludes logos and official symbols."
+          },
+          "boreal": {
+            "status": "to-build",
+            "licence_checked": "verified 2026-12-14",
+            "bundle": "kit",
+            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search. Northern Ontario follows the province's official list of Northern Ontario districts; Southern Ontario is the rest of the province."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Prairies",
+      "slug": "prairies",
+      "description": "Offline topographic maps for Manitoba, Saskatchewan, Alberta.",
+      "icon": "IconMap",
+      "language": "en",
+      "resources": [
+        {
+          "id": "ca-mb",
+          "version": "2026-12",
+          "title": "Manitoba",
+          "description": "Topographic map of Manitoba: roads, trails, water, contours and place names.",
+          "url": "https://content.opboreal.ca/maps/ca-mb_2026-12.pmtiles",
+          "license": {
+            "id": "ODbL-1.0 AND OGL-Canada-2.0",
+            "name": "Open Database License 1.0 (OpenStreetMap) and Open Government Licence – Canada 2.0 (NRCan CanVec and Canadian Geographical Names)",
+            "url": "https://www.openstreetmap.org/copyright/en.html",
+            "commercial_use": true,
+            "attribution": "© OpenStreetMap contributors (ODbL). Contains information licensed under the Open Government Licence – Canada.",
+            "conditions": "Share-alike on altered OpenStreetMap data. OGL-Canada excludes logos and official symbols."
+          },
+          "boreal": {
+            "status": "to-build",
+            "licence_checked": "verified 2026-12-14",
+            "bundle": "kit",
+            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search."
+          }
+        },
+        {
+          "id": "ca-sk",
+          "version": "2026-12",
+          "title": "Saskatchewan",
+          "description": "Topographic map of Saskatchewan: roads, trails, water, contours and place names.",
+          "url": "https://content.opboreal.ca/maps/ca-sk_2026-12.pmtiles",
+          "license": {
+            "id": "ODbL-1.0 AND OGL-Canada-2.0",
+            "name": "Open Database License 1.0 (OpenStreetMap) and Open Government Licence – Canada 2.0 (NRCan CanVec and Canadian Geographical Names)",
+            "url": "https://www.openstreetmap.org/copyright/en.html",
+            "commercial_use": true,
+            "attribution": "© OpenStreetMap contributors (ODbL). Contains information licensed under the Open Government Licence – Canada.",
+            "conditions": "Share-alike on altered OpenStreetMap data. OGL-Canada excludes logos and official symbols."
+          },
+          "boreal": {
+            "status": "to-build",
+            "licence_checked": "verified 2026-12-14",
+            "bundle": "kit",
+            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search."
+          }
+        },
+        {
+          "id": "ca-ab",
+          "version": "2026-12",
+          "title": "Alberta",
+          "description": "Topographic map of Alberta: roads, trails, water, contours and place names.",
+          "url": "https://content.opboreal.ca/maps/ca-ab_2026-12.pmtiles",
+          "license": {
+            "id": "ODbL-1.0 AND OGL-Canada-2.0",
+            "name": "Open Database License 1.0 (OpenStreetMap) and Open Government Licence – Canada 2.0 (NRCan CanVec and Canadian Geographical Names)",
+            "url": "https://www.openstreetmap.org/copyright/en.html",
+            "commercial_use": true,
+            "attribution": "© OpenStreetMap contributors (ODbL). Contains information licensed under the Open Government Licence – Canada.",
+            "conditions": "Share-alike on altered OpenStreetMap data. OGL-Canada excludes logos and official symbols."
+          },
+          "boreal": {
+            "status": "to-build",
+            "licence_checked": "verified 2026-12-14",
+            "bundle": "kit",
+            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search."
+          }
+        }
+      ]
+    },
+    {
+      "name": "British Columbia",
+      "slug": "british-columbia",
+      "description": "Offline topographic maps for British Columbia.",
+      "icon": "IconMap",
+      "language": "en",
+      "resources": [
+        {
+          "id": "ca-bc",
+          "version": "2026-12",
+          "title": "British Columbia",
+          "description": "Topographic map of British Columbia: roads, trails, water, contours and place names.",
+          "url": "https://content.opboreal.ca/maps/ca-bc_2026-12.pmtiles",
+          "license": {
+            "id": "ODbL-1.0 AND OGL-Canada-2.0",
+            "name": "Open Database License 1.0 (OpenStreetMap) and Open Government Licence – Canada 2.0 (NRCan CanVec and Canadian Geographical Names)",
+            "url": "https://www.openstreetmap.org/copyright/en.html",
+            "commercial_use": true,
+            "attribution": "© OpenStreetMap contributors (ODbL). Contains information licensed under the Open Government Licence – Canada.",
+            "conditions": "Share-alike on altered OpenStreetMap data. OGL-Canada excludes logos and official symbols."
+          },
+          "boreal": {
+            "status": "to-build",
+            "licence_checked": "verified 2026-12-14",
+            "bundle": "kit",
+            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search."
+          }
+        }
+      ]
+    },
+    {
+      "name": "The North",
+      "slug": "north",
+      "description": "Offline topographic maps for Yukon, Northwest Territories, Nunavut.",
+      "icon": "IconMap",
+      "language": "en",
+      "resources": [
+        {
+          "id": "ca-yt",
+          "version": "2026-12",
+          "title": "Yukon",
+          "description": "Topographic map of Yukon: roads, trails, water, contours and place names.",
+          "url": "https://content.opboreal.ca/maps/ca-yt_2026-12.pmtiles",
+          "license": {
+            "id": "ODbL-1.0 AND OGL-Canada-2.0",
+            "name": "Open Database License 1.0 (OpenStreetMap) and Open Government Licence – Canada 2.0 (NRCan CanVec and Canadian Geographical Names)",
+            "url": "https://www.openstreetmap.org/copyright/en.html",
+            "commercial_use": true,
+            "attribution": "© OpenStreetMap contributors (ODbL). Contains information licensed under the Open Government Licence – Canada.",
+            "conditions": "Share-alike on altered OpenStreetMap data. OGL-Canada excludes logos and official symbols."
+          },
+          "boreal": {
+            "status": "to-build",
+            "licence_checked": "verified 2026-12-14",
+            "bundle": "kit",
+            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search."
+          }
+        },
+        {
+          "id": "ca-nt",
+          "version": "2026-12",
+          "title": "Northwest Territories",
+          "description": "Topographic map of Northwest Territories: roads, trails, water, contours and place names.",
+          "url": "https://content.opboreal.ca/maps/ca-nt_2026-12.pmtiles",
+          "license": {
+            "id": "ODbL-1.0 AND OGL-Canada-2.0",
+            "name": "Open Database License 1.0 (OpenStreetMap) and Open Government Licence – Canada 2.0 (NRCan CanVec and Canadian Geographical Names)",
+            "url": "https://www.openstreetmap.org/copyright/en.html",
+            "commercial_use": true,
+            "attribution": "© OpenStreetMap contributors (ODbL). Contains information licensed under the Open Government Licence – Canada.",
+            "conditions": "Share-alike on altered OpenStreetMap data. OGL-Canada excludes logos and official symbols."
+          },
+          "boreal": {
+            "status": "to-build",
+            "licence_checked": "verified 2026-12-14",
+            "bundle": "kit",
+            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search."
+          }
+        },
+        {
+          "id": "ca-nu",
+          "version": "2026-12",
+          "title": "Nunavut",
+          "description": "Topographic map of Nunavut: roads, trails, water, contours and place names.",
+          "url": "https://content.opboreal.ca/maps/ca-nu_2026-12.pmtiles",
+          "license": {
+            "id": "ODbL-1.0 AND OGL-Canada-2.0",
+            "name": "Open Database License 1.0 (OpenStreetMap) and Open Government Licence – Canada 2.0 (NRCan CanVec and Canadian Geographical Names)",
+            "url": "https://www.openstreetmap.org/copyright/en.html",
+            "commercial_use": true,
+            "attribution": "© OpenStreetMap contributors (ODbL). Contains information licensed under the Open Government Licence – Canada.",
+            "conditions": "Share-alike on altered OpenStreetMap data. OGL-Canada excludes logos and official symbols."
+          },
+          "boreal": {
+            "status": "to-build",
+            "licence_checked": "verified 2026-12-14",
+            "bundle": "kit",
+            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search."
+          }
+        }
+      ]
+    }
+  ]
+}

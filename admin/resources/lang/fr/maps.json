@@ -1,0 +1,193 @@
+{
+  "page": {
+    "title": "Cartes",
+    "backToHome": "Retour à l’accueil",
+    "coordinatesPlaceholder": "lat,long",
+    "flyToCoordinates": "Aller aux coordonnées",
+    "addMarkerAtCoordinates": "Ajouter un repère aux coordonnées",
+    "hideCoordinates": "Masquer les coordonnées",
+    "showCoordinates": "Afficher les coordonnées",
+    "manageRegions": "Gérer les régions cartographiques",
+    "goToSettings": "Aller aux paramètres des cartes",
+    "alerts": {
+      "noBaseAssets": "Les ressources de base des cartes ne sont pas installées. Téléchargez-les d’abord pour activer les cartes.",
+      "noWorldBasemap": "La carte de base mondiale n’a pas encore été téléchargée; la carte peut donc paraître vide hors des régions téléchargées. Connectez ce nœud Op BOREAL à Internet et téléchargez-la (~15 Mo) dans les paramètres des cartes.",
+      "noRegions": "Aucune région cartographique n’a encore été téléchargée. Téléchargez des régions pour activer les cartes."
+    }
+  },
+  "map": {
+    "discardChanges": "Abandonner les modifications non enregistrées du repère?",
+    "controls": {
+      "map": "Carte",
+      "marker": "Repère sur la carte",
+      "zoomIn": "Zoom avant",
+      "zoomOut": "Zoom arrière",
+      "resetBearing": "Réorienter vers le nord",
+      "fullscreenEnter": "Passer en plein écran",
+      "fullscreenExit": "Quitter le plein écran",
+      "closePopup": "Fermer la fenêtre contextuelle",
+      "toggleAttribution": "Afficher ou masquer les attributions",
+      "mapFeedback": "Commentaires sur la carte"
+    }
+  },
+  "scale": {
+    "metric": "Métrique",
+    "imperial": "Impérial",
+    "nautical": "Nautique"
+  },
+  "markerIcons": {
+    "water": "Eau",
+    "waterStorage": "Réserve d’eau",
+    "food": "Nourriture",
+    "grainOrCrops": "Céréales ou cultures",
+    "meatOrGame": "Viande ou gibier",
+    "fishing": "Pêche",
+    "building": "Bâtiment",
+    "camp": "Campement",
+    "shelter": "Abri",
+    "entrance": "Entrée",
+    "fire": "Feu",
+    "garden": "Jardin",
+    "firstAid": "Premiers soins",
+    "hospital": "Hôpital",
+    "clinic": "Clinique",
+    "medication": "Médicaments",
+    "medicalSupplies": "Fournitures",
+    "ambulance": "Ambulance",
+    "power": "Électricité",
+    "solar": "Solaire",
+    "battery": "Batterie",
+    "antenna": "Antenne",
+    "radio": "Radio",
+    "network": "Réseau",
+    "fuel": "Carburant",
+    "vehicle": "Véhicule",
+    "truck": "Camion",
+    "machinery": "Machinerie",
+    "cacheOrSupplies": "Cache ou provisions",
+    "tools": "Outils",
+    "highGround": "Hauteur",
+    "woodland": "Boisé",
+    "route": "Itinéraire",
+    "rallyPoint": "Point de ralliement",
+    "hazard": "Risque",
+    "danger": "Danger"
+  },
+  "pinColors": {
+    "orange": "Orange",
+    "red": "Rouge",
+    "green": "Vert",
+    "blue": "Bleu",
+    "purple": "Violet",
+    "yellow": "Jaune"
+  },
+  "iconSelector": {
+    "close": "Fermer"
+  },
+  "markerForm": {
+    "namePlaceholder": "Nommer cet endroit",
+    "notesPlaceholder": "Ajouter des notes (facultatif)",
+    "customColor": "Choisir une couleur personnalisée pour le repère",
+    "customIcon": "Choisir une icône personnalisée pour le repère",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "saving": "Enregistrement..."
+  },
+  "markerView": {
+    "close": "Fermer",
+    "edit": "Modifier"
+  },
+  "panel": {
+    "pins": "Repères",
+    "showSavedLocations": "Afficher les lieux enregistrés",
+    "title": "Lieux enregistrés",
+    "closePanel": "Fermer le panneau",
+    "searchPlaceholder": "Rechercher des repères...",
+    "sortBy": {
+      "name": "Trier par nom",
+      "color": "Trier par teinte",
+      "icon": "Trier par icône",
+      "visibility": "Trier par visibilité"
+    },
+    "sortDirection": {
+      "aToZ": "A → Z",
+      "zToA": "Z → A",
+      "hueAsc": "Teinte ↑",
+      "hueDesc": "Teinte ↓",
+      "hiddenFirst": "Masqués d’abord",
+      "visibleFirst": "Visibles d’abord"
+    },
+    "hideAll": "Tout masquer",
+    "showAll": "Tout afficher",
+    "hidePin": "Masquer le repère",
+    "showPin": "Afficher le repère",
+    "deletePin": "Supprimer le repère",
+    "delete": "Supprimer",
+    "cancel": "Annuler",
+    "empty": "Cliquez n’importe où sur la carte pour placer un repère",
+    "noMatch": "Aucun repère ne correspond à votre recherche."
+  },
+  "settings": {
+    "pageTitle": "Gestionnaire de cartes",
+    "intro": "Gérez vos fichiers de cartes stockés et explorez de nouvelles régions!",
+    "notifications": {
+      "basemapDownloaded": "La carte de base a été téléchargée.",
+      "basemapFailed": "Impossible de télécharger la carte de base. Connectez ce nœud Op BOREAL à Internet et réessayez.",
+      "globalMapQueued": "Le téléchargement de la carte mondiale a été mis en file d’attente. C’est un fichier volumineux (~125 Go) qui peut prendre un certain temps.",
+      "globalMapFailed": "Impossible de lancer le téléchargement de la carte mondiale. Veuillez réessayer.",
+      "baseAssetsDownloaded": "Les ressources de base des cartes ont été téléchargées.",
+      "baseAssetsFailed": "Une erreur s’est produite lors du téléchargement des ressources de base des cartes. Veuillez réessayer.",
+      "collectionQueued": "Le téléchargement de la collection « {{name}} » a été mis en file d’attente.",
+      "downloadQueued": "Le téléchargement a été mis en file d’attente.",
+      "fileDeleted": "{{name}} a été supprimé.",
+      "fileDeleteFailed": "Impossible de supprimer {{name}}. Veuillez réessayer.",
+      "collectionAlreadyInstalled": "Toutes les ressources de la collection « {{name}} » ont déjà été téléchargées.",
+      "countryDownloadQueued": "Téléchargement mis en file d’attente. Suivez la progression ci-dessous.",
+      "collectionsRefreshed": "Les collections de cartes ont été actualisées."
+    },
+    "confirmDelete": {
+      "title": "Confirmer la suppression?",
+      "body": "Voulez-vous vraiment supprimer {{name}}? Cette action est irréversible."
+    },
+    "confirmDownload": {
+      "title": "Confirmer le téléchargement?",
+      "body": "Voulez-vous vraiment télécharger <strong>{{name}}</strong>? Selon la taille du fichier et votre connexion Internet, il pourrait s’écouler un certain temps avant qu’il soit disponible."
+    },
+    "confirmGlobalMap": {
+      "title": "Télécharger la carte mondiale?",
+      "body": "Cette action téléchargera la carte mondiale complète de Protomaps ({{size}}, version {{date}}). Elle couvre toute la planète; vous n’aurez donc pas besoin de fichiers de régions individuels. Assurez-vous d’avoir assez d’espace disque."
+    },
+    "customDownload": {
+      "title": "Télécharger un fichier de carte",
+      "suggestedUrl": "p. ex. {{url}}"
+    },
+    "alerts": {
+      "noBaseAssets": "Les ressources de base des cartes ne sont pas installées. Téléchargez-les d’abord pour activer les cartes.",
+      "downloadBaseAssets": "Télécharger les ressources de base",
+      "worldBasemapTitle": "Carte de base mondiale non téléchargée",
+      "worldBasemapMessage": "La carte de base mondiale à faible zoom (~15 Mo) n’a pas encore été téléchargée; la carte paraît donc vide hors des régions que vous avez téléchargées. Connectez ce nœud Op BOREAL à Internet et téléchargez-la une fois pour l’utiliser hors ligne.",
+      "downloadBaseMap": "Télécharger la carte de base",
+      "globalInstalledTitle": "Carte mondiale installée",
+      "globalInstalledMessage": "Votre carte mondiale (version {{date}}, {{size}}) est stockée localement et prête à être utilisée hors ligne.",
+      "downloadLatestBuild": "Télécharger la dernière version",
+      "globalAvailableTitle": "Couverture mondiale disponible",
+      "globalAvailableMessage": "Téléchargez une carte complète du monde de Protomaps ({{size}}, version {{date}}). C’est un fichier volumineux, mais il couvre toute la planète — aucun téléchargement de région individuelle n’est nécessaire.",
+      "downloadGlobalMap": "Télécharger la carte mondiale",
+      "byCountryTitle": "Télécharger par pays ou par région",
+      "byCountryMessage": "Choisissez les pays dont vous avez réellement besoin — d’un seul pays à un continent entier — et nous extrairons uniquement ces tuiles de l’archive mondiale de Protomaps. C’est beaucoup plus petit que la carte mondiale complète de 125 Go.",
+      "chooseCountries": "Choisir des pays"
+    },
+    "curatedRegions": "Régions cartographiques sélectionnées",
+    "forceRefresh": "Forcer l’actualisation des collections",
+    "noCuratedCollections": "Aucune collection sélectionnée n’est disponible.",
+    "storedFiles": "Fichiers de cartes stockés",
+    "downloadCustom": "Télécharger un fichier de carte personnalisé",
+    "table": {
+      "name": "Nom",
+      "actions": "Actions"
+    },
+    "delete": "Supprimer",
+    "cancel": "Annuler",
+    "download": "Télécharger"
+  }
+}

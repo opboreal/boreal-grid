@@ -1,0 +1,15 @@
+{
+  "language": {
+    "label": "Language",
+    "switchTo": "Switch the interface to {{name}}"
+  },
+  "units": {
+    "bytes": "Bytes",
+    "B": "B",
+    "KB": "KB",
+    "MB": "MB",
+    "GB": "GB",
+    "TB": "TB",
+    "perSecond": "{{value}}/s"
+  }
+}

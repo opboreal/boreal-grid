@@ -1,0 +1,156 @@
+{
+  "pageTitle": "Assistant de configuration facile",
+  "steps": {
+    "apps": "Applications",
+    "maps": "Cartes",
+    "content": "Contenu",
+    "creatorPacks": "Trousses de créateurs",
+    "ai": "IA",
+    "review": "Révision",
+    "ariaLabel": "Progression"
+  },
+  "capabilities": {
+    "poweredBy": "Propulsé par {{name}}",
+    "installed": "Installé",
+    "information": {
+      "name": "Bibliothèque d’information",
+      "description": "Accès hors ligne à Wikipédia, à des références médicales, à des guides pratiques et à des encyclopédies",
+      "features": {
+        "wikipedia": "Wikipédia au complet, hors ligne",
+        "medical": "Références médicales et guides de premiers soins",
+        "diy": "Guides de réparation et contenu pratique à faire soi-même",
+        "gutenberg": "Livres et œuvres littéraires du Project Gutenberg"
+      }
+    },
+    "education": {
+      "name": "Plateforme éducative",
+      "description": "Plateforme d’apprentissage interactive avec cours vidéo et exercices",
+      "features": {
+        "khan": "Cours de mathématiques et de sciences de Khan Academy",
+        "k12": "Contenu pédagogique de la maternelle à la 12e année",
+        "exercises": "Exercices et jeux-questionnaires interactifs",
+        "progress": "Suivi des progrès des apprenants"
+      }
+    },
+    "ai": {
+      "description": "Clavardage IA local qui fonctionne entièrement sur votre matériel, sans Internet",
+      "features": {
+        "private": "Conversations privées qui ne quittent jamais votre appareil",
+        "noInternet": "Aucune connexion Internet requise après la configuration",
+        "help": "Posez des questions, obtenez de l’aide à la rédaction, trouvez des idées",
+        "local": "Fonctionne sur votre propre matériel avec des modèles d’IA locaux"
+      },
+      "confirmTurnOff": "Désactiver l’IA supprimera vos choix de modèles d’IA, votre politique d’indexation et votre configuration Ollama distante. Continuer?"
+    }
+  },
+  "apps": {
+    "heading": "Que voulez-vous qu’Op BOREAL fasse?",
+    "intro": "Sélectionnez les fonctionnalités dont vous avez besoin. Vous pourrez toujours en ajouter d’autres plus tard.",
+    "allInstalled": "Toutes les fonctionnalités offertes sont déjà installées!",
+    "manageApps": "Gérer les applications",
+    "coreHeading": "Fonctionnalités de base",
+    "remoteOllama": "Utiliser une instance Ollama distante",
+    "remoteOllamaFailed": "Impossible de configurer l’instance Ollama distante.",
+    "moreHeading": "Vous cherchez d’autres applications?",
+    "moreBody": "Les notes, les outils de données et le catalogue complet d’applications complémentaires sont accessibles en tout temps dans le Dépôt d’approvisionnement.",
+    "openSupplyDepot": "Ouvrir le Dépôt d’approvisionnement"
+  },
+  "maps": {
+    "heading": "Choisir les régions cartographiques",
+    "intro": "Sélectionnez les collections de régions à télécharger pour une utilisation hors ligne. Vous pourrez toujours télécharger d’autres régions plus tard.",
+    "hint": "Vous n’avez besoin que d’un pays précis, ou voulez le monde entier? Les pays individuels et une carte mondiale complète peuvent être installés en tout temps à partir du <link>gestionnaire de cartes</link>.",
+    "empty": "Aucune collection de cartes n’est disponible pour le moment."
+  },
+  "content": {
+    "heading": "Choisir le contenu",
+    "introInformation": "Sélectionnez des catégories de contenu pour des connaissances hors ligne.",
+    "introOther": "Configurez le contenu des fonctionnalités sélectionnées.",
+    "additionalHeading": "Contenu supplémentaire",
+    "additionalSubtitle": "Collections sélectionnées pour consultation hors ligne",
+    "noContent": "Aucune fonctionnalité nécessitant du contenu n’est sélectionnée. Vous pouvez passer cette étape ou revenir en arrière pour sélectionner des fonctionnalités qui nécessitent du contenu."
+  },
+  "creatorPacks": {
+    "heading": "Ajouter des trousses de créateurs",
+    "intro": "Collections vidéo de marque provenant de créateurs, téléchargées pour visionnement hors ligne dans Kiwix.",
+    "empty": "Aucune trousse de créateurs n’est disponible pour le moment."
+  },
+  "ai": {
+    "heading": "Configurer {{name}}",
+    "intro": "Choisissez les modèles à télécharger et déterminez comment {{name}} traite le nouveau contenu.",
+    "modelsHeading": "Modèles d’IA",
+    "modelsSubtitle": "Sélectionnez des modèles à télécharger pour l’IA hors ligne",
+    "remoteTitle": "Ollama distant sélectionné",
+    "remoteMessage": "Les modèles sont gérés sur la machine distante. Vous pourrez ajouter des modèles à partir de Paramètres > Assistant IA après la configuration. Notez que cela n’est possible qu’avec Ollama, et non avec LM Studio ou d’autres logiciels compatibles avec l’API OpenAI.",
+    "size": "Taille : {{size}}",
+    "supportsImages": "Prend en charge les images",
+    "noModels": "Aucun modèle d’IA recommandé n’est disponible pour le moment.",
+    "ingestHeading": "Indexer automatiquement le nouveau contenu pour {{name}}?",
+    "ingestQuestion": "Lorsque vous ajoutez de nouveaux fichiers ZIM, des documents ou du contenu sélectionné, voulez-vous que {{name}} les indexe automatiquement afin de pouvoir y faire des recherches en répondant à vos questions?",
+    "ingestAlways": "Oui, toujours",
+    "ingestManual": "Me demander d’abord",
+    "ingestChangeLater": "Vous pouvez modifier ce choix en tout temps dans le panneau Base de connaissances du clavardage IA."
+  },
+  "review": {
+    "heading": "Réviser vos sélections",
+    "intro": "Vérifiez vos choix avant de lancer la configuration.",
+    "noneTitle": "Aucune sélection",
+    "noneMessage": "Vous n’avez rien sélectionné à installer ou à télécharger. Vous pouvez revenir en arrière pour faire des sélections ou retourner à la page d’accueil.",
+    "capabilities": "Fonctionnalités à installer",
+    "mapCollections": "Collections de cartes à télécharger ({{n}})",
+    "creatorPacks": "Trousses de créateurs à installer ({{n}})",
+    "contentCategories": "Catégories de contenu ({{n}})",
+    "files_one": "({{count}} fichier)",
+    "files_many": "({{count}} fichiers)",
+    "files_other": "({{count}} fichiers)",
+    "wikipedia": "Wikipédia",
+    "noDownload": "Aucun téléchargement",
+    "aiModels": "Modèles d’IA à télécharger ({{n}})",
+    "autoIndexHeading": "Paramètre d’indexation automatique",
+    "autoIndexAlways": "Le nouveau contenu sera <b>indexé automatiquement</b> dès son arrivée afin que {{name}} puisse y faire des recherches.",
+    "autoIndexManual": "Le nouveau contenu <b>attendra votre accord</b>, donné dans le panneau Base de connaissances, avant que {{name}} l’indexe.",
+    "readyTitle": "Prêt à commencer",
+    "readyMessage": "Cliquez sur « Terminer la configuration » pour commencer à installer les applications et à télécharger le contenu. Cela peut prendre un certain temps selon votre connexion Internet et la taille des téléchargements."
+  },
+  "offline": {
+    "title": "Aucune connexion Internet",
+    "message": "Vous aurez besoin d’une connexion Internet pour continuer. Veuillez vous connecter à Internet et réessayer."
+  },
+  "notifications": {
+    "offline": "Vous devez avoir une connexion Internet pour terminer la configuration.",
+    "success": "Assistant de configuration terminé! Vos sélections sont en cours de traitement.",
+    "error": "Une erreur s’est produite pendant la configuration. Certains éléments n’ont peut-être pas été traités."
+  },
+  "nav": {
+    "back": "Retour",
+    "cancelHome": "Annuler et retourner à l’accueil",
+    "next": "Suivant",
+    "complete": "Terminer la configuration"
+  },
+  "summary": {
+    "withPacks": "Sélection : {{capabilities}}, {{maps}}, {{categories}}, {{packs}}, {{models}}",
+    "withoutPacks": "Sélection : {{capabilities}}, {{maps}}, {{categories}}, {{models}}",
+    "capability_one": "{{count}} fonctionnalité",
+    "capability_many": "{{count}} fonctionnalités",
+    "capability_other": "{{count}} fonctionnalités",
+    "mapRegion_one": "{{count}} région cartographique",
+    "mapRegion_many": "{{count}} régions cartographiques",
+    "mapRegion_other": "{{count}} régions cartographiques",
+    "contentCategory_one": "{{count}} catégorie de contenu",
+    "contentCategory_many": "{{count}} catégories de contenu",
+    "contentCategory_other": "{{count}} catégories de contenu",
+    "creatorPack_one": "{{count}} trousse de créateurs",
+    "creatorPack_many": "{{count}} trousses de créateurs",
+    "creatorPack_other": "{{count}} trousses de créateurs",
+    "aiModel_one": "{{count}} modèle d’IA",
+    "aiModel_many": "{{count}} modèles d’IA",
+    "aiModel_other": "{{count}} modèles d’IA"
+  },
+  "complete": {
+    "pageTitle": "Assistant de configuration facile terminé",
+    "offlineMessage": "Votre appareil ne semble pas connecté à Internet. L’installation d’applications et le téléchargement de contenu nécessitent une connexion Internet.",
+    "activityHeading": "Activité d’installation des applications",
+    "backgroundTitle": "Exécution en arrière-plan",
+    "backgroundMessage": "Vous pouvez quitter cette page en tout temps : les installations d’applications et les téléchargements se poursuivront en arrière-plan! Notez que la Bibliothèque d’information (si elle est installée) pourrait être indisponible jusqu’à la fin de tous les téléchargements initiaux.",
+    "goHome": "Aller à l’accueil"
+  }
+}

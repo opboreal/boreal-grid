@@ -1,0 +1,51 @@
+export function systemSubmission(overrides = {}) {
+  return {
+    schema_version: 1,
+    node_id: '3f1c2a8e-5b7d-4e21-9c0a-6d8e4f2b1a77',
+    boreal_version: '0.3.0',
+    benchmark_version: '2.0.0',
+    benchmark_type: 'system',
+    ran_at: '2026-12-22T12:00:00.000Z',
+    cpu_model: 'Intel(R) N100',
+    cpu_cores: 4,
+    cpu_threads: 4,
+    cpu_architecture: 'x86_64',
+    ram_gb: 16,
+    disk_type: 'nvme',
+    gpu_model: null,
+    gpu_compute_detected: false,
+    os_name: 'Ubuntu',
+    os_version: '26.04',
+    run_environment: 'bare-metal',
+    storage_path_type: 'local',
+    cpu_events_single: 900,
+    cpu_events_multi: 3400,
+    cpu_benchmark_threads: 4,
+    cpu_total_events: 34000,
+    cpu_total_time: 10,
+    memory_ops_per_sec: 9000000,
+    memory_threads: 4,
+    disk_read_mb_per_sec: 800,
+    disk_write_mb_per_sec: 400,
+    ai_tokens_per_second: null,
+    ai_time_to_first_token_ms: null,
+    ai_model: null,
+    sysbench_digest: 'sha256:abc',
+    ollama_version: null,
+    client_score: null,
+    builder_tag: 'Quiet-Loon-2026',
+    ...overrides,
+  }
+}
+
+export function fullSubmission(overrides = {}) {
+  return systemSubmission({
+    benchmark_type: 'full',
+    ai_tokens_per_second: 6.5,
+    ai_time_to_first_token_ms: 850,
+    ai_model: 'llama3.2:3b',
+    ollama_version: '0.33.3',
+    client_score: 300,
+    ...overrides,
+  })
+}

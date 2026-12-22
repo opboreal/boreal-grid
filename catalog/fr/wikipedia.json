@@ -1,0 +1,103 @@
+{
+  "spec_version": "2026-12-15",
+  "options": [
+    {
+      "id": "none",
+      "name": "Pas de Wikipédia",
+      "description": "Ne pas installer Wikipédia.",
+      "size_mb": 0,
+      "url": null,
+      "version": null
+    },
+    {
+      "id": "fr-top-maxi",
+      "name": "Wikipédia : 50 000 articles principaux (avec images)",
+      "description": "Les 50 000 articles les plus lus, avec images. Environ 5,5 Go.",
+      "size_mb": 5500,
+      "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_fr_top_maxi_2026-10.zim",
+      "version": "2026-10",
+      "license": {
+        "id": "CC-BY-SA-4.0",
+        "name": "Creative Commons Attribution-ShareAlike 4.0 (older edits CC BY-SA 3.0)",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "commercial_use": true,
+        "attribution": "Contenu des projets Wikimédia par leurs contributeurs, CC BY-SA, empaqueté par Kiwix/openZIM.",
+        "conditions": "Partage dans les mêmes conditions. Les fichiers médias ont leur propre licence."
+      },
+      "boreal": {
+        "status": "verify",
+        "licence_checked": "verified 2026-12-14",
+        "bundle": "kit",
+        "notes": "Nom et taille du fichier tirés du répertoire de Silo72 (silo72.ca, vérification du 2026-12-10); pas encore confirmés sur download.kiwix.org, inaccessible lors de la rédaction de cette entrée. Confirmer avant un projet pilote."
+      }
+    },
+    {
+      "id": "fr-all-mini",
+      "name": "Wikipédia complète (compacte)",
+      "description": "Tous les articles en version condensée.",
+      "size_mb": 0,
+      "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_fr_all_mini_2025-01.zim",
+      "version": "2025-01",
+      "license": {
+        "id": "CC-BY-SA-4.0",
+        "name": "Creative Commons Attribution-ShareAlike 4.0 (older edits CC BY-SA 3.0)",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "commercial_use": true,
+        "attribution": "Contenu des projets Wikimédia par leurs contributeurs, CC BY-SA, empaqueté par Kiwix/openZIM.",
+        "conditions": "Partage dans les mêmes conditions. Les fichiers médias ont leur propre licence."
+      },
+      "boreal": {
+        "status": "verify",
+        "licence_checked": "verified 2026-12-14",
+        "bundle": "kit",
+        "notes": "Nom et date du fichier Kiwix selon la convention de Kiwix, non vérifiés : download.kiwix.org était bloqué dans cette session. Confirmer le fichier et la taille avant usage.",
+        "size_mb": "unknown"
+      }
+    },
+    {
+      "id": "fr-all-nopic",
+      "name": "Wikipédia complète (sans images)",
+      "description": "Tous les articles sans images. Taille prévue pour un nœud de base. Environ 18,6 Go.",
+      "size_mb": 18600,
+      "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_fr_all_nopic_2026-05.zim",
+      "version": "2026-05",
+      "license": {
+        "id": "CC-BY-SA-4.0",
+        "name": "Creative Commons Attribution-ShareAlike 4.0 (older edits CC BY-SA 3.0)",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "commercial_use": true,
+        "attribution": "Contenu des projets Wikimédia par leurs contributeurs, CC BY-SA, empaqueté par Kiwix/openZIM.",
+        "conditions": "Partage dans les mêmes conditions. Les fichiers médias ont leur propre licence."
+      },
+      "boreal": {
+        "status": "verify",
+        "licence_checked": "verified 2026-12-14",
+        "bundle": "kit",
+        "notes": "Nom et taille du fichier tirés du répertoire de Silo72 (silo72.ca, vérification du 2026-12-10); pas encore confirmés sur download.kiwix.org, inaccessible lors de la rédaction de cette entrée. Confirmer avant un projet pilote."
+      }
+    },
+    {
+      "id": "fr-all-maxi",
+      "name": "Wikipédia complète (avec images)",
+      "description": "Tous les articles avec images et médias.",
+      "size_mb": 0,
+      "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_fr_all_maxi_2025-01.zim",
+      "version": "2025-01",
+      "license": {
+        "id": "CC-BY-SA-4.0",
+        "name": "Creative Commons Attribution-ShareAlike 4.0 (older edits CC BY-SA 3.0)",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "commercial_use": true,
+        "attribution": "Contenu des projets Wikimédia par leurs contributeurs, CC BY-SA, empaqueté par Kiwix/openZIM.",
+        "conditions": "Partage dans les mêmes conditions. Les fichiers médias ont leur propre licence."
+      },
+      "boreal": {
+        "status": "verify",
+        "licence_checked": "verified 2026-12-14",
+        "bundle": "kit",
+        "notes": "Nom et date du fichier Kiwix selon la convention de Kiwix, non vérifiés : download.kiwix.org était bloqué dans cette session. Confirmer le fichier et la taille avant usage.",
+        "size_mb": "unknown"
+      }
+    }
+  ]
+}

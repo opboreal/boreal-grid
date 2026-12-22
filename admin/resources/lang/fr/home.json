@@ -1,0 +1,54 @@
+{
+  "pageTitle": "Tableau de bord",
+  "tiles": {
+    "maps": {
+      "label": "Cartes",
+      "description": "Consulter les cartes hors ligne"
+    },
+    "drugReference": {
+      "label": "Référence des médicaments",
+      "description": "Étiquettes de médicaments de la FDA, hors ligne. Recherchez par nom de médicament ou par symptôme"
+    },
+    "easySetup": {
+      "label": "Configuration facile",
+      "description": "Vous ne savez pas par où commencer? Utilisez l’assistant de configuration pour configurer rapidement votre nœud Op BOREAL!"
+    },
+    "supplyDepot": {
+      "label": "Dépôt d’approvisionnement",
+      "description": "Parcourez et installez des applications sélectionnées, ou ajoutez votre propre conteneur Docker"
+    },
+    "docs": {
+      "label": "Documentation",
+      "description": "Lisez les manuels et les guides"
+    },
+    "settings": {
+      "label": "Paramètres",
+      "description": "Configurez vos paramètres Op BOREAL"
+    },
+    "serviceDescription": "Accéder à l’application {{name}}",
+    "linkTileDescription": "S’ouvre dans un nouvel onglet",
+    "poweredBy": "Propulsé par {{name}}",
+    "startHere": "Commencez ici!"
+  },
+  "linkTiles": {
+    "marker": "Un raccourci que vous avez ajouté. Op BOREAL ne le gère pas.",
+    "edit": "Modifier ce lien",
+    "remove": "Retirer ce lien",
+    "confirmRemove": "Retirer",
+    "cancel": "Annuler",
+    "removeFailed": "Impossible de retirer ce lien.",
+    "addTitle": "Ajouter un lien",
+    "addDescription": "Un raccourci vers autre chose sur votre réseau"
+  },
+  "banners": {
+    "update": {
+      "title": "Une mise à jour est disponible pour {{product}}!",
+      "button": "Aller aux paramètres"
+    },
+    "benchmark": {
+      "title": "Votre test de performance peut être noté de nouveau avec Score v2",
+      "message": "Nous avons amélioré le système de notation du test de performance. Relancez votre test pour obtenir un résultat Score v2 à jour dans le classement communautaire.",
+      "button": "Relancer le test"
+    }
+  }
+}

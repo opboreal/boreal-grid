@@ -1,0 +1,230 @@
+{
+  "title": "Drug Reference",
+  "backToDrugReference": "Drug Reference",
+  "unknown": "Unknown",
+  "unknownDrug": "Unknown Drug",
+  "loading": "Loading…",
+  "searching": "Searching…",
+  "badges": {
+    "rx": "Rx",
+    "otc": "OTC"
+  },
+  "errors": {
+    "searchFailed": "Search failed",
+    "searchFailedHttp": "Search failed: HTTP {{status}}",
+    "http": "HTTP {{status}}"
+  },
+  "footer": {
+    "index": "<b>Source:</b> U.S. Food & Drug Administration drug labeling, via <b>openFDA</b> — public domain (CC0 1.0). Op BOREAL is not affiliated with or endorsed by the FDA. Label data and situation matches are label-text only; do not rely on them for medical decisions.",
+    "interactions": "<b>Source:</b> U.S. Food & Drug Administration drug labeling, via <b>openFDA</b> — public domain (CC0 1.0). Op BOREAL is not affiliated with or endorsed by the FDA. Label data is provided as-is; do not rely on it for medical decisions.",
+    "base": "<b>Source:</b> U.S. Food & Drug Administration drug labeling, via <b>openFDA</b> — public domain (CC0 1.0). Op BOREAL is not affiliated with or endorsed by the FDA."
+  },
+  "disclaimer": {
+    "title": "Before you use the Drug Reference",
+    "intro": "This tool shows general health information from official <b>FDA drug labels</b> and matches symptoms to over-the-counter options. It is provided for <b>information only</b>.",
+    "notAdvice": "It is <b>not medical advice</b> and not a substitute for a doctor, pharmacist, or nurse.",
+    "notChecker": "It is <b>not a drug-interaction checker</b>. Always read each product’s full label and check with a professional before combining medicines.",
+    "labelMatches": "Situation matches come from label text, not clinical recommendations — they can be incomplete or include products you wouldn’t expect.",
+    "followDirections": "Always follow the directions on the <b>actual product you have</b>; dosages and warnings differ between products.",
+    "emergency": "In an emergency, or if symptoms are severe, worsening, or you’re unsure, <b>contact a medical professional or call emergency services</b>.",
+    "dataSource": "Data is from openFDA (U.S. FDA, public domain). Op BOREAL is not affiliated with or endorsed by the FDA.",
+    "acknowledge": "I understand — continue"
+  },
+  "safety": {
+    "banner": {
+      "title": "Informational reference only — not medical advice.",
+      "notRecommendation": "These results match FDA drug-label indications to a situation. They are <b>not a recommendation</b> and <b>not an FDA endorsement</b>.",
+      "notChecker": "This is <b>not a drug-interaction checker</b>. Read each label’s full warnings, and check with a pharmacist or clinician before combining medicines.",
+      "emergency": "In an emergency, or if symptoms are severe or worsening, <b>contact a medical professional or call emergency services</b>."
+    },
+    "remedy": {
+      "title": "Informational only — not medical advice.",
+      "evidence": "These remedies have limited or mixed evidence, are not FDA-evaluated, and are not a substitute for professional care. Check with a clinician before using any of them, and before combining one with a medication you already take.",
+      "emergency": "In an emergency, or if symptoms are severe or worsening, <b>seek real medical care — call emergency services</b>."
+    }
+  },
+  "results": {
+    "labelCount_one": "{{count}} label",
+    "labelCount_other": "{{count}} labels",
+    "productCount_one": "{{count}} product",
+    "productCount_other": "{{count}} products"
+  },
+  "remedy": {
+    "selfCare": "Self-care",
+    "herb": "Herb",
+    "source": "Source: {{name}}",
+    "how": "How:",
+    "evidence": "Evidence:",
+    "cautions": "Cautions:",
+    "naturalRemedies": "Natural remedies"
+  },
+  "ingest": {
+    "duration": {
+      "hm": "{{h}}h {{m}}m",
+      "ms": "{{m}}m {{s}}s",
+      "s": "{{s}}s"
+    },
+    "download": {
+      "title": "Download FDA data",
+      "failed": "The download failed — it retries automatically; if it stays failed, press \"Download FDA data\" to restart. Finished parts are kept and resume where they left off.",
+      "completed": "All parts are on disk. Indexing them into search next.",
+      "running": "Pulling part {{part}} of {{total}} — ~1.7 GB total across all parts.",
+      "manifest": "Reading the openFDA download manifest…",
+      "idle": "Not started."
+    },
+    "index": {
+      "title": "Ingest into search",
+      "failed": "Indexing failed — press \"Ingest into search\" to retry from the downloaded files (no re-download). Already-indexed labels are kept (the refresh is idempotent).",
+      "completed_one": "{{n}} label is now searchable offline.",
+      "completed_other": "{{n}} labels are now searchable offline.",
+      "running": "Writing part {{part}} of {{total}} into the offline database.",
+      "writing": "Writing labels into the offline database.",
+      "waiting": "Waiting for downloaded data."
+    },
+    "elapsed": "Elapsed {{time}}",
+    "thisPart": "{{size}} this part",
+    "timeLeft": "~{{time}} left",
+    "estimate": "(estimate)",
+    "ofExpected": " of ~{{expected}} labels",
+    "background": "Runs in the background — you can leave this page and it keeps going. Search turns on automatically when ingest finishes.",
+    "version": "FDA data version {{version}}."
+  },
+  "index": {
+    "intro": "Look up a medicine by name, or start from a symptom to find over-the-counter options — all from offline FDA drug labels.",
+    "compareButton": "Compare label warnings",
+    "empty": {
+      "title": "No FDA drug data yet",
+      "body": "Download the openFDA drug-label dataset to enable offline search. Requires ~1.7 GB compressed download (~8–10 GB after ingestion)."
+    },
+    "actions": {
+      "downloading": "Downloading…",
+      "indexing": "Indexing…",
+      "starting": "Starting…",
+      "restarting": "Restarting…",
+      "download": "Download FDA drug data",
+      "ingest": "Ingest into search",
+      "restartIngest": "Restart ingest",
+      "update": "Update FDA data"
+    },
+    "resetConfirm": "Restart the ingest? This clears the current (possibly stuck) ingest job and re-runs it from the already-downloaded files.",
+    "tabs": {
+      "search": "Search by drug",
+      "situation": "By situation",
+      "data": "FDA data"
+    },
+    "search": {
+      "placeholder": "Search a medicine by name — ibuprofen, Benadryl, loratadine…",
+      "all": "All",
+      "otc": "Over-the-counter",
+      "rx": "Prescription",
+      "form": "Form",
+      "formLabel": "Form (how you take it)",
+      "anyForm": "Any form",
+      "sort": "Sort",
+      "sortBest": "Best match",
+      "sortName": "A–Z",
+      "promptLine1_one": "Type a medicine name above to search {{n}} FDA drug label.",
+      "promptLine1_other": "Type a medicine name above to search {{n}} FDA drug labels.",
+      "promptLine2": "Looking for something to treat a symptom instead? Try the <tab>By situation</tab> tab.",
+      "ingredientCount_one": "{{count}} ingredient",
+      "ingredientCount_other": "{{count}} ingredients",
+      "loadMore": "Load more products",
+      "noMatch": "No medicines match “{{query}}”.",
+      "otherIngredient": "Other"
+    },
+    "routes": {
+      "ORAL": "Oral (pill, liquid)",
+      "TOPICAL": "Topical (cream, gel)",
+      "OPHTHALMIC": "Eye drops",
+      "OTIC": "Ear drops",
+      "NASAL": "Nasal spray",
+      "INHALATION": "Inhaler",
+      "SUBLINGUAL": "Under the tongue",
+      "RECTAL": "Rectal",
+      "VAGINAL": "Vaginal",
+      "TRANSDERMAL": "Skin patch",
+      "DENTAL": "Dental"
+    },
+    "situation": {
+      "selected": "Selected:",
+      "clear": "Clear",
+      "addAnother": "Add another situation",
+      "pick": "Pick one or more situations",
+      "prompt": "Pick a situation (or a few) above to see the over-the-counter drugs whose FDA labels list it.",
+      "finding": "Finding options…",
+      "treatsAll": "Treats all {{n}} selected",
+      "otcCount": "{{n}} OTC",
+      "topN": " · top {{n}}",
+      "noneTreatsAll": "No single option treats all {{n}} of these — here are options for each situation.",
+      "noneFor": "No additional OTC options found for <name/>.",
+      "forLabel": "For <hl>“<name/>”</hl>"
+    },
+    "data": {
+      "title": "FDA drug data",
+      "installed_one": "{{n}} drug label installed. Updating re-checks openFDA for a newer dataset and refreshes the offline copy.",
+      "installed_other": "{{n}} drug labels installed. Updating re-checks openFDA for a newer dataset and refreshes the offline copy."
+    }
+  },
+  "compare": {
+    "title": "Compare label warnings",
+    "intro": "View each drug's FDA-labeled interaction warnings side by side. Select up to {{max}} drugs.",
+    "disclaimer": "<b>This shows each drug's own FDA-labeled interaction warnings, individually.</b> It is <b>not</b> a cross-drug interaction checker and is <b>not</b> a substitute for professional medical review. Absence of text here does not mean a drug is safe to combine.",
+    "empty": {
+      "title": "No FDA drug data yet",
+      "body": "Download the openFDA drug-label dataset to enable offline search and comparison.",
+      "goTo": "Go to Drug Reference to download data"
+    },
+    "selectHeading": "Select drugs to compare",
+    "maxReached": "Maximum {{max}} drugs reached",
+    "idFallback": "ID {{id}}",
+    "remove": "Remove {{name}}",
+    "removeDrug": "Remove drug {{id}}",
+    "removeFromComparison": "Remove {{name}} from comparison",
+    "placeholder": "Search for a drug to add…",
+    "noResults": "No results for \"{{query}}\"",
+    "selectPrompt": "Select drugs above to compare their labeled interaction warnings.",
+    "added": "Added",
+    "add": "Add",
+    "noInteractionText": "No labeled interaction text on this label."
+  },
+  "detail": {
+    "fallbackTitle": "Drug Detail",
+    "addToComparison": "Add to interaction comparison",
+    "fields": {
+      "manufacturer": "Manufacturer:",
+      "route": "Route:",
+      "ndc": "NDC:",
+      "labelDate": "Label date:"
+    },
+    "sections": {
+      "boxedWarning": "Boxed Warning",
+      "indications": "Indications & Usage",
+      "commonlyUsedFor": "Commonly used for",
+      "dosage": "Dosage & Administration",
+      "warnings": "Warnings",
+      "interactions": "Drug Interactions",
+      "interactionsFootnote": "Single-drug label information — not a cross-drug interaction checker",
+      "contraindications": "Contraindications",
+      "whenUsing": "When Using",
+      "stopUse": "Stop Use"
+    },
+    "notForDecisions": "Do not rely on this data to make decisions regarding medical care. While every effort is made to ensure accuracy, you should assume all results are unvalidated.",
+    "lastRefreshed": "Last refreshed: {{date}}"
+  },
+  "condition": {
+    "fallbackTitle": "Condition",
+    "noData": {
+      "title": "No drug data yet",
+      "body": "Download the offline FDA drug labels from Drug Reference to see matches for this situation.",
+      "goTo": "Go to Drug Reference"
+    },
+    "noMatches": "No over-the-counter drugs match “<name/>” in the current label data. Try searching by drug name in <page>Drug Reference</page>.",
+    "otcOptions": "Over-the-counter options",
+    "resultCount_one": "{{count}} result",
+    "resultCount_other": "{{count}} results",
+    "remedyCount_one": "{{count}} remedy",
+    "remedyCount_other": "{{count}} remedies",
+    "remedySources": "Sources: NCCIH “Herbs at a Glance” (NIH) and US-government health guidance (CDC, MedlinePlus/NLM, FDA). Public domain (US government works).",
+    "notRecommendations": "Matches are FDA label-indication text, not medical recommendations. Do not rely on this data to make decisions regarding medical care."
+  }
+}

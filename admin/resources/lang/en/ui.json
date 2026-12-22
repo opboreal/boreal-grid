@@ -1,0 +1,196 @@
+{
+  "actions": {
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "close": "Close",
+    "save": "Save"
+  },
+  "loading": {
+    "plain": "Loading",
+    "ellipsis": "Loading..."
+  },
+  "nav": {
+    "backToHome": "Back to Home"
+  },
+  "brand": {
+    "lockup": "{{mark}} Dashboard",
+    "versionLine": "{{name}} Dashboard v{{version}}"
+  },
+  "settingsNav": {
+    "title": "Settings",
+    "supplyDepot": "Supply Depot",
+    "benchmark": "Benchmark",
+    "contentExplorer": "Content Explorer",
+    "contentManager": "Content Manager",
+    "creatorPacks": "Creator Packs",
+    "mapsManager": "Maps Manager",
+    "serviceLogs": "Service Logs & Metrics",
+    "checkForUpdates": "Check for Updates",
+    "system": "System",
+    "advanced": "Advanced",
+    "apiReference": "API Reference",
+    "supportProject": "Support the Project",
+    "legalNotices": "Legal Notices"
+  },
+  "sidebar": {
+    "close": "Close sidebar"
+  },
+  "theme": {
+    "day": "Day Ops",
+    "night": "Night Ops",
+    "switchToDay": "Switch to Day Ops",
+    "switchToNight": "Switch to Night Ops"
+  },
+  "alert": {
+    "dismiss": "Dismiss alert"
+  },
+  "whatsNew": {
+    "title": "What's new in v{{version}}",
+    "releaseNotes": "See release notes",
+    "v1_34": {
+      "creatorPacks": "Creator Packs - install curated video packs from your favorite creators and watch them fully offline.",
+      "medicationReference": "Medication Reference - offline FDA drug-label lookup for quick, reliable medication information.",
+      "benchmarkV2": "Benchmark Score v2 - a rebuilt scoring model, with live telemetry while the test runs and your score revealed at the end.",
+      "nomadMd": "NOMAD.md - give your AI assistant standing instructions it follows in every conversation.",
+      "kbCollections": "Knowledge Base collections - group what the assistant searches by subject, so answers stay on topic."
+    }
+  },
+  "fadingImage": {
+    "alt": "Fading image"
+  },
+  "linkTile": {
+    "addTitle": "Add a Link",
+    "editTitle": "Edit Link",
+    "addConfirm": "Add Link",
+    "saveFailed": "Failed to save this link.",
+    "addFailed": "Failed to add this link. A link with that name may already exist.",
+    "intro": "Add a shortcut to something you already run, on this machine or anywhere else on your network. {{name}} does not manage it, it just puts a button on your dashboard.",
+    "nameLabel": "Name",
+    "namePlaceholder": "Living room NAS",
+    "urlLabel": "URL",
+    "urlInvalid": "Enter a valid URL, for example {{example1}} or {{example2}}.",
+    "opensAs": "Opens as: <url>{{url}}</url>",
+    "notSetYet": "not set yet",
+    "descriptionLabel": "Description (optional)",
+    "descriptionPlaceholder": "Photos and backups",
+    "iconLabel": "Icon",
+    "colorLabel": "Color",
+    "colorHelp": "Links stay outlined rather than filled whichever color you pick, so they are distinguishable from apps {{name}} manages.",
+    "colors": {
+      "green": "Green",
+      "olive": "Olive",
+      "orange": "Orange",
+      "red": "Red",
+      "sand": "Sand",
+      "stone": "Stone"
+    },
+    "icons": {
+      "IconServer": "Server",
+      "IconDatabase": "Database",
+      "IconWorld": "World",
+      "IconWifi": "Wi-Fi",
+      "IconAntenna": "Antenna",
+      "IconBroadcast": "Broadcast",
+      "IconBrandDocker": "Docker",
+      "IconCpu": "Processor",
+      "IconHome": "Home",
+      "IconBox": "Box",
+      "IconFolderOpen": "Open folder",
+      "IconMovie": "Movie",
+      "IconBooks": "Books",
+      "IconBook": "Book",
+      "IconLibrary": "Library",
+      "IconMap": "Map",
+      "IconNotes": "Notes",
+      "IconFileDescription": "Document",
+      "IconCode": "Code",
+      "IconTool": "Tool",
+      "IconSettings": "Settings",
+      "IconShieldCheck": "Shield with check mark",
+      "IconShieldLock": "Shield with lock",
+      "IconRobot": "Robot",
+      "IconBrain": "Brain",
+      "IconPlant": "Plant",
+      "IconChefHat": "Chef’s hat",
+      "IconSchool": "School",
+      "IconStethoscope": "Stethoscope",
+      "IconSearch": "Search",
+      "IconCloudDownload": "Cloud download",
+      "IconCloudUpload": "Cloud upload",
+      "IconLogs": "Logs",
+      "IconPlayerPlay": "Play",
+      "IconExternalLink": "External link",
+      "IconWand": "Magic wand"
+    }
+  },
+  "debugInfo": {
+    "button": "Debug Info",
+    "title": "Debug Info",
+    "intro": "This is non-sensitive system info you can share when reporting issues. No passwords, IPs, or API keys are included.",
+    "loadFailed": "Failed to load debug info. Please try again.",
+    "copy": "Copy to Clipboard",
+    "copied": "Copied!",
+    "openIssue": "Open a GitHub Issue"
+  },
+  "infoTooltip": {
+    "moreInfo": "More information"
+  },
+  "progress": {
+    "downloadComplete": "Download complete",
+    "estimatedSpeed": "Est. Speed: {{speed}}"
+  },
+  "storage": {
+    "title": "Storage",
+    "selectedSuffix": "(+{{size}} selected)",
+    "current": "Current ({{size}})",
+    "selected": "Selected (+{{size}})",
+    "exceeds": "Exceeds available space by {{size}}",
+    "remainFree": "{{size}} will remain free"
+  },
+  "downloads": {
+    "title": "Active Downloads",
+    "failed": "Download failed",
+    "failedWithReason": "Download failed: {{reason}}",
+    "dismissFailed": "Dismiss failed download",
+    "retryTitle": "Retry download",
+    "retry": "Retry",
+    "retrying": "Retrying...",
+    "openPageTitle": "Open resource download page",
+    "downloadPage": "Download page",
+    "keep": "Keep",
+    "cancelTitle": "Cancel download",
+    "waiting": "Waiting...",
+    "downloading": "Downloading...",
+    "downloadingWithSpeed": "Downloading... {{speed}}",
+    "stalled": "No data received for {{minutes}}m...",
+    "none": "No active downloads"
+  },
+  "installActivity": {
+    "title": "Installation Activity",
+    "noMessage": "No message provided"
+  },
+  "table": {
+    "noRecords": "No records found",
+    "expandRow": "Expand row",
+    "collapseRow": "Collapse row"
+  },
+  "disks": {
+    "nasStorage": "NAS Storage",
+    "unknown": "Unknown"
+  },
+  "mapMarkers": {
+    "colors": {
+      "orange": "Orange",
+      "red": "Red",
+      "green": "Green",
+      "blue": "Blue",
+      "purple": "Purple",
+      "yellow": "Yellow"
+    }
+  },
+  "api": {
+    "httpError": "HTTP error: {{status}}",
+    "benchmarkAlreadySubmitted": "This benchmark has already been submitted to the repository",
+    "benchmarkSubmitFailed": "Failed to submit benchmark"
+  }
+}

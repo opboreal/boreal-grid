@@ -1,0 +1,193 @@
+{
+  "page": {
+    "title": "Maps",
+    "backToHome": "Back to Home",
+    "coordinatesPlaceholder": "lat,lng",
+    "flyToCoordinates": "Fly to coordinates",
+    "addMarkerAtCoordinates": "Add marker at coordinates",
+    "hideCoordinates": "Hide coordinates",
+    "showCoordinates": "Show coordinates",
+    "manageRegions": "Manage Map Regions",
+    "goToSettings": "Go to Map Settings",
+    "alerts": {
+      "noBaseAssets": "The base map assets have not been installed. Please download them first to enable map functionality.",
+      "noWorldBasemap": "The world base map has not been downloaded yet, so the map may appear blank outside downloaded regions. Connect this Op BOREAL node to the internet and download it (~15 MB) from Map Settings.",
+      "noRegions": "No map regions have been downloaded yet. Please download some regions to enable map functionality."
+    }
+  },
+  "map": {
+    "discardChanges": "Discard unsaved marker changes?",
+    "controls": {
+      "map": "Map",
+      "marker": "Map marker",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "resetBearing": "Reset bearing to north",
+      "fullscreenEnter": "Enter fullscreen",
+      "fullscreenExit": "Exit fullscreen",
+      "closePopup": "Close popup",
+      "toggleAttribution": "Toggle attribution",
+      "mapFeedback": "Map feedback"
+    }
+  },
+  "scale": {
+    "metric": "Metric",
+    "imperial": "Imperial",
+    "nautical": "Nautical"
+  },
+  "markerIcons": {
+    "water": "Water",
+    "waterStorage": "Water storage",
+    "food": "Food",
+    "grainOrCrops": "Grain or crops",
+    "meatOrGame": "Meat or game",
+    "fishing": "Fishing",
+    "building": "Building",
+    "camp": "Camp",
+    "shelter": "Shelter",
+    "entrance": "Entrance",
+    "fire": "Fire",
+    "garden": "Garden",
+    "firstAid": "First aid",
+    "hospital": "Hospital",
+    "clinic": "Clinic",
+    "medication": "Medication",
+    "medicalSupplies": "Supplies",
+    "ambulance": "Ambulance",
+    "power": "Power",
+    "solar": "Solar",
+    "battery": "Battery",
+    "antenna": "Antenna",
+    "radio": "Radio",
+    "network": "Network",
+    "fuel": "Fuel",
+    "vehicle": "Vehicle",
+    "truck": "Truck",
+    "machinery": "Machinery",
+    "cacheOrSupplies": "Cache or supplies",
+    "tools": "Tools",
+    "highGround": "High ground",
+    "woodland": "Woodland",
+    "route": "Route",
+    "rallyPoint": "Rally point",
+    "hazard": "Hazard",
+    "danger": "Danger"
+  },
+  "pinColors": {
+    "orange": "Orange",
+    "red": "Red",
+    "green": "Green",
+    "blue": "Blue",
+    "purple": "Purple",
+    "yellow": "Yellow"
+  },
+  "iconSelector": {
+    "close": "Close"
+  },
+  "markerForm": {
+    "namePlaceholder": "Name this location",
+    "notesPlaceholder": "Add notes (optional)",
+    "customColor": "Choose custom marker color",
+    "customIcon": "Choose custom marker icon",
+    "cancel": "Cancel",
+    "save": "Save",
+    "saving": "Saving..."
+  },
+  "markerView": {
+    "close": "Close",
+    "edit": "Edit"
+  },
+  "panel": {
+    "pins": "Pins",
+    "showSavedLocations": "Show saved locations",
+    "title": "Saved Locations",
+    "closePanel": "Close panel",
+    "searchPlaceholder": "Search pins...",
+    "sortBy": {
+      "name": "Sort by name",
+      "color": "Sort by hue",
+      "icon": "Sort by icon",
+      "visibility": "Sort by visibility"
+    },
+    "sortDirection": {
+      "aToZ": "A → Z",
+      "zToA": "Z → A",
+      "hueAsc": "Hue ↑",
+      "hueDesc": "Hue ↓",
+      "hiddenFirst": "Hidden first",
+      "visibleFirst": "Visible first"
+    },
+    "hideAll": "Hide all",
+    "showAll": "Show all",
+    "hidePin": "Hide pin",
+    "showPin": "Show pin",
+    "deletePin": "Delete pin",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "empty": "Click anywhere on the map to drop a pin",
+    "noMatch": "No pins match your search."
+  },
+  "settings": {
+    "pageTitle": "Maps Manager",
+    "intro": "Manage your stored map files and explore new regions!",
+    "notifications": {
+      "basemapDownloaded": "Base map downloaded successfully.",
+      "basemapFailed": "Could not download the base map. Please connect this Op BOREAL node to the internet and try again.",
+      "globalMapQueued": "Global map download has been queued. This is a large file (~125 GB) and may take a while.",
+      "globalMapFailed": "Failed to start the global map download. Please try again.",
+      "baseAssetsDownloaded": "Base map assets downloaded successfully.",
+      "baseAssetsFailed": "An error occurred while downloading the base map assets. Please try again.",
+      "collectionQueued": "Download for collection \"{{name}}\" has been queued.",
+      "downloadQueued": "Download has been queued.",
+      "fileDeleted": "{{name}} has been deleted.",
+      "fileDeleteFailed": "Failed to delete {{name}}. Please try again.",
+      "collectionAlreadyInstalled": "All resources in the collection \"{{name}}\" have already been downloaded.",
+      "countryDownloadQueued": "Download queued. Watch progress below.",
+      "collectionsRefreshed": "Successfully refreshed map collections."
+    },
+    "confirmDelete": {
+      "title": "Confirm Delete?",
+      "body": "Are you sure you want to delete {{name}}? This action cannot be undone."
+    },
+    "confirmDownload": {
+      "title": "Confirm Download?",
+      "body": "Are you sure you want to download <strong>{{name}}</strong>? It may take some time for it to be available depending on the file size and your internet connection."
+    },
+    "confirmGlobalMap": {
+      "title": "Download Global Map?",
+      "body": "This will download the full Protomaps global map ({{size}}, build {{date}}). Covers the entire planet so you won't need individual region files. Make sure you have enough disk space."
+    },
+    "customDownload": {
+      "title": "Download Map File",
+      "suggestedUrl": "e.g. {{url}}"
+    },
+    "alerts": {
+      "noBaseAssets": "The base map assets have not been installed. Please download them first to enable map functionality.",
+      "downloadBaseAssets": "Download Base Assets",
+      "worldBasemapTitle": "World base map not downloaded",
+      "worldBasemapMessage": "The low-zoom world base map (~15 MB) hasn't been downloaded yet, so the map appears blank outside any regions you've downloaded. Connect this Op BOREAL node to the internet and download it once for offline use.",
+      "downloadBaseMap": "Download Base Map",
+      "globalInstalledTitle": "Global Map Installed",
+      "globalInstalledMessage": "Your global map build {{date}} ({{size}}) is stored locally and ready for offline use.",
+      "downloadLatestBuild": "Download latest build",
+      "globalAvailableTitle": "Global Map Coverage Available",
+      "globalAvailableMessage": "Download a complete worldwide map from Protomaps ({{size}}, build {{date}}). This is a large file but covers the entire planet — no individual region downloads needed.",
+      "downloadGlobalMap": "Download Global Map",
+      "byCountryTitle": "Download by country or region",
+      "byCountryMessage": "Pick the countries you actually need — from a single country to a whole continent — and we'll pull just those tiles from the global Protomaps archive. Much smaller than the full 125 GB global map.",
+      "chooseCountries": "Choose Countries"
+    },
+    "curatedRegions": "Curated Map Regions",
+    "forceRefresh": "Force Refresh Collections",
+    "noCuratedCollections": "No curated collections available.",
+    "storedFiles": "Stored Map Files",
+    "downloadCustom": "Download a Custom Map File",
+    "table": {
+      "name": "Name",
+      "actions": "Actions"
+    },
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "download": "Download"
+  }
+}

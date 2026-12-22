@@ -1,0 +1,190 @@
+// Modified by Op BOREAL (ADR 0006): strings moved to language files
+import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { formatDateTime } from '~/lib/i18n'
+import StyledButton from '~/components/StyledButton'
+import StyledSectionHeader from '~/components/StyledSectionHeader'
+import Alert from '~/components/Alert'
+import api from '~/lib/api'
+import Input from '~/components/inputs/Input'
+import Switch from '~/components/inputs/Switch'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useNotifications } from '~/context/NotificationContext'
+import { useAutoUpdateStatus } from '~/hooks/useAutoUpdateStatus'
+
+// labelKey: translation key in the system namespace.
+const COOLOFF_OPTIONS = [
+  { value: 24, labelKey: 'autoUpdate.cooloffOptions.h24' },
+  { value: 48, labelKey: 'autoUpdate.cooloffOptions.h48' },
+  { value: 72, labelKey: 'autoUpdate.cooloffOptions.h72' },
+  { value: 168, labelKey: 'autoUpdate.cooloffOptions.h168' },
+]
+
+export default function CoreAutoUpdateSection() {
+  const { t } = useTranslation('system')
+  const { addNotification } = useNotifications()
+  const queryClient = useQueryClient()
+  const { data: status, isLoading } = useAutoUpdateStatus()
+
+  const [windowStart, setWindowStart] = useState('02:00')
+  const [windowEnd, setWindowEnd] = useState('05:00')
+  const [cooloff, setCooloff] = useState(72)
+
+  // Seed editable fields once the persisted status loads.
+  useEffect(() => {
+    if (status) {
+      setWindowStart(status.windowStart)
+      setWindowEnd(status.windowEnd)
+      setCooloff(status.cooloffHours)
+    }
+  }, [status?.windowStart, status?.windowEnd, status?.cooloffHours])
+
+  const saveMutation = useMutation({
+    mutationFn: ({ key, value }: { key: string; value: any }) => api.updateSetting(key, value),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['auto-update-status'] })
+    },
+    onError: () => {
+      addNotification({ type: 'error', message: t('autoUpdate.notify.settingFailed') })
+    },
+  })
+
+  const enabled = status?.enabled ?? false
+  const autoDisabled = !!status?.autoDisabledReason
+
+  const handleToggle = (value: boolean) => {
+    saveMutation.mutate(
+      { key: 'autoUpdate.enabled', value },
+      {
+        onSuccess: () => {
+          queryClient.invalidateQueries({ queryKey: ['auto-update-status'] })
+          addNotification({
+            type: 'success',
+            message: value ? t('autoUpdate.notify.enabled') : t('autoUpdate.notify.disabled'),
+          })
+        },
+      }
+    )
+  }
+
+  const handleSaveWindow = async () => {
+    try {
+      await api.updateSetting('autoUpdate.windowStart', windowStart)
+      await api.updateSetting('autoUpdate.windowEnd', windowEnd)
+      await api.updateSetting('autoUpdate.cooloffHours', String(cooloff))
+      queryClient.invalidateQueries({ queryKey: ['auto-update-status'] })
+      addNotification({ type: 'success', message: t('autoUpdate.notify.scheduleSaved') })
+    } catch {
+      addNotification({ type: 'error', message: t('autoUpdate.notify.scheduleFailed') })
+    }
+  }
+
+  return (
+    <>
+      <StyledSectionHeader title={t('autoUpdate.heading')} className="mt-8" />
+      <div className="bg-surface-primary rounded-lg border shadow-md overflow-hidden mt-6 p-6">
+        {autoDisabled && (
+          <Alert
+            type="warning"
+            title={t('autoUpdate.disabledTitle')}
+            message={status?.autoDisabledReason || t('autoUpdate.disabledFallback')}
+            variant="bordered"
+            className="mb-4"
+          />
+        )}
+
+        <Switch
+          checked={enabled}
+          onChange={handleToggle}
+          disabled={saveMutation.isPending || isLoading}
+          label={t('autoUpdate.enableLabel')}
+          description={t('autoUpdate.enableDescription')}
+        />
+
+        <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <Input
+            name="autoUpdateWindowStart"
+            label={t('autoUpdate.windowStart')}
+            type="time"
+            value={windowStart}
+            onChange={(e) => setWindowStart(e.target.value)}
+            disabled={!enabled}
+            helpText={t('autoUpdate.serverTime')}
+          />
+          <Input
+            name="autoUpdateWindowEnd"
+            label={t('autoUpdate.windowEnd')}
+            type="time"
+            value={windowEnd}
+            onChange={(e) => setWindowEnd(e.target.value)}
+            disabled={!enabled}
+            helpText={t('autoUpdate.serverTime')}
+          />
+          <div>
+            <label
+              htmlFor="autoUpdateCooloff"
+              className="block text-base/6 font-medium text-text-primary"
+            >
+              {t('autoUpdate.cooloffLabel')}
+            </label>
+            <p className="mt-1 text-sm text-text-muted">{t('autoUpdate.cooloffHelp')}</p>
+            <select
+              id="autoUpdateCooloff"
+              value={cooloff}
+              onChange={(e) => setCooloff(Number(e.target.value))}
+              disabled={!enabled}
+              className="mt-1.5 block w-full rounded-md bg-surface-primary px-3 py-2 text-base text-text-primary border border-border-default focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-primary sm:text-sm/6 disabled:opacity-50"
+            >
+              {COOLOFF_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {t(opt.labelKey)}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <div className="mt-4 flex justify-end">
+          <StyledButton
+            variant="primary"
+            size="sm"
+            onClick={handleSaveWindow}
+            disabled={!enabled}
+          >
+            {t('autoUpdate.saveSchedule')}
+          </StyledButton>
+        </div>
+
+        {enabled && status && (
+          <div className="mt-6 pt-4 border-t border-desert-stone-light text-sm space-y-1">
+            <p className="text-desert-stone-dark">
+              <span className="font-medium">{t('autoUpdate.statusLabel')} </span>
+              {status.eligibleTarget
+                ? t('autoUpdate.eligible', { version: status.eligibleTarget.version })
+                : t('autoUpdate.noEligible')}
+            </p>
+            <p className="text-desert-stone">
+              <span className="font-medium">{t('autoUpdate.windowLabel')} </span>
+              {status.withinWindow ? t('autoUpdate.insideWindow') : t('autoUpdate.outsideWindow')}
+            </p>
+            {status.lastResult && (
+              <p className="text-desert-stone">
+                <span className="font-medium">{t('autoUpdate.lastCheck')} </span>
+                {status.lastResult}
+                {status.lastAttemptAt
+                  ? ` (${formatDateTime(status.lastAttemptAt)})`
+                  : ''}
+              </p>
+            )}
+            {status.lastError && (
+              <p className="text-desert-red">
+                <span className="font-medium">{t('autoUpdate.lastError')} </span>
+                {status.lastError}
+              </p>
+            )}
+          </div>
+        )}
+      </div>
+    </>
+  )
+}

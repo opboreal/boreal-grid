@@ -1,0 +1,48 @@
+# Changelog
+
+Op BOREAL's own version, kept in the `VERSION` file at the repository root. The dashboard footer shows
+it, the bench scripts pass it into the image, and `bench/smoke-test.sh` checks that the two match.
+It is separate from NOMAD's version (`package.json` at the root still says 1.35.3, the NOMAD release
+this was forked from).
+
+Numbering: `0.MINOR.PATCH` until the first field release. A new MINOR for each set of changes that is
+tested on the bench (or that needs a fresh install); a new PATCH for fixes on top of it.
+
+## 0.3.0 (2026-12-22)
+
+- Benchmarks: results can be shared with Op BOREAL's own benchmark service (`services/benchmark-receiver`), only after the
+  owner switches sharing on, with a preview of exactly what is sent. System benchmarks (no AI) can be shared too.
+  Sharing with Project N.O.M.A.D.'s leaderboard is off and hidden unless the node runs with `BOREAL_NOMAD_LEADERBOARD=true`.
+  The score is called the Op BOREAL Score; it uses NOMAD's Score v2 formula, so the numbers match NOMAD's.
+- Settings > Update checks Op BOREAL's release file (`catalog/releases/latest.json`, published at content.opboreal.ca)
+  instead of always saying "up to date". Offline it says it couldn't check. It never downloads or installs anything.
+- The AI model list comes from the Op BOREAL catalog (`catalog/ai/models.json`) instead of NOMAD's server, with French
+  descriptions and Base node or AI node advice. A warning shows when the AI host is outside the local network.
+- API reference: named Op BOREAL, documents the language editor's endpoints, and no longer loads fonts or offers
+  features from Scalar's servers.
+- Needs a database migration (runs on start). No fresh install needed.
+- First public release, from github.com/opboreal/boreal-grid (pre-release). The run sheet installs from there.
+
+## 0.2.2 (2026-12-21)
+
+- `bench/smoke-test.sh` stops with "run it with sudo" when it can't reach Docker, instead of failing nine checks.
+
+## 0.2.1 (2026-12-21)
+
+- `bench/uninstall.sh` also drops unfinished map downloads (`*.pmtiles.tmp`) when it keeps packs and maps.
+
+## 0.2.0 (2026-12-21)
+
+- Runs beside NOMAD on one machine: containers `boreal_*`, network `boreal_default`, dashboard on port
+  1867, apps on NOMAD's port + 10000. Needs a fresh install (older installs used NOMAD's names).
+- Own log viewer for Settings > Service Logs & Metrics, on port 19999.
+- `bench/uninstall.sh` removes only BOREAL, asks first, and can keep downloaded packs and maps.
+- One version number in `VERSION`.
+
+## 0.1.0 (2026-12-15 to 2026-12-17)
+
+- First bench Base node: NOMAD rebranded as the Op BOREAL dashboard, BOREAL catalog (English and French),
+  bundled Wikipedia sample, upstream self-update off.
+- amd64 and arm64 builds from one script.
+- Dashboard in English and Canadian French, with a local editor for interface text.
+- Installer runs on Linux beyond Debian when Docker is already there.

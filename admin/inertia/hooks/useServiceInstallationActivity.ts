@@ -1,0 +1,31 @@
+// Modified by Op BOREAL (ADR 0006): strings moved to language files
+import { useEffect, useState } from 'react'
+import i18n from '~/lib/i18n'
+import { useTransmit } from 'react-adonis-transmit'
+import { InstallActivityFeedProps } from '~/components/InstallActivityFeed'
+import { BROADCAST_CHANNELS } from '../../constants/broadcast'
+
+export default function useServiceInstallationActivity() {
+  const { subscribe } = useTransmit()
+  const [installActivity, setInstallActivity] = useState<InstallActivityFeedProps['activity']>([])
+
+  useEffect(() => {
+    const unsubscribe = subscribe(BROADCAST_CHANNELS.SERVICE_INSTALLATION, (data: any) => {
+      setInstallActivity((prev) => [
+        ...prev,
+        {
+          service_name: data.service_name ?? 'unknown',
+          type: data.status ?? 'unknown',
+          timestamp: new Date().toISOString(),
+          message: data.message ?? i18n.t('ui:installActivity.noMessage'),
+        },
+      ])
+    })
+
+    return () => {
+      unsubscribe()
+    }
+  }, [])
+
+  return installActivity
+}

@@ -1,0 +1,15 @@
+{
+  "language": {
+    "label": "Langue",
+    "switchTo": "Afficher l'interface en {{name}}"
+  },
+  "units": {
+    "bytes": "octets",
+    "B": "o",
+    "KB": "Ko",
+    "MB": "Mo",
+    "GB": "Go",
+    "TB": "To",
+    "perSecond": "{{value}}/s"
+  }
+}

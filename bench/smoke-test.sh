@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Checks a running bench Base node (Op BOREAL). Exit code is the number of failed checks.
+set -uo pipefail
+BASE="${BOREAL_URL:-http://localhost:${BOREAL_PORT:-1867}}"
+fail=0
+
+# Most checks ask Docker directly. Without access (no sudo on most Linux boxes)
+# they would all fail for that reason alone, so say so and stop.
+if ! docker info >/dev/null 2>&1; then
+  echo "Can't reach Docker from this shell. Run it with sudo: sudo ./smoke-test.sh" >&2
+  exit 1
+fi
+check() { # name, command...
+  local name="$1"; shift
+  if "$@" >/dev/null 2>&1; then echo "PASS  $name"; else echo "FAIL  $name"; fail=$((fail+1)); fi
+}
+
+check "dashboard health endpoint"   curl -fsS "$BASE/api/health"
+check "dashboard home page"         curl -fsS "$BASE/home"
+check "home page says BOREAL"       sh -c "curl -fsS '$BASE/home' | grep -q BOREAL"
+check "catalog served (en)"         docker exec boreal_admin sh -c "curl -fsS http://catalog/catalog/en/kiwix-categories.json"
+check "catalog served (fr)"         docker exec boreal_admin sh -c "curl -fsS http://catalog/catalog/fr/kiwix-categories.json"
+check "map listing served"          docker exec boreal_admin sh -c "curl -fsS http://catalog/catalog/maps/index.json"
+check "seed Wikipedia ZIM in image" docker exec boreal_admin test -s /app/assets/seed/wikipedia_en_100_mini_2026-01.zim
+check "upstream self-update off"    sh -c "docker exec boreal_admin printenv BOREAL_UPSTREAM_UPDATES | grep -qx false"
+check "own names (boreal_admin)"     docker inspect boreal_admin
+check "own network (boreal_default)" sh -c "docker inspect -f '{{json .NetworkSettings.Networks}}' boreal_admin | grep -q '\"boreal_default\"'"
+
+check "version matches VERSION file" sh -c "docker exec boreal_admin cat /app/version.json | grep -q '\"$(cat "$(dirname "$0")/../VERSION")\"'"
+check "log viewer (boreal_dozzle)"   docker inspect boreal_dozzle
+echo "$fail check(s) failed"
+exit "$fail"

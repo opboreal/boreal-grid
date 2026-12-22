@@ -1,0 +1,367 @@
+{
+  "vision": {
+    "guidance": {
+      "supported": "Les images sont envoyées seulement avec cette requête. Elles ne sont pas enregistrées et disparaîtront après l’envoi ou si vous rechargez cette page.",
+      "unsupported": "Ce modèle ne peut pas utiliser d’images. Choisissez un modèle marqué « Prend en charge les images » dans Modèles et paramètres.",
+      "unknown": "Op BOREAL ne peut pas confirmer si ce modèle accepte les images. Vous pouvez essayer une image, mais la requête échouera si le modèle ne traite que du texte. Les images sont envoyées seulement avec cette requête. Elles ne sont pas enregistrées et disparaîtront après l’envoi ou si vous rechargez cette page."
+    }
+  },
+  "stream": {
+    "genericError": "Le modèle a rencontré une erreur. Veuillez réessayer."
+  },
+  "jobHealth": {
+    "waiting": {
+      "label": "En attente",
+      "ariaLabel": "La tâche est en file d’attente et attend de démarrer"
+    },
+    "healthy": {
+      "label": "Active",
+      "ariaLabel": "La tâche crée les plongements à un rythme normal"
+    },
+    "slow": {
+      "label": "Lente",
+      "ariaLabel": "La tâche n’a pas progressé depuis au moins 2 minutes"
+    },
+    "stalled": {
+      "label": "Bloquée",
+      "ariaLabel": "La tâche n’a pas progressé depuis au moins 5 minutes"
+    },
+    "failed": {
+      "label": "Échec",
+      "ariaLabel": "La tâche a échoué"
+    }
+  },
+  "timeAgo": {
+    "justNow": "à l’instant",
+    "seconds_one": "il y a {{count}} s",
+    "seconds_many": "il y a {{count}} s",
+    "seconds_other": "il y a {{count}} s",
+    "minutes_one": "il y a {{count}} min",
+    "minutes_many": "il y a {{count}} min",
+    "minutes_other": "il y a {{count}} min",
+    "hours_one": "il y a {{count}} h",
+    "hours_many": "il y a {{count}} h",
+    "hours_other": "il y a {{count}} h"
+  },
+  "embedJobs": {
+    "title": "File de traitement",
+    "lastActivity": "dernière activité {{ago}}",
+    "chunks_one": "{{formatted}} segment",
+    "chunks_many": "{{formatted}} segments",
+    "chunks_other": "{{formatted}} segments",
+    "empty": "Aucun fichier en cours de traitement"
+  },
+  "guardrail": {
+    "title": "Confirmer une grosse opération d’indexation IA",
+    "cancel": "Annuler",
+    "estimate": "L’indexation de ce lot pour l’assistant IA utilisera environ <b>{{size}}</b> d’espace disque pour les plongements, en plus des téléchargements bruts.",
+    "freeDisk": "C’est plus de 10 % de l’espace disque libre restant ({{free}} libres). La création des plongements peut prendre plusieurs heures et s’interrompt difficilement de façon propre une fois commencée.",
+    "manualHint": "Si vous préférez examiner chaque élément avant l’indexation, annulez ici et réglez l’indexation automatique à <b>Manuelle</b> dans le panneau Base de connaissances.",
+    "proceed": "Continuer quand même"
+  },
+  "interface": {
+    "empty": {
+      "title": "Commencer une conversation",
+      "description": "Interagissez avec vos modèles de langage installés directement dans le tableau de bord."
+    },
+    "suggestions": "Suggestions :",
+    "thinking": "Réflexion en cours",
+    "suggestionsDisabled": "Besoin d’inspiration? Activez les suggestions de clavardage dans les paramètres pour commencer avec des exemples de requêtes.",
+    "placeholder": "Écrivez votre message à {{name}}… (Maj+Entrée pour un saut de ligne)",
+    "images": {
+      "attached": "Images jointes",
+      "attach": "Joindre des images",
+      "remove": "Retirer {{name}}",
+      "tooMany_one": "Vous pouvez joindre jusqu’à {{count}} image.",
+      "tooMany_many": "Vous pouvez joindre jusqu’à {{count}} images.",
+      "tooMany_other": "Vous pouvez joindre jusqu’à {{count}} images.",
+      "unsupportedType": "{{name}} n’est pas pris en charge. Utilisez JPEG, PNG ou WebP.",
+      "tooLarge": "{{name}} dépasse la limite de 8 Mo par image.",
+      "partial_one": "Seule la première image sélectionnée a été jointe.",
+      "partial_many": "Seules les {{count}} premières images sélectionnées ont été jointes.",
+      "partial_other": "Seules les {{count}} premières images sélectionnées ont été jointes."
+    }
+  },
+  "bubble": {
+    "reasoning": "Raisonnement",
+    "thoughtFor": "Réflexion pendant {{seconds}} s",
+    "truncated": "Cette réponse a atteint la limite de longueur et a été coupée.",
+    "continue": "Continuer",
+    "sources": "Sources"
+  },
+  "sidebar": {
+    "ariaLabel": "Conversations de clavardage",
+    "newChat": "Nouvelle conversation",
+    "noChats": "Aucune conversation précédente",
+    "openFullChat": "Ouvrir le clavardage en plein écran",
+    "backToHome": "Retour à l’accueil",
+    "modelsSettings": "Modèles et paramètres",
+    "knowledgeBase": "Base de connaissances",
+    "clearHistory": "Effacer l’historique"
+  },
+  "button": {
+    "open": "Ouvrir le clavardage"
+  },
+  "collections": {
+    "uncategorized": "Sans catégorie",
+    "create": "+ Créer « {{name}} »",
+    "noMatches": "Aucun résultat",
+    "manager": {
+      "title": "Gérer les collections",
+      "close": "Fermer",
+      "intro": "Renommez ou retirez des collections. Retirer une collection ne supprime aucun fichier — ils sont simplement remis dans Sans catégorie pour que vous puissiez les reclasser.",
+      "loading": "Chargement…",
+      "empty": "Aucune collection pour l’instant. Pour en créer une, assignez un fichier à une collection dans le tableau de la base de connaissances.",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "confirmRemove": "Retirer « {{name}} »? Les fichiers passent dans Sans catégorie.",
+      "confirm": "Confirmer",
+      "rename": "Renommer",
+      "remove": "Retirer",
+      "renamed": "Collection renommée.",
+      "renameFailed": "Impossible de renommer la collection.",
+      "removed": "Collection retirée.",
+      "removeFailed": "Impossible de retirer la collection."
+    }
+  },
+  "policyBanner": {
+    "defaultAssistantName": "Assistant IA",
+    "indexStarted": "{{name}} indexera votre contenu existant. Vous pouvez suivre la progression dans le panneau Base de connaissances.",
+    "indexFailed": "Impossible de lancer l’indexation. Réessayez à partir du panneau Base de connaissances.",
+    "later": "Votre contenu reste non indexé pour l’instant. Vous pouvez l’indexer en tout temps à partir du panneau Base de connaissances.",
+    "saveFailed": "Impossible d’enregistrer votre choix. Réessayez.",
+    "question_one": "Indexer votre fichier existant pour {{name}}?",
+    "question_many": "Indexer vos {{formatted}} fichiers existants pour {{name}}?",
+    "question_other": "Indexer vos {{formatted}} fichiers existants pour {{name}}?",
+    "explanation_one": "Une fois indexé, {{name}} pourra s’y référer pour répondre à vos questions.",
+    "explanation_many": "Une fois indexés, {{name}} pourra s’y référer pour répondre à vos questions.",
+    "explanation_other": "Une fois indexés, {{name}} pourra s’y référer pour répondre à vos questions.",
+    "indexNow": "Indexer le contenu existant",
+    "maybeLater": "Plus tard"
+  },
+  "nomadMd": {
+    "saveFailed": "Impossible d’enregistrer NOMAD.md.",
+    "saved": "NOMAD.md enregistré. Il s’applique aux nouveaux messages.",
+    "defaultAssistantName": "votre assistant IA",
+    "description": "Instructions personnalisées transmises à {{name}} comme requête système à chaque conversation.",
+    "loading": "Chargement…",
+    "tip": "Astuce : ce fichier est aussi enregistré sur le disque à <code>storage/NOMAD.md</code> et peut être modifié directement.",
+    "cancel": "Annuler",
+    "save": "Enregistrer"
+  },
+  "page": {
+    "errors": {
+      "noResponse": "Désolé, je n’ai pas pu générer de réponse.",
+      "request": "Désolé, une erreur s’est produite lors du traitement de votre requête. Veuillez réessayer.",
+      "startChat": "Désolé, une erreur s’est produite au démarrage de cette conversation. Veuillez réessayer."
+    },
+    "clearHistory": {
+      "title": "Effacer tout l’historique de clavardage?",
+      "confirm": "Tout effacer",
+      "body": "Voulez-vous vraiment supprimer toutes les conversations? Cette action est irréversible : toutes les conversations seront supprimées définitivement."
+    },
+    "cancel": "Annuler",
+    "switchModel": {
+      "title": "Passer à {{model}}?",
+      "confirm": "Changer et nouvelle conversation",
+      "body": "Passer à <b>{{model}}</b> démarrera une nouvelle conversation. Votre conversation actuelle reste accessible dans la barre latérale."
+    },
+    "closeSidebar": "Fermer la barre latérale des conversations",
+    "openSidebar": "Ouvrir la barre latérale des conversations",
+    "remote": {
+      "connected": "Serveur distant connecté",
+      "disconnected": "Serveur distant déconnecté"
+    },
+    "searchIn": "Chercher dans :",
+    "allCollections": "Toutes",
+    "model": "Modèle :",
+    "loadingModels": "Chargement des modèles…",
+    "noModels": "Aucun modèle installé",
+    "knowledgeBase": {
+      "label": "Base de connaissances :",
+      "help": "Lorsque cette option est activée, l’assistant cherche des documents pertinents dans votre base de connaissances avant de répondre. La désactiver est plus rapide et moins exigeant pour le matériel, ce qui aide quand votre base de connaissances est petite ou vide. C’est le même paramètre que dans les paramètres de l’assistant IA."
+    },
+    "thinking": {
+      "label": "Réflexion :",
+      "help": "Lorsque cette option est activée, ce modèle raisonne avant de répondre. C’est plus lent, mais souvent meilleur pour les questions difficiles. Votre choix est mémorisé pour ce modèle; la valeur par défaut des autres modèles se règle dans les paramètres de l’assistant IA."
+    },
+    "closeChat": "Fermer le clavardage"
+  },
+  "kb": {
+    "title": "Base de connaissances",
+    "close": "Fermer",
+    "cancel": "Annuler",
+    "headsUp": "À noter",
+    "jobsRunningRefused": "Si des tâches de plongement sont déjà en cours, cette action sera refusée — attendez d’abord que la file se vide.",
+    "state": {
+      "indexed": "Indexé",
+      "notIndexed": "Non indexé",
+      "failed": "Échec",
+      "stalled": "Bloqué"
+    },
+    "rowAction": {
+      "reembed": "Recréer les plongements",
+      "index": "Indexer",
+      "retry": "Réessayer"
+    },
+    "policy": {
+      "title": "Indexer automatiquement le nouveau contenu pour l’IA?",
+      "help": "Le contenu indexé occupe généralement de 5 à 10 fois la taille du fichier d’origine sur le disque. Les changements s’appliquent au contenu ajouté après la modification de ce paramètre.",
+      "ariaLabel": "Politique d’indexation",
+      "options": {
+        "Always": "Toujours",
+        "Manual": "Manuelle"
+      },
+      "savedAlways": "Le nouveau contenu sera indexé automatiquement pour l’IA.",
+      "savedManual": "Le nouveau contenu attendra votre accord avant d’être indexé."
+    },
+    "notify": {
+      "policyFailed": "Impossible de modifier la politique d’indexation.",
+      "collectionUpdated": "Collection mise à jour.",
+      "collectionFailed": "Impossible de modifier la collection.",
+      "activeUpdated": "État actif mis à jour.",
+      "activeFailed": "Impossible de modifier l’état actif.",
+      "collectionActiveUpdated": "État actif de la collection mis à jour.",
+      "collectionActiveFailed": "Impossible de modifier l’état actif de la collection.",
+      "fileRemoved": "Fichier retiré de la base de connaissances.",
+      "deleteFailed": "Impossible de supprimer le fichier.",
+      "fileQueued": "Fichier mis en file pour la création des plongements.",
+      "queueFailed": "Impossible de mettre le fichier en file.",
+      "cleanedUp": "Tâches échouées nettoyées.",
+      "cleanupFailed": "Impossible de nettoyer les tâches.",
+      "allCancelled": "Toutes les tâches de plongement ont été annulées.",
+      "cancelFailed": "Impossible d’annuler les tâches.",
+      "qdrantFailed": "Impossible de démarrer Qdrant.",
+      "synced": "Stockage synchronisé. Les nouveaux fichiers trouvés, s’il y en a, ont été mis en file pour traitement.",
+      "syncFailed": "Impossible de synchroniser le stockage",
+      "reembedDone": "Recréation des plongements terminée.",
+      "reembedFailed": "Impossible de recréer les plongements de la base de connaissances.",
+      "resetDone": "Réinitialisation terminée.",
+      "resetFailed": "Impossible de réinitialiser la base de connaissances.",
+      "uploadQueued_one": "{{count}} fichier mis en file pour traitement.",
+      "uploadQueued_many": "{{count}} fichiers mis en file pour traitement.",
+      "uploadQueued_other": "{{count}} fichiers mis en file pour traitement.",
+      "uploadFailed": "Échec du téléversement : {{name}}"
+    },
+    "cancelAll": {
+      "title": "Annuler toutes les tâches de plongement?",
+      "confirm": "Annuler toutes les tâches",
+      "keep": "Garder les tâches",
+      "body": "Cette action arrête <b>toutes</b> les tâches de plongement — y compris celles en cours ou bloquées — et vide la file de traitement. Les fichiers sources téléversés pour ces tâches sont supprimés : vous devrez téléverser de nouveau tout ce que vous voulez encore indexer. Les fichiers stockés dont les plongements sont déjà terminés ne sont pas touchés. Voulez-vous vraiment continuer?"
+    },
+    "sync": {
+      "title": "Confirmer la synchronisation?",
+      "confirm": "Confirmer la synchronisation",
+      "body": "Cette action parcourt les répertoires de stockage du nœud Op BOREAL à la recherche de nouveaux fichiers et les met en file pour traitement. C’est utile si vous avez ajouté des fichiers manuellement au stockage ou si vous voulez vous assurer que tout est à jour. L’utilisation des ressources peut augmenter temporairement si de nouveaux fichiers sont trouvés et traités. Voulez-vous vraiment continuer?"
+    },
+    "qdrantOffline": "<b>Base de connaissances non disponible :</b> la base de données vectorielle Qdrant est hors ligne.",
+    "qdrantStarting": "Démarrage…",
+    "qdrantStart": "Démarrer Qdrant",
+    "upload": {
+      "collection": "Collection :",
+      "button": "Téléverser"
+    },
+    "why": {
+      "title": "Pourquoi téléverser des documents dans votre base de connaissances?",
+      "integration": {
+        "title": "Intégration de la base de connaissances à {{name}}",
+        "body": "Lorsque vous téléversez des documents dans votre base de connaissances, Op BOREAL traite le contenu et en crée les plongements, ce qui le rend directement accessible à {{name}}. {{name}} peut ainsi se référer à vos propres documents pendant les conversations et donner des réponses plus justes et personnalisées selon les données que vous avez téléversées."
+      },
+      "ocr": {
+        "title": "Traitement amélioré des documents avec la ROC",
+        "body": "Op BOREAL comprend la reconnaissance optique de caractères (ROC), qui lui permet d’extraire le texte de documents en image comme des PDF numérisés ou des photos. Ainsi, même si vos documents ne sont pas dans un format texte standard, Op BOREAL peut quand même traiter leur contenu et en créer les plongements pour l’IA."
+      },
+      "library": {
+        "title": "Intégration de la bibliothèque d’information",
+        "body": "Op BOREAL découvrira et extraira automatiquement tout contenu que vous enregistrez dans votre bibliothèque d’information (si elle est installée), pour le rendre aussitôt accessible à {{name}} sans étape supplémentaire."
+      }
+    },
+    "queue": {
+      "cleanUp": "Nettoyer les échecs",
+      "cancelAllHelp": "Arrêter et retirer toutes les tâches de plongement, quel que soit leur état, y compris celles bloquées ou en cours. Supprime les fichiers sources téléversés pour ces tâches."
+    },
+    "files": {
+      "title": "Fichiers stockés dans la base de connaissances",
+      "reset": "Réinitialiser et reconstruire",
+      "resetHelp": "Supprimer toute la collection de plongements et tout recréer à partir de zéro. Retire définitivement les vecteurs des fichiers qui ne sont plus sur le disque. Destructif : il faut taper RESET pour confirmer.",
+      "reembedAll": "Tout recréer",
+      "reembedAllHelp": "Recréer les plongements de chaque fichier sur le disque, en remplaçant les vecteurs existants fichier par fichier. Les vecteurs des fichiers qui ne sont plus sur le disque sont conservés. À utiliser si le découpage ou le modèle de plongement a changé.",
+      "sync": "Synchroniser le stockage",
+      "syncHelp": "Chercher de nouveaux fichiers dans le stockage et mettre en file ceux qui n’ont pas encore de plongements. Sans risque, en tout temps : le contenu qui a déjà ses plongements n’est pas touché.",
+      "warningsUnavailable": "Avertissements de fichiers non disponibles — impossible de lire l’état du stockage. Nouvelle tentative…",
+      "columns": {
+        "name": "Nom du fichier",
+        "size": "Taille",
+        "uploaded": "Téléversé",
+        "collection": "Collection",
+        "active": "Actif"
+      },
+      "adminDocsGroup_one": "Documentation de Project NOMAD · {{formatted}} fichier",
+      "adminDocsGroup_many": "Documentation de Project NOMAD · {{formatted}} fichiers",
+      "adminDocsGroup_other": "Documentation de Project NOMAD · {{formatted}} fichiers",
+      "collectionGroup_one": "{{name}} · {{formatted}} fichier",
+      "collectionGroup_many": "{{name}} · {{formatted}} fichiers",
+      "collectionGroup_other": "{{name}} · {{formatted}} fichiers",
+      "warnings": {
+        "zeroChunks": "0 segment intégré — ce fichier n’a aucun contenu texte. L’assistant IA ne peut pas s’y référer.",
+        "partialStall": "Seulement {{embedded}} segments intégrés sur environ {{expected}} — l’ingestion est peut-être bloquée."
+      },
+      "managed": "Géré par Op BOREAL",
+      "confirmRemove": "Retirer de la base de connaissances?",
+      "deleting": "Suppression…",
+      "confirm": "Confirmer",
+      "view": "Afficher",
+      "download": "Télécharger",
+      "delete": "Supprimer"
+    },
+    "reembedAll": {
+      "title": "Recréer les plongements de tous les documents?",
+      "working": "Recréation…",
+      "body_one": "Cette action retraite chaque document de votre base de connaissances — environ <b>{{formatted}} fichier</b>. Pour chaque fichier, Op BOREAL supprimera les plongements existants dans Qdrant et mettra en file une nouvelle tâche de plongement avec le découpage et le modèle de plongement actuels.",
+      "body_many": "Cette action retraite chaque document de votre base de connaissances — environ <b>{{formatted}} fichiers</b>. Pour chaque fichier, Op BOREAL supprimera les plongements existants dans Qdrant et mettra en file une nouvelle tâche de plongement avec le découpage et le modèle de plongement actuels.",
+      "body_other": "Cette action retraite chaque document de votre base de connaissances — environ <b>{{formatted}} fichiers</b>. Pour chaque fichier, Op BOREAL supprimera les plongements existants dans Qdrant et mettra en file une nouvelle tâche de plongement avec le découpage et le modèle de plongement actuels.",
+      "purposeTitle": "À quoi ça sert",
+      "purpose": "Utilisez cette option quand le modèle de plongement ou la logique de découpage a changé, ou si vous pensez que les vecteurs stockés sont périmés. Les fichiers sur le disque ne sont <em>pas</em> supprimés, et les points orphelins dont le fichier source n’existe plus sont conservés tels quels (voyez <em>Réinitialiser et reconstruire</em> pour repartir complètement à zéro).",
+      "notes": {
+        "duration_one": "La création des plongements de {{formatted}} fichier peut être longue, surtout pour les gros PDF ou les archives ZIM.",
+        "duration_many": "La création des plongements de {{formatted}} fichiers peut être longue, surtout pour les gros PDF ou les archives ZIM.",
+        "duration_other": "La création des plongements de {{formatted}} fichiers peut être longue, surtout pour les gros PDF ou les archives ZIM.",
+        "cpu": "Sur les systèmes sans accélération GPU, attendez-vous à une forte utilisation du processeur pendant toute la durée.",
+        "incomplete": "Les résultats de recherche de la base de connaissances peuvent être incomplets jusqu’à ce que les plongements de tous les fichiers soient recréés."
+      }
+    },
+    "reset": {
+      "title": "Réinitialiser et reconstruire la base de connaissances?",
+      "working": "Réinitialisation…",
+      "confirm": "Effacer et reconstruire",
+      "body_one": "Cette action <b>supprime définitivement tous les points</b> de la collection Qdrant <code>nomad_knowledge_base</code> et la reconstruit à partir du <b>{{formatted}} fichier</b> présent sur le disque. La collection est supprimée, recréée, et chaque fichier est remis en file pour la création des plongements.",
+      "body_many": "Cette action <b>supprime définitivement tous les points</b> de la collection Qdrant <code>nomad_knowledge_base</code> et la reconstruit à partir des <b>{{formatted}} fichiers</b> présents sur le disque. La collection est supprimée, recréée, et chaque fichier est remis en file pour la création des plongements.",
+      "body_other": "Cette action <b>supprime définitivement tous les points</b> de la collection Qdrant <code>nomad_knowledge_base</code> et la reconstruit à partir des <b>{{formatted}} fichiers</b> présents sur le disque. La collection est supprimée, recréée, et chaque fichier est remis en file pour la création des plongements.",
+      "differsTitle": "Différence avec Tout recréer",
+      "differsReembed": "<b>Tout recréer</b> remplace les vecteurs fichier par fichier. Les points orphelins (vecteurs dont le fichier source a été supprimé du disque) sont conservés.",
+      "differsReset": "<b>Réinitialiser et reconstruire</b> supprime toute la collection. Les points orphelins sont <b>perdus pour toujours</b>. Seuls les fichiers présents sur le disque existeront ensuite dans Qdrant.",
+      "destructiveTitle": "Cette action est destructive et irréversible",
+      "notes": {
+        "empty": "La recherche dans la base de connaissances sera vide jusqu’à la fin de la création des plongements (possiblement des heures sur les systèmes sans GPU).",
+        "window": "Pendant quelques secondes durant la réinitialisation, la collection Qdrant n’existe pas — les requêtes de clavardage avec RAG faites à ce moment peuvent renvoyer une erreur « collection not found ». Évitez d’utiliser le clavardage tant que la reconstruction n’a pas commencé."
+      },
+      "typeToConfirm": "Tapez <code>RESET</code> pour confirmer :",
+      "typeExactly": "Tapez RESET exactement (en majuscules, sans espace) pour activer le bouton de confirmation."
+    },
+    "reembedOne": {
+      "title": "Recréer les plongements de ce fichier?",
+      "working": "Mise en file…",
+      "body": "Cette action supprime les plongements existants de <b>{{name}}</b> et met en file une nouvelle tâche de plongement. Le fichier sur le disque n’est pas touché.",
+      "notes": {
+        "duration": "Pour les grosses archives ZIM, cela peut être long, surtout sur les systèmes sans GPU.",
+        "incomplete": "Les résultats de recherche qui faisaient référence à ce fichier seront incomplets jusqu’à la fin de la création des nouveaux plongements.",
+        "refused": "Si une tâche est déjà en cours pour ce fichier, la recréation sera refusée — attendez d’abord qu’elle se termine."
+      }
+    },
+    "viewer": {
+      "close": "Fermer",
+      "loading": "Chargement…",
+      "error": "Impossible de charger le fichier. Il a peut-être été déplacé, ou son type ne peut pas être affiché."
+    }
+  }
+}

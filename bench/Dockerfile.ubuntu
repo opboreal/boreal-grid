@@ -1,0 +1,125 @@
+# syntax=docker/dockerfile:1
+#
+# BOREAL dashboard image built entirely inside Docker on Ubuntu 24.04, for
+# amd64 and arm64 (Op BOREAL).
+#
+# Use this where the network blocks what ../Dockerfile fetches at build time
+# (Debian's mirrors and the libzim binary from download.openzim.org). It needs
+# only Ubuntu's mirrors (archive.ubuntu.com for amd64, ports.ubuntu.com for
+# arm64) and the npm registry. libzim is compiled from source, and the two
+# things that come from GitHub arrive as named build contexts, so the build
+# itself makes no GitHub requests:
+#
+#   libzim-src  a checkout of github.com/openzim/libzim at LIBZIM_VERSION
+#   pmtiles-dl  a folder holding the go-pmtiles release tarballs
+#
+# bench/build-multiarch.sh --ubuntu fetches both and passes them in.
+# On a normal internet connection, ../Dockerfile is the main path.
+
+ARG NODE_IMAGE=node:22.23.5-slim@sha256:e9f565d32859f0cbfb52125eafe8be39390f24dac302dc3cdf566e8ba3ab21ee
+
+FROM ${NODE_IMAGE} AS node
+
+# ---------------------------------------------------------------------------
+FROM ubuntu:24.04 AS build
+ARG TARGETARCH
+RUN apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+      build-essential meson ninja-build pkg-config python3 git ca-certificates \
+      liblzma-dev libzstd-dev libxapian-dev libicu-dev zlib1g-dev \
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
+COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
+COPY --from=node /usr/local/include/node /usr/local/include/node
+RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
+ && ln -s ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
+# Node's headers are in the image, so node-gyp never downloads them.
+ENV npm_config_nodedir=/usr/local
+
+# libzim from source. @openzim/libzim looks for it where its own prebuilt
+# download would put it: lib/x86_64-linux-gnu on amd64, lib64 on arm64.
+COPY --from=libzim-src . /src/libzim
+RUN set -eux; \
+    case "${TARGETARCH}" in \
+      amd64) LIBDIR=lib/x86_64-linux-gnu ;; \
+      arm64) LIBDIR=lib64 ;; \
+      *) echo "Unsupported TARGETARCH: ${TARGETARCH}" >&2; exit 1 ;; \
+    esac; \
+    meson setup /tmp/libzim-build /src/libzim --prefix=/opt/libzim --libdir="$LIBDIR" \
+      --buildtype=release -Dtests=false -Dexamples=false -Ddoc=false; \
+    ninja -C /tmp/libzim-build install; \
+    echo "$LIBDIR" > /opt/libzim/LIBDIR; \
+    rm -rf /tmp/libzim-build
+
+WORKDIR /app
+COPY admin/package.json admin/package-lock.json ./
+# Install scripts would fetch libzim and other binaries from blocked hosts,
+# so they are skipped here and the native modules are built by hand below.
+# extra_ca is an optional build secret: a CA bundle for networks that inspect
+# TLS (a corporate proxy or a locked-down build machine). It is never stored in a layer.
+RUN --mount=type=secret,id=extra_ca,required=false \
+    if [ -s /run/secrets/extra_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/extra_ca; fi; \
+    npm ci --ignore-scripts --no-audit --no-fund
+RUN set -eux; \
+    LZ=node_modules/@openzim/libzim; LIBDIR="$(cat /opt/libzim/LIBDIR)"; \
+    mkdir -p "$LZ/download/$(dirname "$LIBDIR")"; \
+    cp -a /opt/libzim/include "$LZ/download/"; \
+    cp -a "/opt/libzim/$LIBDIR" "$LZ/download/$LIBDIR"; \
+    cd "$LZ" && npx --no-install node-gyp rebuild && node bundle-libzim.js
+RUN --mount=type=secret,id=extra_ca,required=false \
+    if [ -s /run/secrets/extra_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/extra_ca; fi; \
+    npm rebuild better-sqlite3 cpu-features esbuild msgpackr-extract protobufjs ssh2 tesseract.js @swc/core
+
+COPY admin/ ./
+COPY collections/ /collections/
+RUN npm run gen:curated-data && node ace build
+RUN cp -a node_modules build/node_modules \
+ && cd build && npm prune --omit=dev --ignore-scripts --no-audit --no-fund
+
+# go-pmtiles, checked against the same per-arch hashes as ../Dockerfile.
+FROM ubuntu:24.04 AS pmtiles
+ARG TARGETARCH
+ARG PMTILES_VERSION=1.30.2
+ARG PMTILES_SHA256_AMD64=2cd3aa18868297fc88425038f794efdc0995e0275f4ca16fa496dd79e245a40c
+ARG PMTILES_SHA256_ARM64=804cdf071834e1156af554c1a26cc42b56b9cde5a2db9c6e3653d16fb846d5fa
+COPY --from=pmtiles-dl . /dl
+RUN set -eux; \
+    case "${TARGETARCH}" in \
+      amd64) A=x86_64; S="${PMTILES_SHA256_AMD64}" ;; \
+      arm64) A=arm64;  S="${PMTILES_SHA256_ARM64}" ;; \
+    esac; \
+    T="/dl/go-pmtiles_${PMTILES_VERSION}_Linux_${A}.tar.gz"; \
+    echo "$S  $T" | sha256sum -c -; \
+    tar -xzf "$T" -C /usr/local/bin pmtiles; chmod +x /usr/local/bin/pmtiles
+
+# ---------------------------------------------------------------------------
+FROM ubuntu:24.04
+ARG VERSION=dev
+ARG VCS_REF
+RUN apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+      bash curl ca-certificates openssl graphicsmagick libvips42t64 pciutils \
+      libxapian30 libicu74 libzstd1 liblzma5 libstdc++6 \
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
+COPY --from=pmtiles /usr/local/bin/pmtiles /usr/local/bin/pmtiles
+
+LABEL org.opencontainers.image.title="Op BOREAL" \
+      org.opencontainers.image.description="Op BOREAL Base node dashboard (Ubuntu build), a downstream distribution of Project N.O.M.A.D." \
+      org.opencontainers.image.version="${VERSION}" \
+      org.opencontainers.image.revision="${VCS_REF}" \
+      org.opencontainers.image.vendor="Op BOREAL" \
+      org.opencontainers.image.source="https://github.com/opboreal/boreal-grid" \
+      org.opencontainers.image.licenses="Apache-2.0"
+
+ENV NODE_ENV=production
+WORKDIR /app
+COPY --from=build /app/build /app
+RUN echo "{\"version\":\"${VERSION}\"}" > /app/version.json
+COPY admin/docs /app/docs
+COPY README.md /app/README.md
+COPY install/calibre-empty-library/metadata.db /app/assets/calibre/metadata.db
+COPY install/wikipedia_en_100_mini_2026-01.zim /app/assets/seed/wikipedia_en_100_mini_2026-01.zim
+COPY install/entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
+
+EXPOSE 8080
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]

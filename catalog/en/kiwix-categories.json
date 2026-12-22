@@ -1,0 +1,636 @@
+{
+  "spec_version": "2026-12-15",
+  "categories": [
+    {
+      "name": "Medical reference",
+      "slug": "medicine",
+      "icon": "IconStethoscope",
+      "description": "Medical encyclopedia and medicines guide in English. Reference only: Op BOREAL's Canadian first-aid guide is still to come.",
+      "language": "en",
+      "tiers": [
+        {
+          "name": "Essential",
+          "slug": "medicine-essential",
+          "description": "Wikipedia Medicine and the NHS medicines guide.",
+          "recommended": true,
+          "resources": [
+            {
+              "id": "wikipedia_en_medicine_maxi",
+              "version": "2026-10",
+              "title": "Wikipedia Medicine (English)",
+              "description": "Curated medical articles from English Wikipedia, with images. Reference only, not first-aid instructions.",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_medicine_maxi_2026-10.zim",
+              "size_mb": 1778,
+              "license": {
+                "id": "CC-BY-SA-4.0",
+                "name": "Creative Commons Attribution-ShareAlike 4.0 (older edits CC BY-SA 3.0)",
+                "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+                "commercial_use": true,
+                "attribution": "Content from Wikimedia projects by their contributors, CC BY-SA, packaged by Kiwix/openZIM.",
+                "conditions": "Share-alike. Media files carry their own licences."
+              },
+              "boreal": {
+                "status": "ready",
+                "licence_checked": "verified 2026-12-14",
+                "bundle": "kit"
+              }
+            },
+            {
+              "id": "nhs.uk_en_medicines",
+              "version": "2025-12",
+              "title": "NHS Medicines A to Z (UK)",
+              "description": "How medicines work, doses and side effects. UK brand names: check Canadian names in the Drug Product Database.",
+              "url": "https://download.kiwix.org/zim/zimit/nhs.uk_en_medicines_2025-12.zim",
+              "size_mb": 16,
+              "license": {
+                "id": "OGL-UK-3.0",
+                "name": "Open Government Licence v3.0 (UK), under NHS website terms",
+                "url": "https://www.nhs.uk/our-policies/terms-and-conditions/",
+                "commercial_use": true,
+                "attribution": "NHS website content, Crown copyright, Open Government Licence v3.0.",
+                "conditions": "Offline copies must show an 'as at' date. No charging for access to this content. UK brand names and services: label as UK."
+              },
+              "boreal": {
+                "status": "ready",
+                "licence_checked": "verified 2026-12-14",
+                "bundle": "kit"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Medical reference (French)",
+      "slug": "medicine-fr",
+      "icon": "IconStethoscope",
+      "description": "Medical encyclopedia in French. Reference only.",
+      "language": "fr",
+      "tiers": [
+        {
+          "name": "Essential",
+          "slug": "medicine-fr-essential",
+          "description": "WikiMed in French.",
+          "recommended": true,
+          "resources": [
+            {
+              "id": "wikipedia_fr_medicine_maxi",
+              "version": "2026-10",
+              "title": "WikiMed (French)",
+              "description": "Medical articles from French Wikipedia. Reference only, not first-aid instructions.",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_fr_medicine_maxi_2026-10.zim",
+              "license": {
+                "id": "CC-BY-SA-4.0",
+                "name": "Creative Commons Attribution-ShareAlike 4.0 (older edits CC BY-SA 3.0)",
+                "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+                "commercial_use": true,
+                "attribution": "Content from Wikimedia projects by their contributors, CC BY-SA, packaged by Kiwix/openZIM.",
+                "conditions": "Share-alike. Media files carry their own licences."
+              },
+              "boreal": {
+                "status": "verify",
+                "licence_checked": "inferred",
+                "bundle": "kit",
+                "notes": "File name and size from Silo72's directory (silo72.ca, publisher check 2026-12-10); not yet confirmed on download.kiwix.org, which could not be reached when this entry was written. Confirm before a pilot."
+              },
+              "size_mb": 864
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Outdoors and radio",
+      "slug": "outdoors",
+      "icon": "IconAntenna",
+      "description": "Wilderness skills and amateur radio questions and answers.",
+      "language": "en",
+      "tiers": [
+        {
+          "name": "Essential",
+          "slug": "outdoors-essential",
+          "description": "Outdoors and amateur radio Q&A.",
+          "recommended": true,
+          "resources": [
+            {
+              "id": "outdoors.stackexchange.com_en_all",
+              "version": "2026-10",
+              "title": "The Great Outdoors Q&A",
+              "description": "Camping, hiking, navigation and wilderness skills from Stack Exchange.",
+              "url": "https://download.kiwix.org/zim/stack_exchange/outdoors.stackexchange.com_en_all_2026-10.zim",
+              "size_mb": 135,
+              "license": {
+                "id": "CC-BY-SA-4.0",
+                "name": "Creative Commons Attribution-ShareAlike (4.0 for posts since May 2018, 3.0 or 2.5 for older posts)",
+                "url": "https://stackoverflow.com/help/licensing",
+                "commercial_use": true,
+                "attribution": "Questions and answers by Stack Exchange contributors, CC BY-SA, packaged by Kiwix/openZIM.",
+                "conditions": "Credit the author and link to the original post. Share-alike."
+              },
+              "boreal": {
+                "status": "ready",
+                "licence_checked": "inferred",
+                "bundle": "kit"
+              }
+            },
+            {
+              "id": "ham.stackexchange.com_en_all",
+              "version": "2026-10",
+              "title": "Amateur Radio Q&A",
+              "description": "Antennas, licensing, operating and equipment from Stack Exchange. Licensing answers are mostly US: check ISED rules for Canada.",
+              "url": "https://download.kiwix.org/zim/stack_exchange/ham.stackexchange.com_en_all_2026-10.zim",
+              "size_mb": 74,
+              "license": {
+                "id": "CC-BY-SA-4.0",
+                "name": "Creative Commons Attribution-ShareAlike (4.0 for posts since May 2018, 3.0 or 2.5 for older posts)",
+                "url": "https://stackoverflow.com/help/licensing",
+                "commercial_use": true,
+                "attribution": "Questions and answers by Stack Exchange contributors, CC BY-SA, packaged by Kiwix/openZIM.",
+                "conditions": "Credit the author and link to the original post. Share-alike."
+              },
+              "boreal": {
+                "status": "ready",
+                "licence_checked": "inferred",
+                "bundle": "kit"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Home, vehicle and garden",
+      "slug": "home",
+      "icon": "IconTool",
+      "description": "Repair and growing questions and answers.",
+      "language": "en",
+      "tiers": [
+        {
+          "name": "Essential",
+          "slug": "home-essential",
+          "description": "Vehicle maintenance and gardening.",
+          "recommended": true,
+          "resources": [
+            {
+              "id": "mechanics.stackexchange.com_en_all",
+              "version": "2026-10",
+              "title": "Motor Vehicle Maintenance Q&A",
+              "description": "Car, truck and small-engine repair from Stack Exchange.",
+              "url": "https://download.kiwix.org/zim/stack_exchange/mechanics.stackexchange.com_en_all_2026-10.zim",
+              "size_mb": 326,
+              "license": {
+                "id": "CC-BY-SA-4.0",
+                "name": "Creative Commons Attribution-ShareAlike (4.0 for posts since May 2018, 3.0 or 2.5 for older posts)",
+                "url": "https://stackoverflow.com/help/licensing",
+                "commercial_use": true,
+                "attribution": "Questions and answers by Stack Exchange contributors, CC BY-SA, packaged by Kiwix/openZIM.",
+                "conditions": "Credit the author and link to the original post. Share-alike."
+              },
+              "boreal": {
+                "status": "ready",
+                "licence_checked": "inferred",
+                "bundle": "kit"
+              }
+            },
+            {
+              "id": "gardening.stackexchange.com_en_all",
+              "version": "2026-10",
+              "title": "Gardening and Landscaping Q&A",
+              "description": "Growing food, soil and plant care from Stack Exchange.",
+              "url": "https://download.kiwix.org/zim/stack_exchange/gardening.stackexchange.com_en_all_2026-10.zim",
+              "size_mb": 890,
+              "license": {
+                "id": "CC-BY-SA-4.0",
+                "name": "Creative Commons Attribution-ShareAlike (4.0 for posts since May 2018, 3.0 or 2.5 for older posts)",
+                "url": "https://stackoverflow.com/help/licensing",
+                "commercial_use": true,
+                "attribution": "Questions and answers by Stack Exchange contributors, CC BY-SA, packaged by Kiwix/openZIM.",
+                "conditions": "Credit the author and link to the original post. Share-alike."
+              },
+              "boreal": {
+                "status": "ready",
+                "licence_checked": "inferred",
+                "bundle": "kit"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Standard",
+          "slug": "home-standard",
+          "description": "Adds home improvement. Includes everything in Essential.",
+          "includesTier": "home-essential",
+          "resources": [
+            {
+              "id": "diy.stackexchange.com_en_all",
+              "version": "2026-10",
+              "title": "Home Improvement Q&A",
+              "description": "Plumbing, wiring, heating and building repairs from Stack Exchange. Electrical answers often assume US codes.",
+              "url": "https://download.kiwix.org/zim/stack_exchange/diy.stackexchange.com_en_all_2026-10.zim",
+              "size_mb": 1989,
+              "license": {
+                "id": "CC-BY-SA-4.0",
+                "name": "Creative Commons Attribution-ShareAlike (4.0 for posts since May 2018, 3.0 or 2.5 for older posts)",
+                "url": "https://stackoverflow.com/help/licensing",
+                "commercial_use": true,
+                "attribution": "Questions and answers by Stack Exchange contributors, CC BY-SA, packaged by Kiwix/openZIM.",
+                "conditions": "Credit the author and link to the original post. Share-alike."
+              },
+              "boreal": {
+                "status": "ready",
+                "licence_checked": "inferred",
+                "bundle": "kit"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Off-grid power, water and repair",
+      "slug": "offgrid",
+      "icon": "IconSun",
+      "description": "Small-scale energy, water, shelter and repair know-how.",
+      "language": "en",
+      "tiers": [
+        {
+          "name": "Essential",
+          "slug": "offgrid-essential",
+          "description": "Appropedia, the Restarters repair wiki and Sustainable Living questions and answers.",
+          "recommended": true,
+          "resources": [
+            {
+              "id": "appropedia_en_all_maxi",
+              "version": "2025-01",
+              "title": "Appropedia",
+              "description": "Solar power, water treatment, shelter, cooking and do-it-yourself projects for low-cost, off-grid living.",
+              "url": "https://download.kiwix.org/zim/other/appropedia_en_all_maxi_2025-01.zim",
+              "size_mb": 582,
+              "license": {
+                "id": "CC-BY-SA-4.0",
+                "name": "Creative Commons Attribution-ShareAlike (3.0 or 4.0; version to confirm)",
+                "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+                "commercial_use": true,
+                "attribution": "Content from Appropedia by its contributors, CC BY-SA, packaged by Kiwix/openZIM.",
+                "conditions": "Credit the source and authors. Share-alike."
+              },
+              "boreal": {
+                "status": "verify",
+                "licence_checked": "inferred",
+                "bundle": "kit",
+                "notes": "Size from Silo72's directory (silo72.ca, publisher check 2026-12-10), which links only a Kiwix library search for this pack. The file name and date follow Kiwix's naming and were not checked (download.kiwix.org could not be reached when this entry was written); the old version lets Kiwix hand back its newest file at install. Confirm before a pilot."
+              }
+            },
+            {
+              "id": "restarters_en_all_maxi",
+              "version": "2026-10",
+              "title": "Restarters repair wiki",
+              "description": "Fixing small electronics and household appliances, from The Restart Project's community.",
+              "url": "https://download.kiwix.org/zim/other/restarters_en_all_maxi_2026-10.zim",
+              "size_mb": 17,
+              "license": {
+                "id": "CC-BY-SA-4.0",
+                "name": "Creative Commons Attribution-ShareAlike 4.0",
+                "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+                "commercial_use": true,
+                "attribution": "Content from the Restarters Wiki (The Restart Project) by its contributors, CC BY-SA 4.0, packaged by Kiwix/openZIM.",
+                "conditions": "Credit the source and authors. Share-alike."
+              },
+              "boreal": {
+                "status": "verify",
+                "licence_checked": "verified 2026-12-22",
+                "bundle": "kit",
+                "notes": "File name and size from Silo72's directory (silo72.ca, publisher check 2026-12-10); not yet confirmed on download.kiwix.org, which could not be reached when this entry was written. Confirm before a pilot."
+              }
+            },
+            {
+              "id": "sustainability.stackexchange.com_en_all",
+              "version": "2026-10",
+              "title": "Sustainable Living questions and answers",
+              "description": "Saving energy and water, composting and low-waste living, from Stack Exchange.",
+              "url": "https://download.kiwix.org/zim/stack_exchange/sustainability.stackexchange.com_en_all_2026-10.zim",
+              "size_mb": 28,
+              "license": {
+                "id": "CC-BY-SA-4.0",
+                "name": "Creative Commons Attribution-ShareAlike (4.0 for posts since May 2018, 3.0 or 2.5 for older posts)",
+                "url": "https://stackoverflow.com/help/licensing",
+                "commercial_use": true,
+                "attribution": "Questions and answers by Stack Exchange contributors, CC BY-SA, packaged by Kiwix/openZIM.",
+                "conditions": "Credit the author and link the original post. Share-alike."
+              },
+              "boreal": {
+                "status": "verify",
+                "licence_checked": "inferred",
+                "bundle": "kit",
+                "notes": "File name and size from Silo72's directory (silo72.ca, publisher check 2026-12-10); not yet confirmed on download.kiwix.org, which could not be reached when this entry was written. Confirm before a pilot."
+              }
+            }
+          ]
+        },
+        {
+          "name": "Standard",
+          "slug": "offgrid-standard",
+          "description": "Adds energypedia. Includes everything in Essential.",
+          "includesTier": "offgrid-essential",
+          "resources": [
+            {
+              "id": "energypedia_en_all_maxi",
+              "version": "2026-06",
+              "title": "energypedia",
+              "description": "Off-grid solar, small hydro, cooking stoves and water pumping, written for development projects.",
+              "url": "https://download.kiwix.org/zim/other/energypedia_en_all_maxi_2026-06.zim",
+              "size_mb": 800,
+              "license": {
+                "id": "CC-BY-SA-4.0",
+                "name": "Creative Commons Attribution-ShareAlike (energypedia's terms name 3.0 in the text and 4.0 in the footer)",
+                "url": "https://energypedia.info/wiki/Terms_of_Use",
+                "commercial_use": true,
+                "attribution": "Content from energypedia by its contributors, CC BY-SA, packaged by Kiwix/openZIM.",
+                "conditions": "Credit the source and authors. Share-alike."
+              },
+              "boreal": {
+                "status": "verify",
+                "licence_checked": "verified 2026-12-22",
+                "bundle": "kit",
+                "notes": "File name and size from Silo72's directory (silo72.ca, publisher check 2026-12-10); not yet confirmed on download.kiwix.org, which could not be reached when this entry was written. Confirm before a pilot."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Education and reference",
+      "slug": "education",
+      "icon": "IconSchool",
+      "description": "Open textbooks and courses.",
+      "language": "en",
+      "tiers": [
+        {
+          "name": "Essential",
+          "slug": "education-essential",
+          "description": "Wikibooks, no images.",
+          "recommended": true,
+          "resources": [
+            {
+              "id": "wikibooks_en_all_nopic",
+              "version": "2026-10",
+              "title": "Wikibooks (English, no images)",
+              "description": "Open textbooks and manuals from Wikibooks.",
+              "url": "https://download.kiwix.org/zim/wikibooks/wikibooks_en_all_nopic_2026-10.zim",
+              "size_mb": 3380,
+              "license": {
+                "id": "CC-BY-SA-4.0",
+                "name": "Creative Commons Attribution-ShareAlike 4.0 (older edits CC BY-SA 3.0)",
+                "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+                "commercial_use": true,
+                "attribution": "Content from Wikimedia projects by their contributors, CC BY-SA, packaged by Kiwix/openZIM.",
+                "conditions": "Share-alike. Media files carry their own licences."
+              },
+              "boreal": {
+                "status": "ready",
+                "licence_checked": "inferred",
+                "bundle": "kit"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Standard",
+          "slug": "education-standard",
+          "description": "Adds Wikiversity. Includes everything in Essential.",
+          "includesTier": "education-essential",
+          "resources": [
+            {
+              "id": "wikiversity_en_all_maxi",
+              "version": "2026-11",
+              "title": "Wikiversity (English)",
+              "description": "Open courses and learning projects from Wikiversity.",
+              "url": "https://download.kiwix.org/zim/wikiversity/wikiversity_en_all_maxi_2026-11.zim",
+              "size_mb": 2012,
+              "license": {
+                "id": "CC-BY-SA-4.0",
+                "name": "Creative Commons Attribution-ShareAlike 4.0 (older edits CC BY-SA 3.0)",
+                "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+                "commercial_use": true,
+                "attribution": "Content from Wikimedia projects by their contributors, CC BY-SA, packaged by Kiwix/openZIM.",
+                "conditions": "Share-alike. Media files carry their own licences."
+              },
+              "boreal": {
+                "status": "ready",
+                "licence_checked": "inferred",
+                "bundle": "kit"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "French reference",
+      "slug": "reference-fr",
+      "icon": "IconBooks",
+      "description": "French dictionary and travel guide.",
+      "language": "fr",
+      "tiers": [
+        {
+          "name": "Essential",
+          "slug": "reference-fr-essential",
+          "description": "Wiktionnaire.",
+          "recommended": true,
+          "resources": [
+            {
+              "id": "wiktionary_fr_all_nopic",
+              "version": "2026-08",
+              "title": "Wiktionnaire (French dictionary)",
+              "description": "French dictionary and thesaurus from Wiktionnaire, no images.",
+              "url": "https://download.kiwix.org/zim/wiktionary/wiktionary_fr_all_nopic_2026-08.zim",
+              "license": {
+                "id": "CC-BY-SA-4.0",
+                "name": "Creative Commons Attribution-ShareAlike 4.0 (older edits CC BY-SA 3.0)",
+                "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+                "commercial_use": true,
+                "attribution": "Content from Wikimedia projects by their contributors, CC BY-SA, packaged by Kiwix/openZIM.",
+                "conditions": "Share-alike. Media files carry their own licences."
+              },
+              "boreal": {
+                "status": "verify",
+                "licence_checked": "inferred",
+                "bundle": "kit",
+                "notes": "File name and size from Silo72's directory (silo72.ca, publisher check 2026-12-10); not yet confirmed on download.kiwix.org, which could not be reached when this entry was written. Confirm before a pilot."
+              },
+              "size_mb": 2500
+            }
+          ]
+        },
+        {
+          "name": "Standard",
+          "slug": "reference-fr-standard",
+          "description": "Adds Wikivoyage, the French travel and regional guide. Includes everything in Essential.",
+          "includesTier": "reference-fr-essential",
+          "resources": [
+            {
+              "id": "wikivoyage_fr_all_maxi",
+              "version": "2026-10",
+              "title": "Wikivoyage (French)",
+              "description": "French Wikivoyage travel guides with images: towns, regions and parks, including across Quebec and Canada.",
+              "url": "https://download.kiwix.org/zim/wikivoyage/wikivoyage_fr_all_maxi_2026-10.zim",
+              "size_mb": 420,
+              "license": {
+                "id": "CC-BY-SA-4.0",
+                "name": "Creative Commons Attribution-ShareAlike 4.0 (older edits CC BY-SA 3.0)",
+                "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+                "commercial_use": true,
+                "attribution": "Content from Wikimedia projects by their contributors, CC BY-SA, packaged by Kiwix/openZIM.",
+                "conditions": "Share-alike. Media files carry their own licences."
+              },
+              "boreal": {
+                "status": "verify",
+                "licence_checked": "inferred",
+                "bundle": "kit",
+                "notes": "File name and size from Silo72's directory (silo72.ca, publisher check 2026-12-10); not yet confirmed on download.kiwix.org, which could not be reached when this entry was written. Confirm before a pilot."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Education (French)",
+      "slug": "education-fr",
+      "icon": "IconSchool",
+      "description": "Open textbooks and a children's encyclopedia in French.",
+      "language": "fr",
+      "tiers": [
+        {
+          "name": "Essential",
+          "slug": "education-fr-essential",
+          "description": "Wikibooks in French.",
+          "recommended": true,
+          "resources": [
+            {
+              "id": "wikibooks_fr_all_nopic",
+              "version": "2026-10",
+              "title": "Wikibooks (French)",
+              "description": "Open textbooks and how-to manuals from French Wikibooks, without images.",
+              "url": "https://download.kiwix.org/zim/wikibooks/wikibooks_fr_all_nopic_2026-10.zim",
+              "size_mb": 332,
+              "license": {
+                "id": "CC-BY-SA-4.0",
+                "name": "Creative Commons Attribution-ShareAlike 4.0 (older edits CC BY-SA 3.0)",
+                "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+                "commercial_use": true,
+                "attribution": "Content from Wikimedia projects by their contributors, CC BY-SA, packaged by Kiwix/openZIM.",
+                "conditions": "Share-alike. Media files carry their own licences."
+              },
+              "boreal": {
+                "status": "verify",
+                "licence_checked": "inferred",
+                "bundle": "kit",
+                "notes": "File name and size from Silo72's directory (silo72.ca, publisher check 2026-12-10); not yet confirmed on download.kiwix.org, which could not be reached when this entry was written. Confirm before a pilot."
+              }
+            }
+          ]
+        },
+        {
+          "name": "Standard",
+          "slug": "education-fr-standard",
+          "description": "Adds Vikidia, the encyclopedia for ages 8 to 13. Includes everything in Essential.",
+          "includesTier": "education-fr-essential",
+          "resources": [
+            {
+              "id": "vikidia_fr_all_maxi",
+              "version": "2026-09",
+              "title": "Vikidia (French children's encyclopedia)",
+              "description": "French encyclopedia written for readers aged 8 to 13, with images.",
+              "url": "https://download.kiwix.org/zim/vikidia/vikidia_fr_all_maxi_2026-09.zim",
+              "size_mb": 1900,
+              "license": {
+                "id": "CC-BY-SA-3.0",
+                "name": "Creative Commons Attribution-ShareAlike 3.0 (or GFDL); media files carry their own licences",
+                "url": "https://fr.vikidia.org/wiki/Vikidia:R%C3%A9utilisation_du_contenu_de_Vikidia",
+                "commercial_use": true,
+                "attribution": "Content from Vikidia by its contributors, CC BY-SA, packaged by Kiwix/openZIM.",
+                "conditions": "Credit the source and authors. Share-alike."
+              },
+              "boreal": {
+                "status": "verify",
+                "licence_checked": "verified 2026-12-22",
+                "bundle": "kit",
+                "notes": "File name and size from Silo72's directory (silo72.ca, publisher check 2026-12-10); not yet confirmed on download.kiwix.org, which could not be reached when this entry was written. Confirm before a pilot. Licence from Vikidia's reuse page. Our 2026-12-14 inventory found only 2023 files; Silo72 lists a 2026-09 file."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Wikipedia in French",
+      "slug": "wikipedia-fr",
+      "icon": "IconWorld",
+      "description": "French Wikipedia alongside the English one picked above.",
+      "language": "fr",
+      "tiers": [
+        {
+          "name": "Top 50,000 articles, with images",
+          "slug": "wikipedia-fr-top",
+          "description": "The 50,000 most-read French Wikipedia articles, with images.",
+          "recommended": true,
+          "resources": [
+            {
+              "id": "wikipedia_fr_top_maxi",
+              "version": "2026-10",
+              "title": "French Wikipedia (top 50,000 articles, with images)",
+              "description": "The 50,000 most-read French Wikipedia articles with images. About 5.5 GB.",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_fr_top_maxi_2026-10.zim",
+              "size_mb": 5500,
+              "license": {
+                "id": "CC-BY-SA-4.0",
+                "name": "Creative Commons Attribution-ShareAlike 4.0 (older edits CC BY-SA 3.0)",
+                "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+                "commercial_use": true,
+                "attribution": "Content from Wikimedia projects by their contributors, CC BY-SA, packaged by Kiwix/openZIM.",
+                "conditions": "Share-alike. Media files carry their own licences."
+              },
+              "boreal": {
+                "status": "verify",
+                "licence_checked": "verified 2026-12-14",
+                "bundle": "kit",
+                "notes": "File name and size from Silo72's directory (silo72.ca, publisher check 2026-12-10); not yet confirmed on download.kiwix.org, which could not be reached when this entry was written. Confirm before a pilot."
+              }
+            }
+          ]
+        },
+        {
+          "name": "All articles, no images",
+          "slug": "wikipedia-fr-nopic",
+          "description": "French Wikipedia without images.",
+          "resources": [
+            {
+              "id": "wikipedia_fr_all_nopic",
+              "version": "2026-05",
+              "title": "French Wikipedia (all articles, no images)",
+              "description": "All French Wikipedia articles without images, for a bilingual node. About 18.6 GB.",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_fr_all_nopic_2026-05.zim",
+              "license": {
+                "id": "CC-BY-SA-4.0",
+                "name": "Creative Commons Attribution-ShareAlike 4.0 (older edits CC BY-SA 3.0)",
+                "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+                "commercial_use": true,
+                "attribution": "Content from Wikimedia projects by their contributors, CC BY-SA, packaged by Kiwix/openZIM.",
+                "conditions": "Share-alike. Media files carry their own licences."
+              },
+              "boreal": {
+                "status": "verify",
+                "licence_checked": "verified 2026-12-14",
+                "bundle": "kit",
+                "notes": "File name and size from Silo72's directory (silo72.ca, publisher check 2026-12-10); not yet confirmed on download.kiwix.org, which could not be reached when this entry was written. Confirm before a pilot."
+              },
+              "size_mb": 18600
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

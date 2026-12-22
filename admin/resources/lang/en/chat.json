@@ -1,0 +1,353 @@
+{
+  "vision": {
+    "guidance": {
+      "supported": "Images are sent only with this request. They are not saved and will disappear after you send them or reload this page.",
+      "unsupported": "This model cannot use images. Choose a model marked “Supports images” in Models & Settings.",
+      "unknown": "Op BOREAL cannot confirm whether this model accepts images. You can try an image, but the request will fail if the model is text-only. Images are sent only with this request. They are not saved and will disappear after you send them or reload this page."
+    }
+  },
+  "stream": {
+    "genericError": "The model encountered an error. Please try again."
+  },
+  "jobHealth": {
+    "waiting": {
+      "label": "Waiting",
+      "ariaLabel": "Job is queued and waiting to start"
+    },
+    "healthy": {
+      "label": "Active",
+      "ariaLabel": "Job is embedding at a normal rate"
+    },
+    "slow": {
+      "label": "Slow",
+      "ariaLabel": "Job has not made progress for at least 2 minutes"
+    },
+    "stalled": {
+      "label": "Stalled",
+      "ariaLabel": "Job has not made progress for at least 5 minutes"
+    },
+    "failed": {
+      "label": "Failed",
+      "ariaLabel": "Job failed"
+    }
+  },
+  "timeAgo": {
+    "justNow": "just now",
+    "seconds_one": "{{count}}s ago",
+    "seconds_other": "{{count}}s ago",
+    "minutes_one": "{{count}}m ago",
+    "minutes_other": "{{count}}m ago",
+    "hours_one": "{{count}}h ago",
+    "hours_other": "{{count}}h ago"
+  },
+  "embedJobs": {
+    "title": "Processing Queue",
+    "lastActivity": "last activity {{ago}}",
+    "chunks_one": "{{formatted}} chunk",
+    "chunks_other": "{{formatted}} chunks",
+    "empty": "No files are currently being processed"
+  },
+  "guardrail": {
+    "title": "Confirm large AI indexing operation",
+    "cancel": "Cancel",
+    "estimate": "Indexing this batch for the AI Assistant will use approximately <b>{{size}}</b> of disk space for embeddings, on top of the raw downloads.",
+    "freeDisk": "That's more than 10% of your remaining free disk space ({{free}} free). Embedding can take several hours and is hard to interrupt cleanly once started.",
+    "manualHint": "If you'd rather review per-item before indexing, cancel here and switch your Auto-index setting to <b>Manual</b> from the Knowledge Base panel.",
+    "proceed": "Proceed anyway"
+  },
+  "interface": {
+    "empty": {
+      "title": "Start a conversation",
+      "description": "Interact with your installed language models directly in the dashboard."
+    },
+    "suggestions": "Suggestions:",
+    "thinking": "Thinking",
+    "suggestionsDisabled": "Need some inspiration? Enable chat suggestions in settings to get started with example prompts.",
+    "placeholder": "Type your message to {{name}}... (Shift+Enter for new line)",
+    "images": {
+      "attached": "Attached images",
+      "attach": "Attach images",
+      "remove": "Remove {{name}}",
+      "tooMany_one": "You can attach up to {{count}} image.",
+      "tooMany_other": "You can attach up to {{count}} images.",
+      "unsupportedType": "{{name}} is not supported. Use JPEG, PNG, or WebP.",
+      "tooLarge": "{{name}} exceeds the 8 MB per-image limit.",
+      "partial_one": "Only the first selected image was attached.",
+      "partial_other": "Only the first {{count}} selected images were attached."
+    }
+  },
+  "bubble": {
+    "reasoning": "Reasoning",
+    "thoughtFor": "Thought for {{seconds}}s",
+    "truncated": "This answer hit the length limit and was cut off.",
+    "continue": "Continue",
+    "sources": "Sources"
+  },
+  "sidebar": {
+    "ariaLabel": "Chat conversations",
+    "newChat": "New Chat",
+    "noChats": "No previous chats",
+    "openFullChat": "Open Full Chat",
+    "backToHome": "Back to Home",
+    "modelsSettings": "Models & Settings",
+    "knowledgeBase": "Knowledge Base",
+    "clearHistory": "Clear History"
+  },
+  "button": {
+    "open": "Open chat"
+  },
+  "collections": {
+    "uncategorized": "Uncategorized",
+    "create": "+ Create \"{{name}}\"",
+    "noMatches": "No matches",
+    "manager": {
+      "title": "Manage Collections",
+      "close": "Close",
+      "intro": "Rename or remove collections. Removing a collection doesn't delete any files — they're simply moved back to Uncategorized so you can re-sort them.",
+      "loading": "Loading…",
+      "empty": "No collections yet. Assign a file to a collection from the Knowledge Base table to create one.",
+      "save": "Save",
+      "cancel": "Cancel",
+      "confirmRemove": "Remove \"{{name}}\"? Files move to Uncategorized.",
+      "confirm": "Confirm",
+      "rename": "Rename",
+      "remove": "Remove",
+      "renamed": "Collection renamed.",
+      "renameFailed": "Failed to rename collection.",
+      "removed": "Collection removed.",
+      "removeFailed": "Failed to remove collection."
+    }
+  },
+  "policyBanner": {
+    "defaultAssistantName": "AI Assistant",
+    "indexStarted": "{{name}} will index your existing content. You can track progress in the Knowledge Base panel.",
+    "indexFailed": "Could not start indexing. Try again from the Knowledge Base panel.",
+    "later": "Your content stays unindexed for now. You can opt in any time from the Knowledge Base panel.",
+    "saveFailed": "Could not save your choice. Try again.",
+    "question_one": "Index your existing file for {{name}}?",
+    "question_other": "Index your {{formatted}} existing files for {{name}}?",
+    "explanation_one": "When indexed, {{name}} can reference it while answering your questions.",
+    "explanation_other": "When indexed, {{name}} can reference them while answering your questions.",
+    "indexNow": "Index existing content",
+    "maybeLater": "Maybe later"
+  },
+  "nomadMd": {
+    "saveFailed": "Failed to save NOMAD.md.",
+    "saved": "NOMAD.md saved. It applies to new messages.",
+    "defaultAssistantName": "your AI assistant",
+    "description": "Custom instructions passed to {{name}} as a system prompt on every chat.",
+    "loading": "Loading…",
+    "tip": "Tip: this file is also stored on disk at <code>storage/NOMAD.md</code> and can be edited directly.",
+    "cancel": "Cancel",
+    "save": "Save"
+  },
+  "page": {
+    "errors": {
+      "noResponse": "Sorry, I could not generate a response.",
+      "request": "Sorry, there was an error processing your request. Please try again.",
+      "startChat": "Sorry, there was an error starting this chat. Please try again."
+    },
+    "clearHistory": {
+      "title": "Clear All Chat History?",
+      "confirm": "Clear All",
+      "body": "Are you sure you want to delete all chat sessions? This action cannot be undone and all conversations will be permanently deleted."
+    },
+    "cancel": "Cancel",
+    "switchModel": {
+      "title": "Switch to {{model}}?",
+      "confirm": "Switch & New Chat",
+      "body": "Switching to <b>{{model}}</b> will start a new chat. Your current conversation stays available in the sidebar."
+    },
+    "closeSidebar": "Close conversation sidebar",
+    "openSidebar": "Open conversation sidebar",
+    "remote": {
+      "connected": "Remote Connected",
+      "disconnected": "Remote Disconnected"
+    },
+    "searchIn": "Search in:",
+    "allCollections": "All",
+    "model": "Model:",
+    "loadingModels": "Loading models...",
+    "noModels": "No models installed",
+    "knowledgeBase": {
+      "label": "Knowledge Base:",
+      "help": "When on, the assistant searches your knowledge base for relevant documents before answering. Turning this off is faster and lighter on hardware, which helps when your knowledge base is small or empty. This is the same setting as in AI Assistant settings."
+    },
+    "thinking": {
+      "label": "Thinking:",
+      "help": "When on, this model works through its reasoning before answering. Slower, but often better on tricky questions. Your choice is remembered for this model; the default for other models is set in AI Assistant settings."
+    },
+    "closeChat": "Close chat"
+  },
+  "kb": {
+    "title": "Knowledge Base",
+    "close": "Close",
+    "cancel": "Cancel",
+    "headsUp": "Heads up",
+    "jobsRunningRefused": "If embed jobs are already in progress, this action will be refused — wait for the queue to drain first.",
+    "state": {
+      "indexed": "Indexed",
+      "notIndexed": "Not Indexed",
+      "failed": "Failed",
+      "stalled": "Stalled"
+    },
+    "rowAction": {
+      "reembed": "Re-embed",
+      "index": "Index",
+      "retry": "Retry"
+    },
+    "policy": {
+      "title": "Auto-index new content for AI?",
+      "help": "Indexed content typically uses 5–10× the original file size on disk. Changes apply to new content added after this setting changes.",
+      "ariaLabel": "Ingest policy",
+      "options": {
+        "Always": "Always",
+        "Manual": "Manual"
+      },
+      "savedAlways": "New content will be auto-indexed for AI.",
+      "savedManual": "New content will wait for you to opt in."
+    },
+    "notify": {
+      "policyFailed": "Failed to update indexing policy.",
+      "collectionUpdated": "Collection updated.",
+      "collectionFailed": "Failed to update collection.",
+      "activeUpdated": "Active state updated.",
+      "activeFailed": "Failed to update active state.",
+      "collectionActiveUpdated": "Collection active state updated.",
+      "collectionActiveFailed": "Failed to update collection active state.",
+      "fileRemoved": "File removed from knowledge base.",
+      "deleteFailed": "Failed to delete file.",
+      "fileQueued": "File queued for embedding.",
+      "queueFailed": "Failed to queue file.",
+      "cleanedUp": "Failed jobs cleaned up.",
+      "cleanupFailed": "Failed to clean up jobs.",
+      "allCancelled": "All embedding jobs cancelled.",
+      "cancelFailed": "Failed to cancel jobs.",
+      "qdrantFailed": "Failed to start Qdrant.",
+      "synced": "Storage synced successfully. If new files were found, they have been queued for processing.",
+      "syncFailed": "Failed to sync storage",
+      "reembedDone": "Re-embed completed.",
+      "reembedFailed": "Failed to re-embed knowledge base.",
+      "resetDone": "Reset complete.",
+      "resetFailed": "Failed to reset knowledge base.",
+      "uploadQueued_one": "{{count}} file queued for processing.",
+      "uploadQueued_other": "{{count}} files queued for processing.",
+      "uploadFailed": "Failed to upload: {{name}}"
+    },
+    "cancelAll": {
+      "title": "Cancel All Embedding Jobs?",
+      "confirm": "Cancel All Jobs",
+      "keep": "Keep Jobs",
+      "body": "This stops <b>every</b> embedding job — including ones still in progress or stuck — and clears the processing queue. The uploaded source files for those jobs are deleted, so you'll need to re-upload anything you still want indexed. Stored files that already finished embedding are not affected. Are you sure you want to proceed?"
+    },
+    "sync": {
+      "title": "Confirm Sync?",
+      "confirm": "Confirm Sync",
+      "body": "This will scan the Op BOREAL node's storage directories for any new files and queue them for processing. This is useful if you've manually added files to the storage or want to ensure everything is up to date. This may cause a temporary increase in resource usage if new files are found and being processed. Are you sure you want to proceed?"
+    },
+    "qdrantOffline": "<b>Knowledge Base unavailable:</b> The Qdrant vector database is offline.",
+    "qdrantStarting": "Starting…",
+    "qdrantStart": "Start Qdrant",
+    "upload": {
+      "collection": "Collection:",
+      "button": "Upload"
+    },
+    "why": {
+      "title": "Why upload documents to your Knowledge Base?",
+      "integration": {
+        "title": "{{name}} Knowledge Base Integration",
+        "body": "When you upload documents to your Knowledge Base, Op BOREAL processes and embeds the content, making it directly accessible to {{name}}. This allows {{name}} to reference your specific documents during conversations, providing more accurate and personalized responses based on your uploaded data."
+      },
+      "ocr": {
+        "title": "Enhanced Document Processing with OCR",
+        "body": "Op BOREAL includes built-in Optical Character Recognition (OCR) capabilities, allowing it to extract text from image-based documents such as scanned PDFs or photos. This means that even if your documents are not in a standard text format, Op BOREAL can still process and embed their content for AI access."
+      },
+      "library": {
+        "title": "Information Library Integration",
+        "body": "Op BOREAL will automatically discover and extract any content you save to your Information Library (if installed), making it instantly available to {{name}} without any extra steps."
+      }
+    },
+    "queue": {
+      "cleanUp": "Clean Up Failed",
+      "cancelAllHelp": "Stop and clear every embedding job regardless of state, including stuck or in-progress ones. Deletes the uploaded source files for those jobs."
+    },
+    "files": {
+      "title": "Stored Knowledge Base Files",
+      "reset": "Reset & Rebuild",
+      "resetHelp": "Drop the entire embeddings collection and re-embed everything from scratch. Permanently removes vectors for files no longer on disk. Destructive: requires typing RESET to confirm.",
+      "reembedAll": "Re-embed All",
+      "reembedAllHelp": "Re-embed every file on disk, replacing existing vectors file-by-file. Vectors for files no longer on disk are preserved. Use this if the chunker or embedding model has changed.",
+      "sync": "Sync Storage",
+      "syncHelp": "Scan storage for new files and queue any that haven't been embedded yet. Safe to run anytime; won't touch already-embedded content.",
+      "warningsUnavailable": "File warnings unavailable — couldn't read storage state. Retrying…",
+      "columns": {
+        "name": "File Name",
+        "size": "Size",
+        "uploaded": "Uploaded",
+        "collection": "Collection",
+        "active": "Active"
+      },
+      "adminDocsGroup_one": "Project NOMAD documentation · {{formatted}} file",
+      "adminDocsGroup_other": "Project NOMAD documentation · {{formatted}} files",
+      "collectionGroup_one": "{{name}} · {{formatted}} file",
+      "collectionGroup_other": "{{name}} · {{formatted}} files",
+      "warnings": {
+        "zeroChunks": "Embedded 0 chunks — this file has no text content. AI Assistant cannot reference it.",
+        "partialStall": "Only {{embedded}} of est. {{expected}} chunks embedded — ingestion may have stalled."
+      },
+      "managed": "Managed by Op BOREAL",
+      "confirmRemove": "Remove from knowledge base?",
+      "deleting": "Deleting…",
+      "confirm": "Confirm",
+      "view": "View",
+      "download": "Download",
+      "delete": "Delete"
+    },
+    "reembedAll": {
+      "title": "Re-embed All Documents?",
+      "working": "Re-embedding…",
+      "body_one": "This will re-process every document currently in your knowledge base — about <b>{{formatted}} file</b>. For each file, Op BOREAL will delete the existing embeddings from Qdrant and queue a fresh embedding job using the current chunking and embedding model.",
+      "body_other": "This will re-process every document currently in your knowledge base — about <b>{{formatted}} files</b>. For each file, Op BOREAL will delete the existing embeddings from Qdrant and queue a fresh embedding job using the current chunking and embedding model.",
+      "purposeTitle": "What this is for",
+      "purpose": "Use this when the embedding model or chunking logic has changed, or when you suspect stored vectors are stale. Files on disk are <em>not</em> deleted, and any orphan points whose source file is no longer present will be preserved untouched (see <em>Reset & Rebuild</em> if you want a fully clean slate).",
+      "notes": {
+        "duration_one": "Embedding {{formatted}} file may take a long time, especially for large PDFs or ZIM archives.",
+        "duration_other": "Embedding {{formatted}} files may take a long time, especially for large PDFs or ZIM archives.",
+        "cpu": "On systems without GPU acceleration, expect sustained high CPU usage for the duration.",
+        "incomplete": "Knowledge Base search results may be incomplete until every file finishes re-embedding."
+      }
+    },
+    "reset": {
+      "title": "Reset & Rebuild Knowledge Base?",
+      "working": "Resetting…",
+      "confirm": "Wipe & Rebuild",
+      "body_one": "This will <b>permanently delete every point</b> in the <code>nomad_knowledge_base</code> Qdrant collection and rebuild from the <b>{{formatted}} file</b> currently on disk. The collection is dropped, recreated, and every file is re-queued for embedding.",
+      "body_other": "This will <b>permanently delete every point</b> in the <code>nomad_knowledge_base</code> Qdrant collection and rebuild from the <b>{{formatted}} files</b> currently on disk. The collection is dropped, recreated, and every file is re-queued for embedding.",
+      "differsTitle": "How this differs from Re-embed All",
+      "differsReembed": "<b>Re-embed All</b> replaces vectors file-by-file. Any orphan points (vectors whose source file was deleted from disk at some point) are preserved.",
+      "differsReset": "<b>Reset & Rebuild</b> drops the entire collection. Orphan points are <b>gone forever</b>. Only files currently on disk will exist in Qdrant afterwards.",
+      "destructiveTitle": "This action is destructive and cannot be undone",
+      "notes": {
+        "empty": "Knowledge Base search will be empty until embedding finishes (potentially hours on CPU-only systems).",
+        "window": "For a few seconds during the reset, the Qdrant collection does not exist — any chat-with-RAG queries in that window may return a \"collection not found\" error. Avoid using chat until the rebuild has begun."
+      },
+      "typeToConfirm": "Type <code>RESET</code> to confirm:",
+      "typeExactly": "Type RESET exactly (uppercase, no spaces) to enable the confirm button."
+    },
+    "reembedOne": {
+      "title": "Re-embed this file?",
+      "working": "Queuing…",
+      "body": "This will delete the existing embeddings for <b>{{name}}</b> and queue a fresh embedding job. The file on disk is not touched.",
+      "notes": {
+        "duration": "For large ZIM archives this can take a long time, especially on CPU-only systems.",
+        "incomplete": "Search results that referenced this file will be incomplete until the new embedding finishes.",
+        "refused": "If a job for this file is already running, the re-embed will be refused — wait for it to finish first."
+      }
+    },
+    "viewer": {
+      "close": "Close",
+      "loading": "Loading…",
+      "error": "Couldn't load file. It may have been moved or its type isn't viewable."
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "boreal-benchmark-receiver",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Op BOREAL benchmark service: receives benchmark results that Op BOREAL nodes choose to share, stores them in Postgres, and serves them to opboreal.ca.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}
