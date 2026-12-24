@@ -127,7 +127,7 @@ cd boreal-grid
 cat VERSION
 ```
 
-**Checkpoint:** `VERSION` prints the version you expect (0.3.0 when this was written).
+**Checkpoint:** `VERSION` prints the version you expect (0.4.0 when this was written).
 
 **If it fails:** check the internet connection and the address. The repository is public, so git
 should not ask you to sign in; if it does, the address is mistyped.
