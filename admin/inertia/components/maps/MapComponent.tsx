@@ -1,4 +1,4 @@
-// Modified by Op BOREAL (ADR 0006): strings moved to language files
+// Modified by Op BOREAL (ADR 0006): strings moved to language files; Places layers (hospitals and other useful places)
 import Map, {
   FullscreenControl,
   Marker,
@@ -22,6 +22,15 @@ import CoordinateOverlay from './CoordinateOverlay'
 import ViewMapMarkerPopup from './ViewMapMarkerPopup'
 import MapMarkerFormPopup from './MapMarkerFormPopup'
 import ScaleUnitToggle from './ScaleUnitSelector'
+import {
+  PLACES_LAYER_PREFIX,
+  PlacePopup,
+  PlacesPanel,
+  PlacesSources,
+  placeFromMapFeature,
+  usePlaces,
+} from './Places'
+import type { Place } from '~/lib/places'
 
 type ScaleUnit = 'imperial' | 'metric' | 'nautical'
 
@@ -139,6 +148,13 @@ export default function MapComponent({
                                      }: MapComponentProps) {
   const { t } = useTranslation('maps')
   const mapRef = useRef<MapRef>(null)
+  // Op BOREAL: Places layers
+  const places = usePlaces()
+  const [selectedPlace, setSelectedPlace] = useState<{ place: Place; km?: number } | null>(null)
+  const placesLayerIds = useMemo(
+    () => places.layers.map((l) => `${PLACES_LAYER_PREFIX}${l.summary.id}`),
+    [places.layers]
+  )
   const animationFrameRef = useRef<number | null>(null)
   const handledMapCommandIdRef = useRef<number | null>(null)
 
@@ -282,6 +298,13 @@ export default function MapComponent({
 
   const handleMapClick = useCallback(
     (e: MapLayerMouseEvent) => {
+      // Op BOREAL: a click on a Places point opens its details instead of placing a marker.
+      const hit = (e.features ?? []).map(placeFromMapFeature).find(Boolean)
+      if (hit) {
+        setSelectedPlace({ place: hit })
+        return
+      }
+      setSelectedPlace(null)
       if (!confirmDiscardMarkerChanges()) return
 
       setPlacingMarker({ lng: e.lngLat.lng, lat: e.lngLat.lat })
@@ -419,12 +442,23 @@ export default function MapComponent({
             hideCoordinates()
           }}
           onClick={handleMapClick}
+          interactiveLayerIds={placesLayerIds}
           onMouseMove={handleMouseMove}
           onMouseLeave={hideCoordinates}
         >
           <NavigationControl style={{ marginTop: '110px', marginRight: '36px' }} />
           <FullscreenControl style={{ marginTop: '30px', marginRight: '36px' }} />
           <ScaleControl position="bottom-left" maxWidth={150} unit={scaleUnit} />
+
+          <PlacesSources layers={places.layers} hiddenKinds={places.hiddenKinds} />
+          {selectedPlace && (
+            <PlacePopup
+              place={selectedPlace.place}
+              km={selectedPlace.km}
+              layers={places.layers}
+              onClose={() => setSelectedPlace(null)}
+            />
+          )}
 
           {showCoordinates && cursorLngLat && (
             <CoordinateOverlay
@@ -576,6 +610,13 @@ export default function MapComponent({
           onToggleVisibility={(id, visible) => updateMarker(id, { visible })}
         />
       </div>
+
+      <PlacesPanel
+        mapRef={mapRef}
+        state={places}
+        onSelect={(place, km) => setSelectedPlace({ place, km })}
+        onMouseEnter={hideCoordinates}
+      />
     </MapProvider>
   )
 }

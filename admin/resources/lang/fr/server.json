@@ -122,7 +122,9 @@
       "minRelevance": "Le seuil de pertinence doit être un nombre entre 0 et 1, ou rester vide pour utiliser la valeur recommandée.",
       "responseStyle": "Le style de réponse doit être l’une des valeurs suivantes : {{values}}.",
       "keepAlive": "Le maintien en mémoire doit être une durée comme « 10m », « 1h », ou « -1 » pour garder le modèle chargé indéfiniment.",
-      "gfxOverride": "La version GFX forcée doit être une version comme « 11.0.0 », « none », ou rester vide pour utiliser la valeur détectée."
+      "gfxOverride": "La version GFX forcée doit être une version comme « 11.0.0 », « none », ou rester vide pour utiliser la valeur détectée.",
+      "sitesString": "Les sites de téléchargement autorisés doivent être du texte.",
+      "sitesInvalid": "Ces entrées ne sont pas des noms de site ni des adresses : {{entries}}"
     }
   },
   "nomadMd": {
@@ -168,7 +170,9 @@
     }
   },
   "downloads": {
-    "started": "Téléchargement lancé"
+    "started": "Téléchargement lancé",
+    "siteNotAllowed": "{{host}} ne figure pas dans la liste des sites de téléchargement autorisés de ce nœud (Paramètres > Avancé); le téléchargement a donc été arrêté.",
+    "checksumMismatch": "{{file}} ne correspondait pas à la somme de contrôle du catalogue d’Op BOREAL et a donc été supprimé. Le fichier sur le site de téléchargement a peut-être changé ou été endommagé pendant le transfert."
   },
   "maps": {
     "basemapDownloadFailed": "Impossible de télécharger la carte de base. Connectez ce NOMAD à Internet, puis réessayez.",
@@ -535,5 +539,12 @@
     "reset": "Texte d’origine rétabli.",
     "importEmpty": "Ce fichier ne contient aucun texte à importer.",
     "imported": "{{count}} entrées importées; {{rejected}} ignorées."
+  },
+  "places": {
+    "notFound": "Cette couche de lieux n'est pas installée.",
+    "catalogUnavailable": "La liste des couches de lieux n'a pas pu être lue. Vérifiez la connexion Internet et réessayez.",
+    "installed": "Couche de lieux téléchargée.",
+    "installFailed": "La couche de lieux n'a pas pu être téléchargée.",
+    "removed": "Couche de lieux supprimée."
   }
 }

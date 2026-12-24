@@ -129,6 +129,9 @@ export class CollectionUpdateService {
       filetype: update.resource_type,
       title: update.resource_id,
       totalBytes: update.size_bytes,
+      // Op BOREAL: update links come from the Kiwix catalog or the BOREAL map
+      // listing, so they must point at an allowed site too.
+      source: 'catalog',
       resourceMetadata: {
         resource_id: update.resource_id,
         version: update.latest_version,

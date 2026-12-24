@@ -34,6 +34,8 @@ export default await Env.create(new URL('../', import.meta.url), {
   |----------------------------------------------------------
   */
   BOREAL_CATALOG_URL: Env.schema.string.optional(),
+  BOREAL_CATALOG_FALLBACK_URL: Env.schema.string.optional(),
+  BOREAL_ALLOWED_DOWNLOAD_SITES: Env.schema.string.optional(),
   BOREAL_CATALOG_LOCALE: Env.schema.enum.optional(['en', 'fr'] as const),
   // Node default interface language before setup picks one (ADR 0006); any folder in resources/lang
   BOREAL_DEFAULT_LOCALE: Env.schema.string.optional(),

@@ -2,6 +2,79 @@
   "spec_version": "2026-12-15",
   "categories": [
     {
+      "name": "Canada : urgences et santé",
+      "slug": "canada",
+      "icon": "IconFirstAidKit",
+      "description": "Hôpitaux et cliniques du Canada et conseils officiels de préparation aux urgences.",
+      "language": "fr",
+      "origin": "CA",
+      "tiers": [
+        {
+          "name": "Établissements de santé",
+          "slug": "canada-health",
+          "description": "Trouver un hôpital ou une clinique hors ligne.",
+          "recommended": true,
+          "resources": [
+            {
+              "id": "boreal_ca_health-facilities",
+              "version": "2026-12",
+              "title": "Établissements de santé au Canada",
+              "description": "Hôpitaux, cliniques et centres de soins de longue durée de tout le Canada, avec adresses, recherche par localité, nom ou code postal, et lien vers la carte. Données de Statistique Canada (2019-2020). Moins de 1 Mo.",
+              "url": "https://content.opboreal.ca/zim/boreal_ca_health-facilities_2026-12.zim",
+              "size_mb": 0.6,
+              "license": {
+                "id": "OGL-Canada-2.0",
+                "name": "Licence du gouvernement ouvert – Canada",
+                "url": "https://ouvert.canada.ca/fr/licence-du-gouvernement-ouvert-canada",
+                "commercial_use": true,
+                "attribution": "Contient des informations visées par la Licence du gouvernement ouvert – Canada. Source : Statistique Canada, La Base de données ouverte sur les établissements de santé.",
+                "conditions": "Mentionner la source avec l'énoncé d'attribution. Statistique Canada ne garantit pas que les données sont à jour ou complètes."
+              },
+              "boreal": {
+                "status": "ready",
+                "licence_checked": "verified 2026-12-23",
+                "bundle": "kit",
+                "origin": "CA",
+                "notes": "Built by content-build/health-facilities from ODHF v1.1 (data collected Nov 2019 to Jun 2020). Size is an estimate until the first build. Fill in sha256 after uploading. The map pins are the separate Places layer places-ca-health (catalog/places.json)."
+              },
+              "sha256": "b1b53443dc2016a77907b6f8fd2703b4beb5e77b6b1c161e64b798826dd7c83f"
+            }
+          ]
+        },
+        {
+          "name": "Santé et préparation",
+          "slug": "canada-prepared",
+          "description": "Ajoute les pages Préparez-vous de Canada.ca.",
+          "includesTier": "canada-health",
+          "resources": [
+            {
+              "id": "boreal_ca_canada-ca-preparedness",
+              "version": "2026-12",
+              "title": "Canada.ca : Préparez-vous (FR/EN)",
+              "description": "Pages du gouvernement du Canada sur la préparation aux urgences, en français et en anglais : trousse, plan, dangers (feux de forêt, tempêtes hivernales, chaleur, froid), fumée des feux de forêt et santé. Taille inconnue avant la première construction.",
+              "url": "https://content.opboreal.ca/zim/boreal_ca_canada-ca-preparedness_2026-12.zim",
+              "size_mb": 0,
+              "license": {
+                "id": "LicenseRef-canada-ca-terms",
+                "name": "Avis de Canada.ca (reproduction non commerciale)",
+                "url": "https://www.canada.ca/fr/transparence/avis.html",
+                "commercial_use": false,
+                "attribution": "Copie de pages de Canada.ca, gouvernement du Canada. Reproduites à des fins non commerciales; les versions officielles sont sur canada.ca.",
+                "conditions": "Reproduction non commerciale seulement, avec le titre, l'auteur et la mention qu'il s'agit d'une copie de la version de canada.ca. Pas de redistribution commerciale sans autorisation. Le mot-symbole « Canada », les armoiries et le symbole du drapeau sont retirés. Certaines pages contiennent du contenu de tiers protégé par son propre droit d'auteur."
+              },
+              "boreal": {
+                "status": "to-build",
+                "licence_checked": "verified 2026-12-23",
+                "bundle": "download-only",
+                "origin": "CA",
+                "notes": "Built by content-build/canada-ca (zimit crawl, then official symbols blanked). Non-commercial terms: free download only, never on a preloaded kit, until the Government of Canada grants permission. Not yet crawled: the build workspace could not reach canada.ca."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Référence médicale (anglais)",
       "slug": "medicine",
       "icon": "IconStethoscope",
@@ -21,6 +94,7 @@
               "description": "Articles médicaux choisis de Wikipédia en anglais, avec images. Référence seulement, pas des consignes de premiers soins.",
               "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_medicine_maxi_2026-10.zim",
               "size_mb": 1778,
+              "sha256": "9a1570f2f346aa18694ee520e0483f19b7447f69e0970e2f727c53ccf0dcc7d6",
               "license": {
                 "id": "CC-BY-SA-4.0",
                 "name": "Creative Commons Attribution-ShareAlike 4.0 (older edits CC BY-SA 3.0)",
@@ -42,6 +116,7 @@
               "description": "Fonctionnement des médicaments, doses et effets secondaires. Noms de marque britanniques : vérifier les noms canadiens dans la Base de données sur les produits pharmaceutiques.",
               "url": "https://download.kiwix.org/zim/zimit/nhs.uk_en_medicines_2025-12.zim",
               "size_mb": 16,
+              "sha256": "7dfa9bffa286e1ed4442536e746109a58d678bc6681af0b9881e07b7ef3dae28",
               "license": {
                 "id": "OGL-UK-3.0",
                 "name": "Open Government Licence v3.0 (UK), under NHS website terms",
@@ -93,7 +168,8 @@
                 "bundle": "kit",
                 "notes": "Nom et taille du fichier tirés du répertoire de Silo72 (silo72.ca, vérification du 2026-12-10); pas encore confirmés sur download.kiwix.org, inaccessible lors de la rédaction de cette entrée. Confirmer avant un projet pilote."
               },
-              "size_mb": 864
+              "size_mb": 864,
+              "sha256": "f5b71d4b057cddf1f66130658bf922292ca5cf25c40e589fa6cdee7cddf091d4"
             }
           ]
         }
@@ -119,6 +195,7 @@
               "description": "Camping, randonnée, orientation et techniques de survie en forêt, tirés de Stack Exchange (en anglais).",
               "url": "https://download.kiwix.org/zim/stack_exchange/outdoors.stackexchange.com_en_all_2026-10.zim",
               "size_mb": 135,
+              "sha256": "73752057bd2253af6cf80c69caf0def158bcf378188f0fbc7ab8ed07bbbe9bc5",
               "license": {
                 "id": "CC-BY-SA-4.0",
                 "name": "Creative Commons Attribution-ShareAlike (4.0 for posts since May 2018, 3.0 or 2.5 for older posts)",
@@ -140,6 +217,7 @@
               "description": "Antennes, certification, exploitation et équipement, tirés de Stack Exchange (en anglais). Les réponses sur la certification visent surtout les États-Unis : vérifier les règles d'ISDE au Canada.",
               "url": "https://download.kiwix.org/zim/stack_exchange/ham.stackexchange.com_en_all_2026-10.zim",
               "size_mb": 74,
+              "sha256": "cb8a0cd7ae0078279ace1cd2a05e60505aa2494c29e82dac1942bf4cd54fcf9c",
               "license": {
                 "id": "CC-BY-SA-4.0",
                 "name": "Creative Commons Attribution-ShareAlike (4.0 for posts since May 2018, 3.0 or 2.5 for older posts)",
@@ -178,6 +256,7 @@
               "description": "Réparation d'autos, de camions et de petits moteurs, tirée de Stack Exchange (en anglais).",
               "url": "https://download.kiwix.org/zim/stack_exchange/mechanics.stackexchange.com_en_all_2026-10.zim",
               "size_mb": 326,
+              "sha256": "3b8790dcde480f466d0d55fae23941cdb1f06ff464a77168f27110f98d8eb923",
               "license": {
                 "id": "CC-BY-SA-4.0",
                 "name": "Creative Commons Attribution-ShareAlike (4.0 for posts since May 2018, 3.0 or 2.5 for older posts)",
@@ -199,6 +278,7 @@
               "description": "Potager, sol et soins des plantes, tirés de Stack Exchange (en anglais).",
               "url": "https://download.kiwix.org/zim/stack_exchange/gardening.stackexchange.com_en_all_2026-10.zim",
               "size_mb": 890,
+              "sha256": "8079b77ba40d830c31cdfa0e3f43a100e9d9488d856b10ffb3aca4e829594e6e",
               "license": {
                 "id": "CC-BY-SA-4.0",
                 "name": "Creative Commons Attribution-ShareAlike (4.0 for posts since May 2018, 3.0 or 2.5 for older posts)",
@@ -228,6 +308,7 @@
               "description": "Plomberie, électricité, chauffage et réparations, tirés de Stack Exchange (en anglais). Les réponses en électricité supposent souvent les codes américains.",
               "url": "https://download.kiwix.org/zim/stack_exchange/diy.stackexchange.com_en_all_2026-10.zim",
               "size_mb": 1989,
+              "sha256": "df795a094698282164ddee422814f88bf84841a2413c89ac23401efd71f22731",
               "license": {
                 "id": "CC-BY-SA-4.0",
                 "name": "Creative Commons Attribution-ShareAlike (4.0 for posts since May 2018, 3.0 or 2.5 for older posts)",
@@ -261,11 +342,12 @@
           "resources": [
             {
               "id": "appropedia_en_all_maxi",
-              "version": "2025-01",
+              "version": "2026-02",
               "title": "Appropedia (anglais)",
               "description": "Énergie solaire, traitement de l'eau, abri, cuisson et projets à faire soi-même pour une vie hors réseau à faible coût (en anglais).",
-              "url": "https://download.kiwix.org/zim/other/appropedia_en_all_maxi_2025-01.zim",
-              "size_mb": 582,
+              "url": "https://download.kiwix.org/zim/other/appropedia_en_all_maxi_2026-02.zim",
+              "size_mb": 555,
+              "sha256": "dcf200ba723c27397e1c9a2e4891ff91fa13993df1fa285315190d8525a53469",
               "license": {
                 "id": "CC-BY-SA-4.0",
                 "name": "Creative Commons Attribution-ShareAlike (3.0 ou 4.0; version à confirmer)",
@@ -288,6 +370,7 @@
               "description": "Réparer petits appareils électroniques et électroménagers, par la communauté de The Restart Project (en anglais).",
               "url": "https://download.kiwix.org/zim/other/restarters_en_all_maxi_2026-10.zim",
               "size_mb": 17,
+              "sha256": "c57dddaee3d82f735292ee62b4e29e9dd90ba898d5ae691863d2c56eb99999bd",
               "license": {
                 "id": "CC-BY-SA-4.0",
                 "name": "Creative Commons Attribution-ShareAlike 4.0",
@@ -310,6 +393,7 @@
               "description": "Économiser l'énergie et l'eau, compost et vie sans gaspillage, tirés de Stack Exchange (en anglais).",
               "url": "https://download.kiwix.org/zim/stack_exchange/sustainability.stackexchange.com_en_all_2026-10.zim",
               "size_mb": 28,
+              "sha256": "1516f252827b1409b7b55c1a44671e7e59b857bf2bb3732f3af62c996e40412f",
               "license": {
                 "id": "CC-BY-SA-4.0",
                 "name": "Creative Commons Attribution-ShareAlike (4.0 for posts since May 2018, 3.0 or 2.5 for older posts)",
@@ -340,6 +424,7 @@
               "description": "Solaire hors réseau, petite hydroélectricité, réchauds et pompage de l'eau, rédigé pour des projets de développement (en anglais).",
               "url": "https://download.kiwix.org/zim/other/energypedia_en_all_maxi_2026-06.zim",
               "size_mb": 800,
+              "sha256": "c328df321497003e30f96af67340c04bff52e2831e09cf2b0c0fde52bba23bd0",
               "license": {
                 "id": "CC-BY-SA-4.0",
                 "name": "Creative Commons Attribution-ShareAlike (les conditions d'energypedia nomment 3.0 dans le texte et 4.0 en pied de page)",
@@ -379,6 +464,7 @@
               "description": "Manuels libres de Wikibooks (en anglais).",
               "url": "https://download.kiwix.org/zim/wikibooks/wikibooks_en_all_nopic_2026-10.zim",
               "size_mb": 3380,
+              "sha256": "bda3410005656daeb523c81774e151b750cd5a8828f081ded0848cd7fdccba7c",
               "license": {
                 "id": "CC-BY-SA-4.0",
                 "name": "Creative Commons Attribution-ShareAlike 4.0 (older edits CC BY-SA 3.0)",
@@ -408,6 +494,7 @@
               "description": "Cours libres et projets d'apprentissage de Wikiversity (en anglais).",
               "url": "https://download.kiwix.org/zim/wikiversity/wikiversity_en_all_maxi_2026-11.zim",
               "size_mb": 2012,
+              "sha256": "745bb4de7abb255fa31520cf2be0ca558b57d85419d63b142ec370a97e4a7735",
               "license": {
                 "id": "CC-BY-SA-4.0",
                 "name": "Creative Commons Attribution-ShareAlike 4.0 (older edits CC BY-SA 3.0)",
@@ -459,7 +546,8 @@
                 "bundle": "kit",
                 "notes": "Nom et taille du fichier tirés du répertoire de Silo72 (silo72.ca, vérification du 2026-12-10); pas encore confirmés sur download.kiwix.org, inaccessible lors de la rédaction de cette entrée. Confirmer avant un projet pilote."
               },
-              "size_mb": 2500
+              "size_mb": 2500,
+              "sha256": "d44f79ef836f8bbc464f9369e1b8b8bdfced95968b42d15813579975c03f785b"
             }
           ]
         },
@@ -476,6 +564,7 @@
               "description": "Guides de voyage de Wikivoyage, avec images : villes, régions et parcs, y compris au Québec et ailleurs au Canada.",
               "url": "https://download.kiwix.org/zim/wikivoyage/wikivoyage_fr_all_maxi_2026-10.zim",
               "size_mb": 420,
+              "sha256": "34be7a4a8f810f0f1d95f3b71af6b53c434ddae2523a8bf656ccf6c0963c4185",
               "license": {
                 "id": "CC-BY-SA-4.0",
                 "name": "Creative Commons Attribution-ShareAlike 4.0 (older edits CC BY-SA 3.0)",
@@ -515,6 +604,7 @@
               "description": "Manuels libres et guides pratiques de Wikilivres, sans images.",
               "url": "https://download.kiwix.org/zim/wikibooks/wikibooks_fr_all_nopic_2026-10.zim",
               "size_mb": 332,
+              "sha256": "7433f600c6396bef4897f8e6586a42ac33978ba087f772c6252d55cb2e074812",
               "license": {
                 "id": "CC-BY-SA-4.0",
                 "name": "Creative Commons Attribution-ShareAlike 4.0 (older edits CC BY-SA 3.0)",
@@ -545,6 +635,7 @@
               "description": "Encyclopédie en français écrite pour les 8 à 13 ans, avec images.",
               "url": "https://download.kiwix.org/zim/vikidia/vikidia_fr_all_maxi_2026-09.zim",
               "size_mb": 1900,
+              "sha256": "07faf165a79e19cc0576bfaffaba4a2eb8801416f22dada533598424152584dd",
               "license": {
                 "id": "CC-BY-SA-3.0",
                 "name": "Creative Commons Attribution-ShareAlike 3.0 (ou GFDL); les fichiers médias ont leur propre licence",
@@ -583,6 +674,7 @@
               "description": "Tous les articles de Wikipédia en anglais, sans images, pour un nœud bilingue.",
               "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_all_nopic_2026-06.zim",
               "size_mb": 52690,
+              "sha256": "441a56d9e05b2d98f8ae9acb7986a513ed47904d73852c92dc6b7d50baa122e5",
               "license": {
                 "id": "CC-BY-SA-4.0",
                 "name": "Creative Commons Attribution-ShareAlike 4.0 (older edits CC BY-SA 3.0)",

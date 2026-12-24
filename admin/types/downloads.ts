@@ -14,6 +14,12 @@ export type DoResumableDownloadParams = {
    * resumed downloads. Kept generic so any gated source can reuse it.
    */
   requestHeaders?: Record<string, string>
+  /**
+   * Op BOREAL: expected SHA-256 of the finished file (from the catalog). When
+   * set, the file is hashed before it is moved into place and deleted if it
+   * doesn't match (ChecksumMismatchError, app/boreal/download_policy.ts).
+   */
+  sha256?: string
 }
 
 export type DoResumableDownloadWithRetryParams = DoResumableDownloadParams & {
@@ -44,6 +50,12 @@ export type RunDownloadJobParams = Omit<
   filetype: string
   title?: string
   totalBytes?: number
+  /**
+   * Op BOREAL: 'catalog' when the link came from the curated catalog (or a
+   * catalog-driven update). Such downloads must point at an allowed site
+   * (Settings > Advanced). Absent for links the owner typed themselves.
+   */
+  source?: 'catalog'
   resourceMetadata?: {
     resource_id: string
     version: string
@@ -86,6 +98,8 @@ export type WikipediaOption = {
   description: string
   size_mb: number
   url: string | null
+  /** Op BOREAL: SHA-256 of the file at `url`, checked after download (optional). */
+  sha256?: string
 }
 
 export type WikipediaOptionsFile = {

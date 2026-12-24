@@ -1,10 +1,12 @@
-// Modified by Op BOREAL (ADR 0006): strings moved to language files
+// Modified by Op BOREAL (ADR 0006): strings moved to language files; maple leaf on Canadian collections
 import { useTranslation } from 'react-i18next'
 import { formatBytes } from '~/lib/util'
 import DynamicIcon, { DynamicIconName } from './DynamicIcon'
 import type { CollectionWithStatus } from '../../types/collections'
 import classNames from 'classnames'
 import { IconCircleCheck } from '@tabler/icons-react'
+import CanadianBadge from './CanadianBadge'
+import { isCanadianCollection } from '~/lib/origin'
 
 export interface CuratedCollectionCardProps {
   collection: CollectionWithStatus
@@ -39,6 +41,7 @@ const CuratedCollectionCard: React.FC<CuratedCollectionCardProps> = ({ collectio
           <div className="flex">
             <DynamicIcon icon={collection.icon as DynamicIconName} className="w-6 h-6 mr-2" />
             <h3 className="text-lg font-semibold">{collection.name}</h3>
+            {isCanadianCollection(collection) && <CanadianBadge onDark className="ml-2" />}
           </div>
           {collection.all_installed && (
             <div className="flex items-center">

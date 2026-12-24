@@ -1,4 +1,4 @@
-// Modified by Op BOREAL: shows each pack's licence credit (LicenceNote); strings moved to language files (ADR 0006).
+// Modified by Op BOREAL: shows each pack's licence credit (LicenceNote) and a maple leaf on Canadian packs; strings moved to language files (ADR 0006).
 import { Fragment, useState, useEffect, useMemo } from 'react'
 import { Dialog, Transition } from '@headlessui/react'
 import { IconX, IconCheck, IconInfoCircle } from '@tabler/icons-react'
@@ -16,6 +16,8 @@ import { evaluateGuardrail, type GuardrailVerdict } from '~/lib/kb_guardrail'
 import { useSystemInfo } from '~/hooks/useSystemInfo'
 import { getPrimaryDiskInfo } from '~/hooks/useDiskDisplayData'
 import LicenceNote from '~/components/LicenceNote'
+import CanadianBadge from '~/components/CanadianBadge'
+import { isCanadianResource } from '~/lib/origin'
 
 /**
  * Filename for the embed-estimate registry lookup. Strips the URL path so
@@ -277,6 +279,7 @@ const TierSelectionModal: React.FC<TierSelectionModalProps> = ({
                                       <IconCheck size={14} className="text-desert-green mr-1.5 mt-0.5 flex-shrink-0" />
                                       <div>
                                         <span className="text-text-primary">{resource.title}</span>
+                                        {isCanadianResource(resource) && <CanadianBadge className="ml-1" />}
                                         <span className="text-text-muted text-xs ml-1">
                                           ({formatBytes(resource.size_mb * 1024 * 1024, 0)})
                                         </span>

@@ -18,6 +18,8 @@ export type BorealMeta = {
   source?: 'publisher' | 'boreal-host'
   ai_index?: boolean
   notice?: { en: string; fr: string }
+  /** Op BOREAL: country the content comes from (ISO 3166 code); "CA" shows the maple leaf. */
+  origin?: string
 }
 
 export type SpecResource = {
@@ -27,6 +29,8 @@ export type SpecResource = {
   description: string
   url: string
   size_mb: number
+  /** Op BOREAL: SHA-256 of the file at `url`, checked after download (optional). */
+  sha256?: string
   /**
    * Resource-type discriminator. Absent == 'zim' so every existing manifest
    * entry keeps the current ZIM download path. 'dataset' routes the tier
@@ -72,6 +76,8 @@ export type SpecCategory = {
   icon: string
   description: string
   language: string
+  /** Op BOREAL: "CA" marks the whole category as Canadian (see inertia/lib/origin.ts). */
+  origin?: string
   tiers: SpecTier[]
 }
 
@@ -81,6 +87,8 @@ export type SpecCollection = {
   description: string
   icon: string
   language: string
+  /** Op BOREAL: "CA" marks the whole map collection as Canadian. */
+  origin?: string
   resources: SpecResource[]
 }
 
@@ -101,6 +109,8 @@ export type WikipediaOption = {
   size_mb: number
   url: string | null
   version: string | null
+  /** Op BOREAL: SHA-256 of the file at `url`, checked after download (optional). */
+  sha256?: string | null
   license?: BorealLicense
   boreal?: BorealMeta
 }

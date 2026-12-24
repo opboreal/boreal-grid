@@ -21,6 +21,10 @@ check "home page says BOREAL"       sh -c "curl -fsS '$BASE/home' | grep -q BORE
 check "catalog served (en)"         docker exec boreal_admin sh -c "curl -fsS http://catalog/catalog/en/kiwix-categories.json"
 check "catalog served (fr)"         docker exec boreal_admin sh -c "curl -fsS http://catalog/catalog/fr/kiwix-categories.json"
 check "map listing served"          docker exec boreal_admin sh -c "curl -fsS http://catalog/catalog/maps/index.json"
+# 2026-12-22: the dashboard reads the published catalog, else the shipped copy;
+# either way it must list packs and Wikipedia options.
+check "dashboard lists catalog packs" sh -c "curl -fsS '$BASE/api/zim/curated-categories' | grep -q '\"slug\"'"
+check "dashboard lists Wikipedia"     sh -c "curl -fsS '$BASE/api/zim/wikipedia' | grep -q '\"options\"'"
 check "seed Wikipedia ZIM in image" docker exec boreal_admin test -s /app/assets/seed/wikipedia_en_100_mini_2026-01.zim
 check "upstream self-update off"    sh -c "docker exec boreal_admin printenv BOREAL_UPSTREAM_UPDATES | grep -qx false"
 check "own names (boreal_admin)"     docker inspect boreal_admin

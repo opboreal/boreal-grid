@@ -226,6 +226,16 @@
       "testUrlInvalid": "L’URL de test doit être une URL valide (p. ex. « https://example.com »).",
       "logsUrlProtocol": "L’URL des journaux des services doit utiliser http ou https.",
       "logsUrlInvalid": "L’URL des journaux des services doit être une URL valide (p. ex. « https://logs.example.com »)."
+    },
+    "downloadSites": {
+      "heading": "Sites de téléchargement autorisés",
+      "text": "Les trousses du catalogue d’Op BOREAL se téléchargent seulement à partir des sites indiqués ici. Si un lien du catalogue pointe ailleurs, le téléchargement s’arrête avant de commencer. Les liens que vous ajoutez vous-même ne sont pas limités.",
+      "label": "Sites",
+      "help": "Un par ligne. Un nom de site comme download.kiwix.org autorise les liens sécurisés (https) vers ce site. Une adresse complète comme http://192.168.1.20:8080 autorise une copie locale sur votre réseau.",
+      "defaultNote": "Ce nœud utilise la liste par défaut.",
+      "customNote": "Ce nœud utilise sa propre liste. Réinitialisez-la pour revenir à la liste par défaut.",
+      "reset": "Revenir à la liste par défaut",
+      "empty": "Indiquez au moins un site, ou revenez à la liste par défaut."
     }
   },
   "legal": {
@@ -252,7 +262,8 @@
       "telemetry": "<b>Aucune télémétrie :</b> Op BOREAL ne recueille, ne transmet ni ne conserve aucune donnée d’utilisation, statistique ou télémétrie.",
       "localFirst": "<b>Local d’abord :</b> toutes vos données, vos contenus téléchargés, vos conversations avec l’IA et vos notes restent sur votre appareil.",
       "noAccounts": "<b>Aucun compte requis :</b> par défaut, Op BOREAL fonctionne sans comptes d’utilisateur ni authentification.",
-      "networkOptional": "<b>Réseau facultatif :</b> une connexion Internet n’est nécessaire que pour télécharger du contenu ou des mises à jour. Toutes les fonctions installées fonctionnent entièrement hors ligne."
+      "networkOptional": "<b>Réseau facultatif :</b> une connexion Internet n’est nécessaire que pour télécharger du contenu ou des mises à jour. Toutes les fonctions installées fonctionnent entièrement hors ligne.",
+      "catalogLogs": "<b>Liste de contenu :</b> lorsqu’il est en ligne, le nœud récupère la liste de contenu d’Op BOREAL sur content.opboreal.ca. Comme tout site Web, ce serveur enregistre l’adresse IP du nœud et l’heure dans ses journaux d’accès. Aucune autre information sur le nœud ou son contenu n’est transmise."
     },
     "content": {
       "heading": "Avis de non-responsabilité sur le contenu",

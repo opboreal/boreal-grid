@@ -49,6 +49,10 @@ export const KV_STORE_SCHEMA = {
   'contentAutoUpdate.autoDisabledReason':  'string',
   'contentAutoUpdate.windowBytesUsed':   'string',
   'contentAutoUpdate.windowResetAt':     'string',
+  // Op BOREAL: sites curated packs may download from, one per line (host names
+  // or exact origins). Unset uses BOREAL_ALLOWED_DOWNLOAD_SITES or the built-in
+  // list (app/boreal/download_sites.ts).
+  'content.allowedDownloadSites':        'string',
   'ui.hasVisitedEasySetup':     'boolean',
   'ui.theme':                   'string',
   // Op BOREAL: the node's default interface language (ADR 0006), e.g. 'en' or 'fr'.

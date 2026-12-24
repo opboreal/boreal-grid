@@ -26,7 +26,17 @@ export const borealMetaValidator = vine
     source: vine.enum(['publisher', 'boreal-host']).optional(),
     ai_index: vine.boolean().optional(),
     notice: vine.object({ en: vine.string(), fr: vine.string() }).optional(),
+    // Op BOREAL: country of origin (ISO 3166 alpha-2); "CA" shows the maple leaf.
+    origin: vine.string().fixedLength(2).optional(),
   })
+  .optional()
+
+// Op BOREAL: optional SHA-256 of a pack's file, 64 hex digits (any case). Declared
+// because VineJS strips unknown keys; checked after download (download_policy.ts).
+export const sha256Validator = vine
+  .string()
+  .trim()
+  .regex(/^[0-9a-fA-F]{64}$/)
   .optional()
 
 // ---- Versioned resource validators (with id + version) ----
@@ -49,6 +59,7 @@ export const specResourceValidator = vine.object({
   // Former ids of a renamed resource (#1171). Declared for the same reason:
   // stripped, an install would re-download content it already has after a rename.
   previous_ids: vine.array(vine.string()).optional(),
+  sha256: sha256Validator,
   license: borealLicenseValidator,
   boreal: borealMetaValidator,
 })
@@ -64,6 +75,7 @@ export const zimCategoriesSpecSchema = vine.object({
       icon: vine.string(),
       description: vine.string(),
       language: vine.string().minLength(2).maxLength(5),
+      origin: vine.string().fixedLength(2).optional(),
       tiers: vine.array(
         vine.object({
           name: vine.string(),
@@ -89,6 +101,7 @@ export const mapsSpecSchema = vine.object({
       description: vine.string(),
       icon: vine.string(),
       language: vine.string().minLength(2).maxLength(5),
+      origin: vine.string().fixedLength(2).optional(),
       resources: vine.array(specResourceValidator).minLength(1),
     })
   ).minLength(1),
@@ -106,6 +119,7 @@ export const wikipediaSpecSchema = vine.object({
       size_mb: vine.number().min(0),
       url: vine.string().url().nullable(),
       version: vine.string().nullable(),
+      sha256: sha256Validator,
       license: borealLicenseValidator,
       boreal: borealMetaValidator,
     })
@@ -145,6 +159,7 @@ export const wikipediaOptionSchema = vine.object({
   description: vine.string(),
   size_mb: vine.number().min(0),
   url: vine.string().url().nullable(),
+  sha256: sha256Validator,
   license: borealLicenseValidator,
   boreal: borealMetaValidator,
 })

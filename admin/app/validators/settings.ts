@@ -4,6 +4,7 @@ import type { KVStoreKey } from "../../types/kv_store.js";
 import { CONTEXT_LADDER } from "../utils/context_window.js";
 import { RESPONSE_STYLE_PRESETS } from "../../constants/ollama.js";
 import { normalizeLocale } from "../boreal/i18n.js"; // Modified by Op BOREAL: node default language (ADR 0006)
+import { invalidSiteEntries } from "../boreal/download_policy.js"; // Op BOREAL: allowed download sites
 
 export const getSettingSchema = vine.compile(vine.object({
     key: vine.enum(SETTINGS_KEYS),
@@ -108,6 +109,24 @@ export function validateSettingValue(key: KVStoreKey, value: unknown): string | 
                 }
             } catch {
                 return new SettingValueError('Service logs URL must be a valid URL (e.g. "https://logs.example.com").', 'settings.validation.logsUrlInvalid')
+            }
+            return null
+        }
+        case 'content.allowedDownloadSites': {
+            // Op BOREAL. Empty clears the setting (back to the default list).
+            if (value === '' || value === undefined || value === null) {
+                return null
+            }
+            if (typeof value !== 'string') {
+                return new SettingValueError('Allowed download sites must be text.', 'settings.validation.sitesString')
+            }
+            const bad = invalidSiteEntries(value)
+            if (bad.length > 0) {
+                return new SettingValueError(
+                    `These entries are not site names or addresses: ${bad.join(', ')}`,
+                    'settings.validation.sitesInvalid',
+                    { entries: bad.join(', ') }
+                )
             }
             return null
         }

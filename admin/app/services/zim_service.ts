@@ -47,7 +47,8 @@ import { assertNotPrivateUrl } from '#validators/common'
 import { resolveZimDownload } from '../utils/zim_download_resolution.js'
 import { getHostedContentHeaders } from '../utils/hosted_content_auth.js'
 import { KIWIX_CATALOG_BASE_URL } from '../../constants/kiwix.js'
-import { baseCatalogUrl } from '../boreal/catalog_i18n.js'
+import { baseCatalogPath } from '../boreal/catalog_i18n.js'
+import { fetchCatalogFile } from '../boreal/catalog_source.js'
 import { isInstallable } from '../boreal/catalog_filter.js'
 import { tNode } from '../boreal/i18n.js'
 
@@ -431,6 +432,10 @@ export class ZimService {
         totalBytes: resolved.sizeBytes,
         // Undefined for every ungated resource, so the existing flow is untouched.
         requestHeaders: getHostedContentHeaders(resource),
+        // Op BOREAL: catalog link, so the allowed-sites check applies; the catalog
+        // checksum only fits the catalog's own file, not a newer Kiwix version.
+        source: 'catalog',
+        sha256: resolved.url === resource.url ? resource.sha256 : undefined,
         resourceMetadata: {
           resource_id: resource.id,
           version: resolved.version,
@@ -846,13 +851,10 @@ export class ZimService {
   async getWikipediaOptions(): Promise<WikipediaOption[]> {
     try {
       // Op BOREAL (ADR 0006): main Wikipedia list follows the node's default language.
-      const response = await axios.get(await baseCatalogUrl('wikipedia'))
-      const data = response.data
-
-      const validated = await vine.validate({
-        schema: wikipediaOptionsFileSchema,
-        data,
-      })
+      // Published catalog first, else the copy that ships with the node (catalog_source.ts).
+      const { data: validated } = await fetchCatalogFile(await baseCatalogPath('wikipedia'), (data) =>
+        vine.validate({ schema: wikipediaOptionsFileSchema, data })
+      )
 
       return validated.options.filter(isInstallable)
     } catch (error) {
@@ -982,6 +984,9 @@ export class ZimService {
       filetype: 'zim',
       title: selectedOption.name,
       totalBytes: selectedOption.size_mb ? selectedOption.size_mb * 1024 * 1024 : undefined,
+      // Op BOREAL: catalog link (allowed-sites check) and its checksum, if any
+      source: 'catalog',
+      sha256: selectedOption.sha256 ?? undefined,
     })
 
     if (!result || !result.job) {

@@ -8,6 +8,28 @@ this was forked from).
 Numbering: `0.MINOR.PATCH` until the first field release. A new MINOR for each set of changes that is
 tested on the bench (or that needs a fresh install); a new PATCH for fixes on top of it.
 
+## 0.4.0 (not released yet)
+
+- Trademark policy: `TRADEMARKS.md` (and a French draft, `TRADEMARKS.fr.md`) says how the Op BOREAL name
+  and logos may be used. The code stays Apache 2.0; forks and modified builds use their own name and logo.
+  Linked from the README and NOTICE, and shipped in the public export. Draft with placeholders.
+- Canadian content: catalog entries can say where they come from (`boreal.origin`), and Canadian packs, categories
+  and map collections show a small maple leaf. Content Explorer has a "Canadian sources only" switch. New
+  "Canada: emergencies and health" category (Canadian health facilities; canada.ca Get Prepared pages,
+  download-only because canada.ca allows non-commercial copies only). Hidden until the packs are published.
+- Places on the map: hospitals, clinics, pharmacies, fire halls, police, defibrillators, shelters, community
+  centres, drinking water and fuel from Places layers (`catalog/places.json`), with a Nearest hospital button
+  (straight line from the map centre), search by name, town or postal code, and show or hide by kind.
+  Layers download under the same allowed-site and checksum rules as packs.
+- Catalog read from content.opboreal.ca, falling back to the copy that ships with the install; catalog
+  downloads only from allowed sites (Settings > Advanced); optional SHA-256 per pack, checked before a
+  download replaces anything. Kiwix checksums filled in and dead Kiwix links fixed.
+- content.opboreal.ca (`services/content-site/`) also serves Op BOREAL's own packs at `/zim/` and `/places/`
+  from a folder on the server.
+- `content-build/`: builders for the health facilities pack, OpenStreetMap Places layers per province and
+  the canada.ca crawl, and `mark_ready.py` to publish a built pack.
+- No database migration and no fresh install: `git pull`, then `bench/up.sh`.
+
 ## 0.3.0 (2026-12-22)
 
 - Benchmarks: results can be shared with Op BOREAL's own benchmark service (`services/benchmark-receiver`), only after the

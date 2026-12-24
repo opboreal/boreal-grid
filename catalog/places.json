@@ -1,0 +1,598 @@
+{
+  "spec_version": "2026-12-23",
+  "layers": [
+    {
+      "id": "places-ca-health",
+      "version": "2026-12",
+      "title": {
+        "en": "Hospitals and health facilities (all of Canada)",
+        "fr": "Hôpitaux et établissements de santé (tout le Canada)"
+      },
+      "description": {
+        "en": "Hospitals, clinics and care homes from Statistics Canada, data from 2019-2020",
+        "fr": "Hôpitaux, cliniques et soins de longue durée de Statistique Canada, données de 2019-2020"
+      },
+      "url": "https://content.opboreal.ca/places/places-ca-health_2026-12.geojson",
+      "size_mb": 1.6,
+      "kinds": [
+        "hospital",
+        "clinic",
+        "care-home"
+      ],
+      "license": {
+        "id": "OGL-Canada-2.0",
+        "name": "Open Government Licence – Canada",
+        "url": "https://open.canada.ca/en/open-government-licence-canada",
+        "commercial_use": true,
+        "attribution": "Contains information licensed under the Open Government Licence – Canada. Source: Statistics Canada, The Open Database of Healthcare Facilities."
+      },
+      "boreal": {
+        "status": "ready",
+        "licence_checked": "verified 2026-12-23",
+        "bundle": "kit",
+        "origin": "CA",
+        "notes": "Built by content-build/health-facilities (places-ca-health.geojson). ODHF v1.1 is from 2020: some facilities will have closed or moved."
+      },
+      "sha256": "56730f2644676a06db3cd45b22080da545796a4aefe1865854945b47bc1556f7"
+    },
+    {
+      "id": "places-ca-nl-osm",
+      "version": "2026-12",
+      "title": {
+        "en": "Useful places: Newfoundland and Labrador",
+        "fr": "Lieux utiles : Terre-Neuve-et-Labrador"
+      },
+      "description": {
+        "en": "Hospitals, clinics, pharmacies, fire halls, police, defibrillators, shelters, community centres, drinking water and fuel from OpenStreetMap",
+        "fr": "Hôpitaux, cliniques, pharmacies, casernes, police, défibrillateurs, refuges, centres communautaires, eau potable et carburant d'OpenStreetMap"
+      },
+      "url": "https://content.opboreal.ca/places/places-ca-nl-osm_2026-12.geojson",
+      "size_mb": 0.2,
+      "kinds": [
+        "hospital",
+        "clinic",
+        "pharmacy",
+        "fire",
+        "police",
+        "aed",
+        "shelter",
+        "community",
+        "water",
+        "fuel",
+        "phone"
+      ],
+      "license": {
+        "id": "ODbL-1.0",
+        "name": "Open Database Licence 1.0",
+        "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "commercial_use": true,
+        "attribution": "© OpenStreetMap contributors (ODbL)",
+        "conditions": "Credit OpenStreetMap wherever the places are shown. The built file is shared under the ODbL."
+      },
+      "boreal": {
+        "status": "ready",
+        "licence_checked": "verified 2026-12-23",
+        "bundle": "kit",
+        "origin": "CA",
+        "notes": "Built by content-build/osm-places from the Geofabrik extract for the province or territory. Size unknown until built."
+      },
+      "sha256": "d322ef0e526c95761c5ea1c1f670c36fcdbe1132a21df92e0d09f5a532316254"
+    },
+    {
+      "id": "places-ca-pe-osm",
+      "version": "2026-12",
+      "title": {
+        "en": "Useful places: Prince Edward Island",
+        "fr": "Lieux utiles : Île-du-Prince-Édouard"
+      },
+      "description": {
+        "en": "Hospitals, clinics, pharmacies, fire halls, police, defibrillators, shelters, community centres, drinking water and fuel from OpenStreetMap",
+        "fr": "Hôpitaux, cliniques, pharmacies, casernes, police, défibrillateurs, refuges, centres communautaires, eau potable et carburant d'OpenStreetMap"
+      },
+      "url": "https://content.opboreal.ca/places/places-ca-pe-osm_2026-12.geojson",
+      "size_mb": 0.1,
+      "kinds": [
+        "hospital",
+        "clinic",
+        "pharmacy",
+        "fire",
+        "police",
+        "aed",
+        "shelter",
+        "community",
+        "water",
+        "fuel",
+        "phone"
+      ],
+      "license": {
+        "id": "ODbL-1.0",
+        "name": "Open Database Licence 1.0",
+        "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "commercial_use": true,
+        "attribution": "© OpenStreetMap contributors (ODbL)",
+        "conditions": "Credit OpenStreetMap wherever the places are shown. The built file is shared under the ODbL."
+      },
+      "boreal": {
+        "status": "ready",
+        "licence_checked": "verified 2026-12-23",
+        "bundle": "kit",
+        "origin": "CA",
+        "notes": "Built by content-build/osm-places from the Geofabrik extract for the province or territory. Size unknown until built."
+      },
+      "sha256": "ba2861c0eb976c30b42ad1abdbd311d33e82e928eefb38564c343baa689ae33d"
+    },
+    {
+      "id": "places-ca-ns-osm",
+      "version": "2026-12",
+      "title": {
+        "en": "Useful places: Nova Scotia",
+        "fr": "Lieux utiles : Nouvelle-Écosse"
+      },
+      "description": {
+        "en": "Hospitals, clinics, pharmacies, fire halls, police, defibrillators, shelters, community centres, drinking water and fuel from OpenStreetMap",
+        "fr": "Hôpitaux, cliniques, pharmacies, casernes, police, défibrillateurs, refuges, centres communautaires, eau potable et carburant d'OpenStreetMap"
+      },
+      "url": "https://content.opboreal.ca/places/places-ca-ns-osm_2026-12.geojson",
+      "size_mb": 0.3,
+      "kinds": [
+        "hospital",
+        "clinic",
+        "pharmacy",
+        "fire",
+        "police",
+        "aed",
+        "shelter",
+        "community",
+        "water",
+        "fuel",
+        "phone"
+      ],
+      "license": {
+        "id": "ODbL-1.0",
+        "name": "Open Database Licence 1.0",
+        "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "commercial_use": true,
+        "attribution": "© OpenStreetMap contributors (ODbL)",
+        "conditions": "Credit OpenStreetMap wherever the places are shown. The built file is shared under the ODbL."
+      },
+      "boreal": {
+        "status": "ready",
+        "licence_checked": "verified 2026-12-23",
+        "bundle": "kit",
+        "origin": "CA",
+        "notes": "Built by content-build/osm-places from the Geofabrik extract for the province or territory. Size unknown until built."
+      },
+      "sha256": "d1cbc277069f40b9f283fd3ff4dc82fbb71bad6f27c13841a76020d713e18082"
+    },
+    {
+      "id": "places-ca-nb-osm",
+      "version": "2026-12",
+      "title": {
+        "en": "Useful places: New Brunswick",
+        "fr": "Lieux utiles : Nouveau-Brunswick"
+      },
+      "description": {
+        "en": "Hospitals, clinics, pharmacies, fire halls, police, defibrillators, shelters, community centres, drinking water and fuel from OpenStreetMap",
+        "fr": "Hôpitaux, cliniques, pharmacies, casernes, police, défibrillateurs, refuges, centres communautaires, eau potable et carburant d'OpenStreetMap"
+      },
+      "url": "https://content.opboreal.ca/places/places-ca-nb-osm_2026-12.geojson",
+      "size_mb": 0.3,
+      "kinds": [
+        "hospital",
+        "clinic",
+        "pharmacy",
+        "fire",
+        "police",
+        "aed",
+        "shelter",
+        "community",
+        "water",
+        "fuel",
+        "phone"
+      ],
+      "license": {
+        "id": "ODbL-1.0",
+        "name": "Open Database Licence 1.0",
+        "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "commercial_use": true,
+        "attribution": "© OpenStreetMap contributors (ODbL)",
+        "conditions": "Credit OpenStreetMap wherever the places are shown. The built file is shared under the ODbL."
+      },
+      "boreal": {
+        "status": "ready",
+        "licence_checked": "verified 2026-12-23",
+        "bundle": "kit",
+        "origin": "CA",
+        "notes": "Built by content-build/osm-places from the Geofabrik extract for the province or territory. Size unknown until built."
+      },
+      "sha256": "bb6671048a31025f0762b344dbb60dba67009c5dd3451dfcf05cfb5e0fcdcdb5"
+    },
+    {
+      "id": "places-ca-qc-osm",
+      "version": "2026-12",
+      "title": {
+        "en": "Useful places: Quebec",
+        "fr": "Lieux utiles : Québec"
+      },
+      "description": {
+        "en": "Hospitals, clinics, pharmacies, fire halls, police, defibrillators, shelters, community centres, drinking water and fuel from OpenStreetMap",
+        "fr": "Hôpitaux, cliniques, pharmacies, casernes, police, défibrillateurs, refuges, centres communautaires, eau potable et carburant d'OpenStreetMap"
+      },
+      "url": "https://content.opboreal.ca/places/places-ca-qc-osm_2026-12.geojson",
+      "size_mb": 2.1,
+      "kinds": [
+        "hospital",
+        "clinic",
+        "pharmacy",
+        "fire",
+        "police",
+        "aed",
+        "shelter",
+        "community",
+        "water",
+        "fuel",
+        "phone"
+      ],
+      "license": {
+        "id": "ODbL-1.0",
+        "name": "Open Database Licence 1.0",
+        "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "commercial_use": true,
+        "attribution": "© OpenStreetMap contributors (ODbL)",
+        "conditions": "Credit OpenStreetMap wherever the places are shown. The built file is shared under the ODbL."
+      },
+      "boreal": {
+        "status": "ready",
+        "licence_checked": "verified 2026-12-23",
+        "bundle": "kit",
+        "origin": "CA",
+        "notes": "Built by content-build/osm-places from the Geofabrik extract for the province or territory. Size unknown until built."
+      },
+      "sha256": "306b83181db6199be2bbf3c88cc48b60d6d7675a07b3ac3510777fd4c8971cc7"
+    },
+    {
+      "id": "places-ca-on-osm",
+      "version": "2026-12",
+      "title": {
+        "en": "Useful places: Ontario",
+        "fr": "Lieux utiles : Ontario"
+      },
+      "description": {
+        "en": "Hospitals, clinics, pharmacies, fire halls, police, defibrillators, shelters, community centres, drinking water and fuel from OpenStreetMap",
+        "fr": "Hôpitaux, cliniques, pharmacies, casernes, police, défibrillateurs, refuges, centres communautaires, eau potable et carburant d'OpenStreetMap"
+      },
+      "url": "https://content.opboreal.ca/places/places-ca-on-osm_2026-12.geojson",
+      "size_mb": 3.4,
+      "kinds": [
+        "hospital",
+        "clinic",
+        "pharmacy",
+        "fire",
+        "police",
+        "aed",
+        "shelter",
+        "community",
+        "water",
+        "fuel",
+        "phone"
+      ],
+      "license": {
+        "id": "ODbL-1.0",
+        "name": "Open Database Licence 1.0",
+        "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "commercial_use": true,
+        "attribution": "© OpenStreetMap contributors (ODbL)",
+        "conditions": "Credit OpenStreetMap wherever the places are shown. The built file is shared under the ODbL."
+      },
+      "boreal": {
+        "status": "ready",
+        "licence_checked": "verified 2026-12-23",
+        "bundle": "kit",
+        "origin": "CA",
+        "notes": "Built by content-build/osm-places from the Geofabrik extract for the province or territory. Size unknown until built."
+      },
+      "sha256": "92edbc7dbf659d7f21fe3bade9506aaf24ed7a75627f91d5676d708ec30410c2"
+    },
+    {
+      "id": "places-ca-mb-osm",
+      "version": "2026-12",
+      "title": {
+        "en": "Useful places: Manitoba",
+        "fr": "Lieux utiles : Manitoba"
+      },
+      "description": {
+        "en": "Hospitals, clinics, pharmacies, fire halls, police, defibrillators, shelters, community centres, drinking water and fuel from OpenStreetMap",
+        "fr": "Hôpitaux, cliniques, pharmacies, casernes, police, défibrillateurs, refuges, centres communautaires, eau potable et carburant d'OpenStreetMap"
+      },
+      "url": "https://content.opboreal.ca/places/places-ca-mb-osm_2026-12.geojson",
+      "size_mb": 0.3,
+      "kinds": [
+        "hospital",
+        "clinic",
+        "pharmacy",
+        "fire",
+        "police",
+        "aed",
+        "shelter",
+        "community",
+        "water",
+        "fuel",
+        "phone"
+      ],
+      "license": {
+        "id": "ODbL-1.0",
+        "name": "Open Database Licence 1.0",
+        "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "commercial_use": true,
+        "attribution": "© OpenStreetMap contributors (ODbL)",
+        "conditions": "Credit OpenStreetMap wherever the places are shown. The built file is shared under the ODbL."
+      },
+      "boreal": {
+        "status": "ready",
+        "licence_checked": "verified 2026-12-23",
+        "bundle": "kit",
+        "origin": "CA",
+        "notes": "Built by content-build/osm-places from the Geofabrik extract for the province or territory. Size unknown until built."
+      },
+      "sha256": "25e724fc39e84a95c0f97c61f812afd320258d4f5f046130c39df5f48a14bd5c"
+    },
+    {
+      "id": "places-ca-sk-osm",
+      "version": "2026-12",
+      "title": {
+        "en": "Useful places: Saskatchewan",
+        "fr": "Lieux utiles : Saskatchewan"
+      },
+      "description": {
+        "en": "Hospitals, clinics, pharmacies, fire halls, police, defibrillators, shelters, community centres, drinking water and fuel from OpenStreetMap",
+        "fr": "Hôpitaux, cliniques, pharmacies, casernes, police, défibrillateurs, refuges, centres communautaires, eau potable et carburant d'OpenStreetMap"
+      },
+      "url": "https://content.opboreal.ca/places/places-ca-sk-osm_2026-12.geojson",
+      "size_mb": 0.4,
+      "kinds": [
+        "hospital",
+        "clinic",
+        "pharmacy",
+        "fire",
+        "police",
+        "aed",
+        "shelter",
+        "community",
+        "water",
+        "fuel",
+        "phone"
+      ],
+      "license": {
+        "id": "ODbL-1.0",
+        "name": "Open Database Licence 1.0",
+        "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "commercial_use": true,
+        "attribution": "© OpenStreetMap contributors (ODbL)",
+        "conditions": "Credit OpenStreetMap wherever the places are shown. The built file is shared under the ODbL."
+      },
+      "boreal": {
+        "status": "ready",
+        "licence_checked": "verified 2026-12-23",
+        "bundle": "kit",
+        "origin": "CA",
+        "notes": "Built by content-build/osm-places from the Geofabrik extract for the province or territory. Size unknown until built."
+      },
+      "sha256": "380913d9cc5ec2d95bae99fc7ca906ae96f77415621391d2d0115e6af71a47cb"
+    },
+    {
+      "id": "places-ca-ab-osm",
+      "version": "2026-12",
+      "title": {
+        "en": "Useful places: Alberta",
+        "fr": "Lieux utiles : Alberta"
+      },
+      "description": {
+        "en": "Hospitals, clinics, pharmacies, fire halls, police, defibrillators, shelters, community centres, drinking water and fuel from OpenStreetMap",
+        "fr": "Hôpitaux, cliniques, pharmacies, casernes, police, défibrillateurs, refuges, centres communautaires, eau potable et carburant d'OpenStreetMap"
+      },
+      "url": "https://content.opboreal.ca/places/places-ca-ab-osm_2026-12.geojson",
+      "size_mb": 1.1,
+      "kinds": [
+        "hospital",
+        "clinic",
+        "pharmacy",
+        "fire",
+        "police",
+        "aed",
+        "shelter",
+        "community",
+        "water",
+        "fuel",
+        "phone"
+      ],
+      "license": {
+        "id": "ODbL-1.0",
+        "name": "Open Database Licence 1.0",
+        "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "commercial_use": true,
+        "attribution": "© OpenStreetMap contributors (ODbL)",
+        "conditions": "Credit OpenStreetMap wherever the places are shown. The built file is shared under the ODbL."
+      },
+      "boreal": {
+        "status": "ready",
+        "licence_checked": "verified 2026-12-23",
+        "bundle": "kit",
+        "origin": "CA",
+        "notes": "Built by content-build/osm-places from the Geofabrik extract for the province or territory. Size unknown until built."
+      },
+      "sha256": "cf3aadff36a5626d97f2850c1e8e095cbb315a4b2a2ba738a379f00459b7abfc"
+    },
+    {
+      "id": "places-ca-bc-osm",
+      "version": "2026-12",
+      "title": {
+        "en": "Useful places: British Columbia",
+        "fr": "Lieux utiles : Colombie-Britannique"
+      },
+      "description": {
+        "en": "Hospitals, clinics, pharmacies, fire halls, police, defibrillators, shelters, community centres, drinking water and fuel from OpenStreetMap",
+        "fr": "Hôpitaux, cliniques, pharmacies, casernes, police, défibrillateurs, refuges, centres communautaires, eau potable et carburant d'OpenStreetMap"
+      },
+      "url": "https://content.opboreal.ca/places/places-ca-bc-osm_2026-12.geojson",
+      "size_mb": 1.6,
+      "kinds": [
+        "hospital",
+        "clinic",
+        "pharmacy",
+        "fire",
+        "police",
+        "aed",
+        "shelter",
+        "community",
+        "water",
+        "fuel",
+        "phone"
+      ],
+      "license": {
+        "id": "ODbL-1.0",
+        "name": "Open Database Licence 1.0",
+        "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "commercial_use": true,
+        "attribution": "© OpenStreetMap contributors (ODbL)",
+        "conditions": "Credit OpenStreetMap wherever the places are shown. The built file is shared under the ODbL."
+      },
+      "boreal": {
+        "status": "ready",
+        "licence_checked": "verified 2026-12-23",
+        "bundle": "kit",
+        "origin": "CA",
+        "notes": "Built by content-build/osm-places from the Geofabrik extract for the province or territory. Size unknown until built."
+      },
+      "sha256": "46e2fa12f369bd328e136278b497ec6a933263a28b800e5477bf9f6cf2495d81"
+    },
+    {
+      "id": "places-ca-yt-osm",
+      "version": "2026-12",
+      "title": {
+        "en": "Useful places: Yukon",
+        "fr": "Lieux utiles : Yukon"
+      },
+      "description": {
+        "en": "Hospitals, clinics, pharmacies, fire halls, police, defibrillators, shelters, community centres, drinking water and fuel from OpenStreetMap",
+        "fr": "Hôpitaux, cliniques, pharmacies, casernes, police, défibrillateurs, refuges, centres communautaires, eau potable et carburant d'OpenStreetMap"
+      },
+      "url": "https://content.opboreal.ca/places/places-ca-yt-osm_2026-12.geojson",
+      "size_mb": 0.1,
+      "kinds": [
+        "hospital",
+        "clinic",
+        "pharmacy",
+        "fire",
+        "police",
+        "aed",
+        "shelter",
+        "community",
+        "water",
+        "fuel",
+        "phone"
+      ],
+      "license": {
+        "id": "ODbL-1.0",
+        "name": "Open Database Licence 1.0",
+        "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "commercial_use": true,
+        "attribution": "© OpenStreetMap contributors (ODbL)",
+        "conditions": "Credit OpenStreetMap wherever the places are shown. The built file is shared under the ODbL."
+      },
+      "boreal": {
+        "status": "ready",
+        "licence_checked": "verified 2026-12-23",
+        "bundle": "kit",
+        "origin": "CA",
+        "notes": "Built by content-build/osm-places from the Geofabrik extract for the province or territory. Size unknown until built."
+      },
+      "sha256": "b53cca590567dfbd1d5c0b1fcea73e5776511e4b18029120bd1c9c5cb8b3b39c"
+    },
+    {
+      "id": "places-ca-nt-osm",
+      "version": "2026-12",
+      "title": {
+        "en": "Useful places: Northwest Territories",
+        "fr": "Lieux utiles : Territoires du Nord-Ouest"
+      },
+      "description": {
+        "en": "Hospitals, clinics, pharmacies, fire halls, police, defibrillators, shelters, community centres, drinking water and fuel from OpenStreetMap",
+        "fr": "Hôpitaux, cliniques, pharmacies, casernes, police, défibrillateurs, refuges, centres communautaires, eau potable et carburant d'OpenStreetMap"
+      },
+      "url": "https://content.opboreal.ca/places/places-ca-nt-osm_2026-12.geojson",
+      "size_mb": 0.1,
+      "kinds": [
+        "hospital",
+        "clinic",
+        "pharmacy",
+        "fire",
+        "police",
+        "aed",
+        "shelter",
+        "community",
+        "water",
+        "fuel",
+        "phone"
+      ],
+      "license": {
+        "id": "ODbL-1.0",
+        "name": "Open Database Licence 1.0",
+        "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "commercial_use": true,
+        "attribution": "© OpenStreetMap contributors (ODbL)",
+        "conditions": "Credit OpenStreetMap wherever the places are shown. The built file is shared under the ODbL."
+      },
+      "boreal": {
+        "status": "ready",
+        "licence_checked": "verified 2026-12-23",
+        "bundle": "kit",
+        "origin": "CA",
+        "notes": "Built by content-build/osm-places from the Geofabrik extract for the province or territory. Size unknown until built."
+      },
+      "sha256": "903d0bfc580734881f49eacc9c8d43dcaad900ef63bfe746ae5d57cff7b1eeda"
+    },
+    {
+      "id": "places-ca-nu-osm",
+      "version": "2026-12",
+      "title": {
+        "en": "Useful places: Nunavut",
+        "fr": "Lieux utiles : Nunavut"
+      },
+      "description": {
+        "en": "Hospitals, clinics, pharmacies, fire halls, police, defibrillators, shelters, community centres, drinking water and fuel from OpenStreetMap",
+        "fr": "Hôpitaux, cliniques, pharmacies, casernes, police, défibrillateurs, refuges, centres communautaires, eau potable et carburant d'OpenStreetMap"
+      },
+      "url": "https://content.opboreal.ca/places/places-ca-nu-osm_2026-12.geojson",
+      "size_mb": 0.1,
+      "kinds": [
+        "hospital",
+        "clinic",
+        "pharmacy",
+        "fire",
+        "police",
+        "aed",
+        "shelter",
+        "community",
+        "water",
+        "fuel",
+        "phone"
+      ],
+      "license": {
+        "id": "ODbL-1.0",
+        "name": "Open Database Licence 1.0",
+        "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "commercial_use": true,
+        "attribution": "© OpenStreetMap contributors (ODbL)",
+        "conditions": "Credit OpenStreetMap wherever the places are shown. The built file is shared under the ODbL."
+      },
+      "boreal": {
+        "status": "ready",
+        "licence_checked": "verified 2026-12-23",
+        "bundle": "kit",
+        "origin": "CA",
+        "notes": "Built by content-build/osm-places from the Geofabrik extract for the province or territory. Size unknown until built."
+      },
+      "sha256": "8c341151bc1f3baac2087e68f02228136c4324fd085f173e3f25be0ac5bcefe3"
+    }
+  ]
+}

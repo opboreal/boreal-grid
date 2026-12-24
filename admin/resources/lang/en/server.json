@@ -122,7 +122,9 @@
       "minRelevance": "Relevance threshold must be a number between 0 and 1, or empty to use the recommended default.",
       "responseStyle": "Response style must be one of: {{values}}.",
       "keepAlive": "Keep-alive must be a duration like \"10m\", \"1h\", or \"-1\" to keep the model loaded indefinitely.",
-      "gfxOverride": "GFX override must be a version like \"11.0.0\", \"none\", or empty to use the detected default."
+      "gfxOverride": "GFX override must be a version like \"11.0.0\", \"none\", or empty to use the detected default.",
+      "sitesString": "Allowed download sites must be text.",
+      "sitesInvalid": "These entries are not site names or addresses: {{entries}}"
     }
   },
   "nomadMd": {
@@ -167,7 +169,9 @@
     }
   },
   "downloads": {
-    "started": "Download started successfully"
+    "started": "Download started successfully",
+    "siteNotAllowed": "{{host}} is not on this node’s list of allowed download sites (Settings > Advanced), so the download was stopped.",
+    "checksumMismatch": "{{file}} did not match the checksum in the Op BOREAL catalog, so it was deleted. The file on the download site may have changed or been damaged on the way."
   },
   "maps": {
     "basemapDownloadFailed": "Could not download the base map. Please connect this NOMAD to the internet and try again.",
@@ -520,5 +524,12 @@
     "reset": "Back to the shipped text.",
     "importEmpty": "That file has no text to import.",
     "imported": "Imported {{count}} entries; {{rejected}} skipped."
+  },
+  "places": {
+    "notFound": "That Places layer is not installed.",
+    "catalogUnavailable": "The list of Places layers could not be read. Check the internet connection and try again.",
+    "installed": "Places layer downloaded.",
+    "installFailed": "The Places layer could not be downloaded.",
+    "removed": "Places layer removed."
   }
 }

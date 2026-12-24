@@ -1,4 +1,3 @@
-import axios from 'axios'
 import vine from '@vinejs/vine'
 import logger from '@adonisjs/core/services/logger'
 import { DateTime } from 'luxon'
@@ -11,7 +10,8 @@ import { RunDownloadJob } from '#jobs/run_download_job'
 import { zimCategoriesSpecSchema, mapsSpecSchema, wikipediaSpecSchema, creatorPacksSpecSchema } from '#validators/curated_collections'
 import { isGatedResource } from '../utils/hosted_content.js'
 import { buildPreviousIdMap, currentResourceId } from '../utils/resource_aliases.js'
-import { baseCatalogUrl } from '../boreal/catalog_i18n.js'
+import { baseCatalogPath } from '../boreal/catalog_i18n.js'
+import { fetchCatalogFile } from '../boreal/catalog_source.js'
 import { filterSpec } from '../boreal/catalog_filter.js'
 import {
   ensureDirectoryExists,
@@ -58,16 +58,12 @@ export class CollectionManifestService {
     const specFile = SPEC_FILES[type]
     if (!specFile) return false
     try {
-      const specUrl = await baseCatalogUrl(specFile)
-      const response = await axios.get(specUrl, { timeout: 15000 })
-
-      const validated = filterSpec(
-        type,
-        await vine.validate({
-          schema: VALIDATORS[type],
-          data: response.data,
-        })
+      // Op BOREAL: the published catalog first, else the copy that ships with the
+      // node; a copy that fails validation counts as unusable (catalog_source.ts).
+      const { data: checked } = await fetchCatalogFile(await baseCatalogPath(specFile), (data) =>
+        vine.validate({ schema: VALIDATORS[type], data })
       )
+      const validated = filterSpec(type, checked)
 
       const existing = await CollectionManifest.find(type)
       const specVersion = validated.spec_version

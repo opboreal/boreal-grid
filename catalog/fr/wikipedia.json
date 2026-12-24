@@ -14,6 +14,7 @@
       "name": "Wikipédia : 50 000 articles principaux (avec images)",
       "description": "Les 50 000 articles les plus lus, avec images. Environ 5,5 Go.",
       "size_mb": 5500,
+      "sha256": "73a876970331fce0c1da1e2eb976ed644cdcc5f6c3c9f66b06ab70951450cccb",
       "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_fr_top_maxi_2026-10.zim",
       "version": "2026-10",
       "license": {
@@ -35,9 +36,10 @@
       "id": "fr-all-mini",
       "name": "Wikipédia complète (compacte)",
       "description": "Tous les articles en version condensée.",
-      "size_mb": 0,
-      "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_fr_all_mini_2025-01.zim",
-      "version": "2025-01",
+      "size_mb": 5407,
+      "sha256": "d8532260004875b298617509bc1f08ce89b6f635fdef028fa748553db5a69e11",
+      "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_fr_all_mini_2026-11.zim",
+      "version": "2026-11",
       "license": {
         "id": "CC-BY-SA-4.0",
         "name": "Creative Commons Attribution-ShareAlike 4.0 (older edits CC BY-SA 3.0)",
@@ -59,6 +61,7 @@
       "name": "Wikipédia complète (sans images)",
       "description": "Tous les articles sans images. Taille prévue pour un nœud de base. Environ 18,6 Go.",
       "size_mb": 18600,
+      "sha256": "c7c70f2af718455c3ff8a084c95395622d4c137c7fb0cf4f6bf122f362152b0c",
       "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_fr_all_nopic_2026-05.zim",
       "version": "2026-05",
       "license": {
@@ -80,9 +83,10 @@
       "id": "fr-all-maxi",
       "name": "Wikipédia complète (avec images)",
       "description": "Tous les articles avec images et médias.",
-      "size_mb": 0,
-      "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_fr_all_maxi_2025-01.zim",
-      "version": "2025-01",
+      "size_mb": 52871,
+      "sha256": "61401b1b3618afe736450a868c7205f572f590db310e044a9c72b51fbfcfb431",
+      "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_fr_all_maxi_2026-05.zim",
+      "version": "2026-05",
       "license": {
         "id": "CC-BY-SA-4.0",
         "name": "Creative Commons Attribution-ShareAlike 4.0 (older edits CC BY-SA 3.0)",

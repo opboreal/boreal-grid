@@ -45,7 +45,9 @@ Settings you can put in `bench/.env` before `./up.sh`:
 | `BOREAL_DATA` | /opt/boreal-bench | MySQL and Redis data |
 | `BOREAL_DEFAULT_LOCALE` | en | Node's default language before setup; `fr` offers the French catalog and main Wikipedia (Settings > Language changes it later). The older `BOREAL_CATALOG_LOCALE` still works as a fallback |
 | `BOREAL_SHOW_UNBUILT` | false | `true` also lists content we have not built yet |
-| `BOREAL_CATALOG_URL` | http://catalog/catalog | Point at content.opboreal.ca once it exists |
+| `BOREAL_CATALOG_URL` | `https://content.opboreal.ca/catalog` | Published catalog (`services/content-site/`). Curated content updates reach the node from here, without a `git pull`. Set `http://catalog/catalog` to use only the node's own copy |
+| `BOREAL_CATALOG_FALLBACK_URL` | http://catalog/catalog | Used when the published catalog can't be fetched or fails its checks: the copy that ships with this install |
+| `BOREAL_ALLOWED_DOWNLOAD_SITES` | `download.kiwix.org,content.opboreal.ca` | Default sites catalog packs may download from. The owner can change the list in Settings > Advanced |
 | `BOREAL_BENCHMARK_URL` | `https://benchmarks.opboreal.ca` | Op BOREAL benchmark service. Results go there only after the owner switches sharing on in Settings > Benchmark and presses Share. |
 | `BOREAL_RELEASES_URL` | `https://content.opboreal.ca/catalog/releases/latest.json` | Release file read by Settings > Update. Read only; nothing is installed. |
 | `BOREAL_NOMAD_LEADERBOARD` | `false` | Hidden option: also offer sharing with Project N.O.M.A.D.'s community leaderboard. |

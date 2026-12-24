@@ -13,6 +13,7 @@ import type { Country, CountryCode, CountryGroup, MapExtractPreflight } from '..
 import { EmbedJobWithProgress, FileWarningsResult, StoredFileInfo } from '../../types/rag'
 import type { CategoryWithStatus, CollectionWithStatus, ContentUpdateCheckResult, CreatorPackWithStatus, ResourceUpdateInfo } from '../../types/collections'
 import { catchInternal } from './util'
+import type { PlaceFeature, PlaceKind } from './places'
 import i18n from './i18n'
 import { NomadChatResponse, NomadInstalledModel, NomadOllamaModel, OllamaChatRequest } from '../../types/ollama'
 import BenchmarkResult from '#models/benchmark_result'
@@ -826,6 +827,40 @@ class API {
     })()
   }
 
+  // Op BOREAL: Places layers on the map (app/boreal/places.ts)
+  async listPlacesLayers() {
+    return catchInternal(async () => {
+      const response = await this.client.get<PlacesIndexResponse>('/maps/places')
+      return response.data
+    })()
+  }
+
+  async getPlacesLayer(id: string) {
+    return catchInternal(async () => {
+      const response = await this.client.get<{ features: PlaceFeature[] }>(
+        `/maps/places/${encodeURIComponent(id)}`
+      )
+      return response.data
+    })()
+  }
+
+  /** Throws with the server's message, so the panel can show why a download failed. */
+  async installPlacesLayer(id: string) {
+    const response = await this.client.post<{ message: string }>(
+      `/maps/places/${encodeURIComponent(id)}/install`
+    )
+    return response.data
+  }
+
+  async removePlacesLayer(id: string) {
+    return catchInternal(async () => {
+      const response = await this.client.delete<{ message: string }>(
+        `/maps/places/${encodeURIComponent(id)}`
+      )
+      return response.data
+    })()
+  }
+
   async listMapMarkers() {
     return catchInternal(async () => {
       const response = await this.client.get<MapMarkerResponse[]>('/maps/markers')
@@ -1483,3 +1518,35 @@ class API {
 }
 
 export default new API()
+
+// Op BOREAL: Places layers (app/controllers/boreal_places_controller.ts)
+export type Bilingual = { en: string; fr: string }
+export type PlacesLayerSummary = {
+  id: string
+  title: Bilingual
+  source: string
+  licence: string
+  attribution: Bilingual
+  data_date: string
+  built?: string
+  origin?: string
+  count: number
+  kinds: Partial<Record<PlaceKind, number>>
+  size_bytes: number
+}
+export type PlacesCatalogLayer = {
+  id: string
+  version: string
+  title: Bilingual
+  description: Bilingual
+  url: string
+  size_mb: number
+  kinds?: PlaceKind[]
+  license: { id: string; name: string; attribution: string; commercial_use: boolean }
+  boreal: { status: string; origin?: string; notes?: string }
+}
+export type PlacesIndexResponse = {
+  installed: PlacesLayerSummary[]
+  available: PlacesCatalogLayer[]
+  catalog_error: string | null
+}

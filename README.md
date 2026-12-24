@@ -13,7 +13,7 @@ Our mission is to keep knowledge accessible and communities connected without re
 - **BOREAL Relay** — decentralised communications integrations.
 
 ## Status
-Early testing. Version 0.3.0 is a **pre-release** for testers: a Base node with offline reference packs, maps, notes and other tools, served from a small computer on your own network, in English and French. The install run sheet and the French text are drafts. There is no login yet, so run it only on a network you trust.
+Early testing. Version 0.4.0 is a **pre-release** for testers: a Base node with offline reference packs, maps, notes and other tools, served from a small computer on your own network, in English and French. The install run sheet and the French text are drafts. There is no login yet, so run it only on a network you trust.
 
 Op BOREAL is a downstream distribution of [Project N.O.M.A.D.](https://github.com/Crosstalk-Solutions/project-nomad) (Apache 2.0). What Op BOREAL changed is listed in [docs/boreal/CHANGES-FROM-NOMAD.md](docs/boreal/CHANGES-FROM-NOMAD.md). Op BOREAL is not affiliated with or endorsed by Crosstalk Solutions.
 
@@ -28,6 +28,8 @@ Use GitHub issues for proposals and feedback. See CONTRIBUTING.md. Do not post s
 
 ## Licence
 Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE). Offline content packs keep their own licences, recorded in the catalog.
+
+The licence covers the code, not the Op BOREAL name or logos. If you share a modified version or a fork, give it a name and logo of your own. See [TRADEMARKS.md](TRADEMARKS.md) ([français](TRADEMARKS.fr.md)).
 
 Op BOREAL is not a substitute for 911 or official emergency services.
 

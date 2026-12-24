@@ -57,7 +57,14 @@ services:
       - REDIS_HOST=redis
       - REDIS_PORT=6379
       - DISABLE_COMPRESSION=false
-      - BOREAL_CATALOG_URL=${BOREAL_CATALOG_URL:-http://catalog/catalog}
+      # Catalog (2026-12-22): the published copy on content.opboreal.ca, so curated
+      # content updates arrive without a git pull. When it can't be fetched or
+      # fails its checks, the copy that ships with this install (catalog container).
+      - BOREAL_CATALOG_URL=${BOREAL_CATALOG_URL:-https://content.opboreal.ca/catalog}
+      - BOREAL_CATALOG_FALLBACK_URL=${BOREAL_CATALOG_FALLBACK_URL:-http://catalog/catalog}
+      # Default sites catalog packs may download from; the owner can change the
+      # list in Settings > Advanced.
+      - BOREAL_ALLOWED_DOWNLOAD_SITES=${BOREAL_ALLOWED_DOWNLOAD_SITES:-download.kiwix.org,content.opboreal.ca}
       # ADR 0006: node default language; an older BOREAL_CATALOG_LOCALE in .env still counts
       - BOREAL_DEFAULT_LOCALE=${BOREAL_DEFAULT_LOCALE:-${BOREAL_CATALOG_LOCALE:-en}}
       - BOREAL_SHOW_UNBUILT=${BOREAL_SHOW_UNBUILT:-false}

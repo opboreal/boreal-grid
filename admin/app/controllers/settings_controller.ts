@@ -13,6 +13,7 @@ import { parseMinRelevance } from '../utils/misc.js'
 import { isRelevanceCheckEnabled } from '../utils/relevance_judge.js'
 import { parseResponseStyle } from '../utils/sampler.js'
 import { tr } from '../boreal/i18n.js' // Op BOREAL (ADR 0006): translated messages
+import { allowedSitesForSettings } from '../boreal/download_sites.js' // Op BOREAL: allowed download sites
 import { RAG_MIN_FINAL_SCORE } from '../../constants/ollama.js'
 
 @inject()
@@ -181,6 +182,7 @@ export default class SettingsController {
         internetStatusTestUrl: internetStatusTestUrl ?? '',
         internetStatusTestUrlEnvOverride: envOverride,
         serviceLogsUrl: serviceLogsUrl ?? '',
+        allowedSites: await allowedSitesForSettings(),
       },
     })
   }

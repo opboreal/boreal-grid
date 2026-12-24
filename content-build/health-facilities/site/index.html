@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canadian health facilities / Établissements de santé au Canada</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div class="top">
+    <h1 data-t="title">Find a hospital or clinic</h1>
+    <button type="button" id="lang" class="lang">Français</button>
+  </div>
+  <p class="note" data-t="emergency">In an emergency, call 911. Confirm a facility's services by phone when you can: this list is not updated live.</p>
+
+  <form id="search" class="search" onsubmit="return false">
+    <label for="q" data-t="label">Town, name or postal code</label>
+    <input id="q" type="search" autocomplete="off" autofocus>
+    <div class="filters">
+      <select id="kind" aria-label="Type">
+        <option value="" data-t="kindAll">All types</option>
+        <option value="hospital" data-t="kindHospital">Hospitals</option>
+        <option value="clinic" data-t="kindClinic">Clinics and outpatient care</option>
+        <option value="care-home" data-t="kindCare">Long-term and residential care</option>
+      </select>
+      <select id="prov" aria-label="Province"></select>
+    </div>
+  </form>
+
+  <p id="count" class="count" aria-live="polite"></p>
+  <ol id="results" class="results"></ol>
+
+  <noscript><p data-t="noscript">Search needs JavaScript. Browse by province below.</p></noscript>
+
+  <h2 data-t="browse">Browse by province or territory</h2>
+  <ul id="provlist" class="plain cols"></ul>
+
+  <footer>
+    <p id="datadate"></p>
+    <p data-t="attribution">Contains information licensed under the Open Government Licence – Canada. Source: Statistics Canada, The Open Database of Healthcare Facilities.</p>
+    <p data-t="madeby">Packaged by Op BOREAL.</p>
+  </footer>
+</main>
+<script src="data.js"></script>
+<script src="provinces.js"></script>
+<script src="search.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

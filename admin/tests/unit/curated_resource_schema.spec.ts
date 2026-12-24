@@ -102,3 +102,24 @@ test('previous_ids survives manifest validation', async () => {
     'previous_ids was stripped by the validator — renamed resources would re-download'
   )
 })
+
+// Op BOREAL (2026-12-22): the catalog checksum must survive validation, or no
+// download would ever be checked; a malformed one fails the whole file, which
+// then falls back to the copy that ships with the node (catalog_source.ts).
+test('sha256 survives manifest validation', async () => {
+  const sha = 'ab'.repeat(32)
+  const validated: any = await vine.validate({
+    schema: zimCategoriesSpecSchema,
+    data: specWithResource({ ...baseResource, sha256: sha }),
+  })
+  assert.equal(validated.categories[0].tiers[0].resources[0].sha256, sha)
+})
+
+test('a malformed sha256 fails validation', async () => {
+  await assert.rejects(
+    vine.validate({
+      schema: zimCategoriesSpecSchema,
+      data: specWithResource({ ...baseResource, sha256: 'not-a-checksum' }),
+    })
+  )
+})

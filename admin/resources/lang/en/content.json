@@ -364,5 +364,11 @@
     "unnamed": "Unnamed",
     "loading": "Loading...",
     "pleaseWait": "Please wait"
+  },
+  "origin": {
+    "canadian": "Canadian source",
+    "canadianOnly": "Canadian sources only",
+    "canadianHint": "Packs marked with a maple leaf come from Canadian publishers or Canadian open data.",
+    "noneCanadian": "No Canadian packs in this list yet."
   }
 }

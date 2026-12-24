@@ -14,6 +14,7 @@
       "name": "Quick Reference",
       "description": "Top 100,000 articles with minimal images.",
       "size_mb": 331,
+      "sha256": "2bcb45123f661b26ea6f1b1bf9d6b52caef6d2fb777507a0de3072b0c8df30ee",
       "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_top_mini_2026-06.zim",
       "version": "2026-06",
       "license": {
@@ -34,9 +35,10 @@
       "id": "top-nopic",
       "name": "Popular Articles",
       "description": "Top articles without images.",
-      "size_mb": 2239,
-      "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_top_nopic_2026-06.zim",
-      "version": "2026-06",
+      "size_mb": 3307,
+      "sha256": "e587d14ebbb7fbe3809e14ffc221ec19d33beb1b2df602117906ffc8f6ec9705",
+      "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_top_nopic_2026-12.zim",
+      "version": "2026-12",
       "license": {
         "id": "CC-BY-SA-4.0",
         "name": "Creative Commons Attribution-ShareAlike 4.0 (older edits CC BY-SA 3.0)",
@@ -56,6 +58,7 @@
       "name": "Complete Wikipedia (Compact)",
       "description": "Every article in condensed form.",
       "size_mb": 12531,
+      "sha256": "1d0f8178709481c831272d95f95dccc030e9193e38e732b86b1938ae2606226e",
       "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_all_mini_2026-06.zim",
       "version": "2026-06",
       "license": {
@@ -77,6 +80,7 @@
       "name": "Complete Wikipedia (No Images)",
       "description": "Every article without images. The size planned for a Base node.",
       "size_mb": 52690,
+      "sha256": "441a56d9e05b2d98f8ae9acb7986a513ed47904d73852c92dc6b7d50baa122e5",
       "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_all_nopic_2026-06.zim",
       "version": "2026-06",
       "license": {
@@ -98,6 +102,7 @@
       "name": "Complete Wikipedia (Full)",
       "description": "Every article with images and media.",
       "size_mb": 123980,
+      "sha256": "bf0853bf94ed8c53524e5ee67288bc4898819bc9d496af2b3f852b6588abdd27",
       "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_all_maxi_2026-02.zim",
       "version": "2026-02",
       "license": {

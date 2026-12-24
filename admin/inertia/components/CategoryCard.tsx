@@ -1,9 +1,11 @@
-// Modified by Op BOREAL (ADR 0006): strings moved to language files
+// Modified by Op BOREAL (ADR 0006): strings moved to language files; maple leaf on Canadian categories
 import { useTranslation } from 'react-i18next'
 import { formatBytes } from '~/lib/util'
 import DynamicIcon, { DynamicIconName } from './DynamicIcon'
 import type { CategoryWithStatus, SpecTier } from '../../types/collections'
 import classNames from 'classnames'
+import CanadianBadge from './CanadianBadge'
+import { isCanadianCategory } from '~/lib/origin'
 import { IconChevronRight, IconCircleCheck, IconLoader2 } from '@tabler/icons-react'
 
 export interface CategoryCardProps {
@@ -68,6 +70,7 @@ const CategoryCard: React.FC<CategoryCardProps> = ({ category, selectedTier, onC
           <div className="flex items-center">
             <DynamicIcon icon={category.icon as DynamicIconName} className="w-6 h-6 mr-2" />
             <h3 className="text-lg font-semibold">{category.name}</h3>
+            {isCanadianCategory(category) && <CanadianBadge onDark className="ml-2" />}
           </div>
           {badgeTier ? (
             <div className="flex items-center">

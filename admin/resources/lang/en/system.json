@@ -225,6 +225,16 @@
       "testUrlInvalid": "Test URL must be a valid URL (e.g. \"https://example.com\").",
       "logsUrlProtocol": "Service logs URL must use http or https.",
       "logsUrlInvalid": "Service logs URL must be a valid URL (e.g. \"https://logs.example.com\")."
+    },
+    "downloadSites": {
+      "heading": "Allowed download sites",
+      "text": "Packs from the Op BOREAL catalog download only from the sites listed here. If a link in the catalog points anywhere else, the download stops before it starts. This does not limit links you add yourself.",
+      "label": "Sites",
+      "help": "One per line. A site name such as download.kiwix.org allows secure (https) links to that site. A full address such as http://192.168.1.20:8080 allows a local copy on your network.",
+      "defaultNote": "This node uses the default list.",
+      "customNote": "This node uses its own list. Reset it to go back to the default list.",
+      "reset": "Reset to default",
+      "empty": "Enter at least one site, or reset to the default list."
     }
   },
   "legal": {
@@ -251,7 +261,8 @@
       "telemetry": "<b>Zero Telemetry:</b> Op BOREAL does not collect, transmit, or store any usage data, analytics, or telemetry.",
       "localFirst": "<b>Local-First:</b> All your data, downloaded content, AI conversations, and notes remain on your device.",
       "noAccounts": "<b>No Accounts Required:</b> Op BOREAL operates without user accounts or authentication by default.",
-      "networkOptional": "<b>Network Optional:</b> An internet connection is only required to download content or updates. All installed features work fully offline."
+      "networkOptional": "<b>Network Optional:</b> An internet connection is only required to download content or updates. All installed features work fully offline.",
+      "catalogLogs": "<b>Content list:</b> When online, the node fetches Op BOREAL’s content list from content.opboreal.ca. Like any website, that server records the node’s IP address and the time in its access logs. Nothing else about the node or its content is sent."
     },
     "content": {
       "heading": "Content Disclaimer",

@@ -17,6 +17,25 @@ import { EmbedFileJob } from './embed_file_job.js'
 import { basename, join, resolve, sep } from 'node:path'
 import { ZIM_STORAGE_PATH } from '../utils/fs.js'
 import { filenameBelongsToResource } from '../utils/resource_aliases.js'
+// Op BOREAL: allowed download sites and catalog checksums
+import {
+  ChecksumMismatchError,
+  DownloadSiteNotAllowedError,
+  hostOf,
+  isAllowedDownloadUrl,
+} from '../boreal/download_policy.js'
+import { getAllowedDownloadSites } from '../boreal/download_sites.js'
+import { tNode } from '../boreal/i18n.js'
+
+/** Op BOREAL: a translated reason for the downloads page, or the English one if translation fails. */
+async function reasonText(key: string, params: Record<string, unknown>, english: string): Promise<string> {
+  try {
+    const text = await tNode(`server:${key}`, params)
+    return text && text !== key && text !== `server:${key}` ? text : english
+  } catch {
+    return english
+  }
+}
 
 /** Maps live under `<cwd>/storage/maps/pmtiles`; no shared constant exists. */
 const MAP_STORAGE_PATH = '/storage/maps'
@@ -78,8 +97,18 @@ export class RunDownloadJob {
   }
 
   async handle(job: Job) {
-    const { url, filepath, timeout, allowedMimeTypes, forceNew, filetype, resourceMetadata, requestHeaders } =
-      job.data as RunDownloadJobParams
+    const {
+      url,
+      filepath,
+      timeout,
+      allowedMimeTypes,
+      forceNew,
+      filetype,
+      resourceMetadata,
+      requestHeaders,
+      sha256,
+      source,
+    } = job.data as RunDownloadJobParams
 
     // Register abort controller for this job
     const abortController = new AbortController()
@@ -115,6 +144,16 @@ export class RunDownloadJob {
     }, 2000)
 
     try {
+      // Op BOREAL: a link from the catalog must point at an allowed site. Checked
+      // here, not at dispatch, so retries and auto-updates are covered too.
+      if (source === 'catalog' && !isAllowedDownloadUrl(url, await getAllowedDownloadSites())) {
+        const host = hostOf(url)
+        throw new DownloadSiteNotAllowedError(
+          `${host} is not on this node's list of allowed download sites (Settings > Advanced), so the download was stopped.`,
+          host
+        )
+      }
+
       await doResumableDownload({
         url,
         filepath,
@@ -122,6 +161,7 @@ export class RunDownloadJob {
         allowedMimeTypes,
         forceNew,
         requestHeaders,
+        sha256,
         signal: abortController.signal,
         onProgress(progress) {
           const progressPercent = (progress.downloadedBytes / (progress.totalBytes || 1)) * 100
@@ -351,6 +391,19 @@ export class RunDownloadJob {
       // stuck download instead of the message above.
       if (error instanceof GatedContentAuthError) {
         throw new UnrecoverableError(error.message)
+      }
+      // Op BOREAL: neither a blocked site nor a checksum mismatch gets better by
+      // retrying ten times (a 100 GB pack would download ten times). Fail now; the
+      // owner can press Retry once the site list or the catalog is fixed.
+      if (error instanceof DownloadSiteNotAllowedError) {
+        throw new UnrecoverableError(
+          await reasonText('downloads.siteNotAllowed', { host: error.host }, error.message)
+        )
+      }
+      if (error instanceof ChecksumMismatchError) {
+        throw new UnrecoverableError(
+          await reasonText('downloads.checksumMismatch', { file: basename(filepath) }, error.message)
+        )
       }
       // Retrying won't free space; fail now with the reason shown on the downloads page
       if (error instanceof InsufficientDiskSpaceError || error?.code === 'ENOSPC') {

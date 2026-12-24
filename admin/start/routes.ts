@@ -21,6 +21,7 @@ import OpenApiController from '#controllers/openapi_controller'
 import RagController from '#controllers/rag_controller'
 import SettingsController from '#controllers/settings_controller'
 import BorealLanguageController from '#controllers/boreal_language_controller' // Op BOREAL (ADR 0006)
+import BorealPlacesController from '#controllers/boreal_places_controller' // Op BOREAL: Places layers
 import SupplyDepotController from '#controllers/supply_depot_controller'
 import SystemController from '#controllers/system_controller'
 import CollectionUpdatesController from '#controllers/collection_updates_controller'
@@ -259,6 +260,23 @@ router
       summary: 'Extract a map region',
       tags: ['maps'],
       request: mapExtractValidator,
+    })
+    // Op BOREAL: Places layers (hospitals, clinics, water and other useful places)
+    documented(router.get('/places', [BorealPlacesController, 'index']), {
+      summary: 'List installed and available Places layers',
+      tags: ['maps'],
+    })
+    documented(router.get('/places/:id', [BorealPlacesController, 'show']), {
+      summary: 'Get one installed Places layer as GeoJSON',
+      tags: ['maps'],
+    })
+    documented(router.post('/places/:id/install', [BorealPlacesController, 'install']), {
+      summary: 'Download a Places layer from the catalog',
+      tags: ['maps'],
+    })
+    documented(router.delete('/places/:id', [BorealPlacesController, 'destroy']), {
+      summary: 'Remove an installed Places layer',
+      tags: ['maps'],
     })
     documented(router.get('/markers', [MapsController, 'listMarkers']), {
       summary: 'List map markers',

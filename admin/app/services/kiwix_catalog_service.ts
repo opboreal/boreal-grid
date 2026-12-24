@@ -1,5 +1,6 @@
 import axios from 'axios'
-import { BOREAL_MAP_LISTING_URL } from '../boreal/config.js'
+import { BOREAL_MAP_LISTING_URL, BOREAL_MAP_LISTING_URL_SET } from '../boreal/config.js'
+import { fetchCatalogFile } from '../boreal/catalog_source.js'
 import { XMLParser } from 'fast-xml-parser'
 import { DateTime } from 'luxon'
 import logger from '@adonisjs/core/services/logger'
@@ -258,6 +259,16 @@ export class KiwixCatalogService {
   // ── Map internals ────────────────────────────────────────────────────────────
 
   private async fetchMapListing(): Promise<GithubContentEntry[]> {
+    // Op BOREAL: the listing is part of the catalog (maps/index.json), so it falls
+    // back to the copy that ships with the node like the other catalog files. A
+    // BOREAL_MAP_LISTING_URL set on its own is read as before, without fallback.
+    if (!BOREAL_MAP_LISTING_URL_SET) {
+      const { data } = await fetchCatalogFile<GithubContentEntry[]>('maps/index.json', (body) => {
+        if (!Array.isArray(body)) throw new Error('map listing is not a list')
+        return body as GithubContentEntry[]
+      })
+      return data
+    }
     const res = await axios.get(GITHUB_PMTILES_URL, {
       headers: { Accept: 'application/vnd.github+json' },
       timeout: CATALOG_TIMEOUT_MS,

@@ -1,0 +1,8 @@
+index,facility_name,source_facility_type,odhf_facility_type,provider,unit,street_no,street_name,postal_code,city,province,source_format_str_address,CSDname,CSDuid,PRuid,latitude,longitude
+1,Example General Hospital,hospital,Hospitals,Example Health,,100,Main Street,P0T 1A0,EXAMPLE FALLS,on,,Example Falls,3500001,35,48.75,-86.10
+2,Example Lake Nursing Station,nursing station,Ambulatory health care services,Example Health,,2,Shore Road,P0V 2B0,Example Lake,on,,Example Lake,3500002,35,51.20,-90.30
+3,Centre hospitalier d'Exemple,hôpital,Hospitals,Exemple Santé,,10,rue Principale,G0A 1A0,Saint-Exemple,qc,,Saint-Exemple,2400001,24,47.10,-71.20
+4,Exemple Résidence,CHSLD,Nursing and residential care facilities,Exemple Santé,,,,G0A 1A0,Saint-Exemple,qc,"5 chemin du Lac, Saint-Exemple",Saint-Exemple,2400001,24,47.11,-71.21
+5,Example Clinic No Location,clinic,Ambulatory health care services,Example Health,,7,King St,T0A 0A0,Exampleton,ab,,Exampleton,4800001,48,,
+6,Example General Hospital,hospital,Hospitals,Example Health,,100,Main Street,P0T 1A0,EXAMPLE FALLS,on,,Example Falls,3500001,35,48.75,-86.10
+7,Example Dental,dentist,Offices of dentists,Example,,1,A St,X0A 0A0,Iqaluit,nu,,Iqaluit,6204003,62,63.75,-68.52

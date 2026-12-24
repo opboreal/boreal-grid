@@ -125,3 +125,18 @@ test('absent auth leaves catalog precedence untouched', () => {
     'https://download.kiwix.org/zim/wikipedia/wikipedia_en_all_mini_2026-06.zim'
   )
 })
+
+// Op BOREAL (2026-12-22): a catalog entry with a checksum pins the install to
+// the catalog's own file, so the checksum always fits what is downloaded.
+test('a catalog checksum pins the install to the catalog file', () => {
+  const resolved = resolveZimDownload(
+    { ...manifestResource, sha256: 'a'.repeat(64) },
+    {
+      version: '2026-03',
+      download_url: 'https://download.kiwix.org/zim/wikipedia/wikipedia_en_all_mini_2026-03.zim',
+      size_bytes: 12_000_000_000,
+    }
+  )
+  assert.equal(resolved.url, manifestResource.url)
+  assert.equal(resolved.version, '2025-12')
+})

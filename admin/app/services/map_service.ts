@@ -191,6 +191,9 @@ export class MapService implements IMapService {
         forceNew: true,
         filetype: 'map',
         title: (resource as any).title || undefined,
+        // Op BOREAL: catalog link (allowed-sites check) and its checksum, if any
+        source: 'catalog',
+        sha256: resource.sha256,
         resourceMetadata: {
           resource_id: resource.id,
           version: resource.version,

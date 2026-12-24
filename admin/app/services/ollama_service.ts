@@ -20,7 +20,8 @@ import Fuse, { IFuseOptions } from 'fuse.js'
 import { BROADCAST_CHANNELS } from '../../constants/broadcast.js'
 import env from '#start/env'
 import { NOMAD_API_DEFAULT_BASE_URL } from '../../constants/misc.js'
-import { BOREAL_MODELS_URL } from '../boreal/config.js'
+import { BOREAL_MODELS_URL, BOREAL_MODELS_URL_SET } from '../boreal/config.js'
+import { fetchCatalogFile } from '../boreal/catalog_source.js'
 import KVStore from '#models/kv_store'
 import type { ModelCapabilities } from '../utils/model_capabilities.js'
 import {
@@ -1412,7 +1413,15 @@ export class OllamaService {
         ? new URL(NOMAD_MODELS_API_PATH, nomadApi || NOMAD_API_DEFAULT_BASE_URL).toString()
         : BOREAL_MODELS_URL
 
-      const response = await axios.get(fullUrl, { timeout: 10000 })
+      // Op BOREAL: the catalog's model list falls back to the copy that ships
+      // with the node (catalog_source.ts) unless BOREAL_MODELS_URL was set on its own.
+      const response =
+        nomadApi || BOREAL_MODELS_URL_SET
+          ? await axios.get(fullUrl, { timeout: 10000 })
+          : await fetchCatalogFile<any>('ai/models.json', (body: any) => {
+              if (!Array.isArray(body?.models)) throw new Error('model list has no models array')
+              return body
+            }).catch(() => ({ data: null }))
       if (!response.data || !Array.isArray(response.data.models)) {
         logger.warn(
           `[OllamaService] Invalid response format when fetching available models: ${JSON.stringify(response.data)}`

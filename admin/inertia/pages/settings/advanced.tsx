@@ -1,4 +1,5 @@
 // Modified by Op BOREAL: BOREAL name and logo (see inertia/lib/brand.ts); ADR 0006: strings moved to language files.
+// 2026-12-22: allowed download sites for catalog packs (app/boreal/download_policy.ts).
 import { Head } from '@inertiajs/react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -16,6 +17,7 @@ export default function AdvancedPage(props: {
     internetStatusTestUrl: string
     internetStatusTestUrlEnvOverride: boolean
     serviceLogsUrl: string
+    allowedSites: { current: string; defaults: string; custom: boolean }
   }
 }) {
   const { t } = useTranslation('system')
@@ -30,6 +32,46 @@ export default function AdvancedPage(props: {
 
   const [serviceLogsUrl, setServiceLogsUrl] = useState(props.advanced.serviceLogsUrl ?? '')
   const [serviceLogsUrlError, setServiceLogsUrlError] = useState<string | null>(null)
+
+  // Op BOREAL: allowed download sites, one per line.
+  const [allowedSites, setAllowedSites] = useState(props.advanced.allowedSites?.current ?? '')
+  const [allowedSitesCustom, setAllowedSitesCustom] = useState(
+    props.advanced.allowedSites?.custom ?? false
+  )
+  const [allowedSitesError, setAllowedSitesError] = useState<string | null>(null)
+  const defaultSites = props.advanced.allowedSites?.defaults ?? ''
+
+  const updateAllowedSitesMutation = useMutation({
+    mutationFn: async (value: string) => {
+      return await api.updateSetting('content.allowedDownloadSites', value)
+    },
+    onSuccess: (_data, value) => {
+      setAllowedSitesCustom(value !== '')
+      if (value === '') setAllowedSites(defaultSites)
+      addNotification({ message: t('common.settingUpdated'), type: 'success' })
+    },
+    onError: (error: any) => {
+      const msg =
+        error?.response?.data?.message || error?.message || t('common.settingUpdateFailed')
+      setAllowedSitesError(msg)
+    },
+  })
+
+  function handleSaveAllowedSites() {
+    const lines = allowedSites
+      .split(/[\s,]+/)
+      .map((l) => l.trim())
+      .filter(Boolean)
+    if (lines.length === 0) {
+      setAllowedSitesError(t('advanced.downloadSites.empty'))
+      return
+    }
+    setAllowedSitesError(null)
+    // Saving the default list unchanged keeps the node on the default, so a later
+    // change to the default reaches it.
+    const value = lines.join('\n') === defaultSites ? '' : lines.join('\n')
+    updateAllowedSitesMutation.mutate(value)
+  }
 
   // Mirror the backend validation (admin/app/validators/settings.ts) for instant
   // feedback. The backend remains the source of truth and returns 422 on failure.
@@ -214,6 +256,61 @@ export default function AdvancedPage(props: {
               >
                 {t('common.save')}
               </StyledButton>
+            </div>
+          </div>
+
+          <StyledSectionHeader title={t('advanced.downloadSites.heading')} className="mt-8 mb-4" />
+          <div className="bg-surface-primary rounded-lg border-2 border-border-subtle p-6">
+            <p className="text-sm text-text-secondary mb-4">{t('advanced.downloadSites.text')}</p>
+            <label
+              htmlFor="allowedDownloadSites"
+              className="block text-base/6 font-medium text-text-primary"
+            >
+              {t('advanced.downloadSites.label')}
+            </label>
+            <p className="mt-1 text-sm text-text-muted">{t('advanced.downloadSites.help')}</p>
+            <textarea
+              id="allowedDownloadSites"
+              name="allowedDownloadSites"
+              rows={4}
+              spellCheck={false}
+              value={allowedSites}
+              onChange={(e) => {
+                setAllowedSites(e.target.value)
+                setAllowedSitesError(null)
+              }}
+              className={
+                'mt-1.5 block w-full rounded-md bg-surface-primary px-3 py-2 font-mono text-sm text-text-primary border border-border-default focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-primary' +
+                (allowedSitesError ? ' !border-red-500 !bg-red-100' : '')
+              }
+            />
+            {allowedSitesError && <p className="text-sm text-red-600 mt-1">{allowedSitesError}</p>}
+            <p className="text-sm text-text-muted mt-2">
+              {allowedSitesCustom
+                ? t('advanced.downloadSites.customNote')
+                : t('advanced.downloadSites.defaultNote')}
+            </p>
+            <div className="flex gap-3 mt-4">
+              <StyledButton
+                variant="primary"
+                onClick={handleSaveAllowedSites}
+                loading={updateAllowedSitesMutation.isPending}
+                disabled={updateAllowedSitesMutation.isPending}
+              >
+                {t('common.save')}
+              </StyledButton>
+              {allowedSitesCustom && (
+                <StyledButton
+                  variant="secondary"
+                  onClick={() => {
+                    setAllowedSitesError(null)
+                    updateAllowedSitesMutation.mutate('')
+                  }}
+                  disabled={updateAllowedSitesMutation.isPending}
+                >
+                  {t('advanced.downloadSites.reset')}
+                </StyledButton>
+              )}
             </div>
           </div>
         </main>

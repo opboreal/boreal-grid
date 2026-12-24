@@ -40,11 +40,36 @@ The inventory said four addresses need changing. At `f0786a0` it is six, all in 
 5. `app/services/zim_service.ts`, `WIKIPEDIA_OPTIONS_URL`
 6. `app/services/kiwix_catalog_service.ts`, `GITHUB_PMTILES_URL` (where map updates are checked; it lists NOMAD's US map repository)
 
-A node reads these files from its own copy (the bench `catalog` service serves `../catalog`). For nodes that read them over the internet, the plan (2026-12-14) is a public read-only storage bucket behind `content.opboreal.ca`.
+Since 2026-12-22 a node reads these files from the published copy at `https://content.opboreal.ca/catalog` (`BOREAL_CATALOG_URL`), so curated content changes reach nodes without a `git pull`. When that copy can't be fetched or fails its checks, the node uses the copy that ships with its install (`BOREAL_CATALOG_FALLBACK_URL`; the bench `catalog` service serves `../catalog`), and failing both it keeps its last good copy. See "Publishing catalog changes" below.
+
+## Publishing catalog changes
+
+The published catalog is whatever content.opboreal.ca serves (`services/content-site/`, deployed from boreal-grid). A change there reaches every online node the next time its dashboard reads the catalog (Content Explorer, Easy Setup, the content update check), including nodes with automatic content updates switched on.
+
+- Publish only packs you have downloaded and opened yourself. Treat Redeploy of the content host as the release step for the catalog.
+- Keep changes to adding things. If the file format ever has to change in a way older dashboards can't read, publish it under a new address (`/catalog/v2/`) and point new dashboards there, so nodes that haven't updated keep working.
+- A file that is not valid JSON or fails the dashboard's checks is ignored and the node uses its shipped copy, so a broken file doesn't stop nodes. A valid file with a wrong link or size still goes everywhere; the two checks below limit what a wrong link can do.
+
+## Download safety checks
+
+**Allowed download sites.** A pack from the catalog downloads only from a site on the node's list: `download.kiwix.org` and `content.opboreal.ca` by default (`BOREAL_ALLOWED_DOWNLOAD_SITES`), changeable by the owner in Settings > Advanced. A host name allows https links to that host only; a full origin such as `http://192.168.1.20:8080` allows a local mirror. The check is on the catalog's link; Kiwix then redirects to its mirrors. Links the owner types in themselves are not limited. Add any new host to the default list before a catalog entry uses it, or nodes will refuse the download.
+
+**Checksums.** Any pack or Wikipedia option may carry `sha256` (64 hex digits), the SHA-256 of the file at its `url`. The dashboard hashes the finished download before it replaces anything and deletes a file that doesn't match. A pack with a checksum always installs that exact file, not a newer Kiwix build, so the checksum always fits (content updates still offer newer builds, without a catalog checksum). A malformed `sha256` fails the whole file, which then falls back to the shipped copy.
+
+Kiwix publishes a checksum next to each file (`<url>.sha256`). To fill them in, on a machine that can reach download.kiwix.org:
+
+```sh
+node catalog/tools/fill-sha256.mjs --check   # what would change
+node catalog/tools/fill-sha256.mjs           # write them into en/ and fr/
+```
+
+Add `--latest` to also fix dead links: when a pack's file is gone from Kiwix, the tool takes the newest file with the same name from Kiwix's folder and updates the entry's `url`, `version`, `size_mb` and `sha256` together. Packs whose file still exists stay on their version. When no file with that name exists, it lists similar names so the entry can be fixed by hand.
+
+Without Node.js, with Docker: `docker run --rm -v "$PWD/catalog:/catalog" node:22-alpine node /catalog/tools/fill-sha256.mjs`. It writes the same value into every entry with that url, in both languages, and reports files it couldn't find (usually a `verify` entry whose name is wrong). Re-run it, or bump the entry, whenever a pack's `url` changes.
 
 ## How the packs behave on install
 
-- **Kiwix packs:** at install, NOMAD asks Kiwix's catalogue for the newest file with the same `id` and uses it if it is newer than the catalog's `version`. That is why the unchecked French entries carry an old `version` (`2025-01`): Kiwix should hand back the current file. If that lookup fails, the install falls back to the address in the catalog, which may not exist. Confirm each French file before a pilot. Since 2026-12-22 the French entries use the file names and sizes in Silo72's directory (see "Added from Silo72's directory" below), which are newer but still not confirmed on Kiwix's own server.
+- **Kiwix packs:** at install, NOMAD asks Kiwix's catalogue for the newest file with the same `id` and uses it if it is newer than the catalog's `version` (unless the entry has a `sha256`, which pins it to the catalog's file). That is why the unchecked French entries carry an old `version` (`2025-01`): Kiwix should hand back the current file. If that lookup fails, the install falls back to the address in the catalog, which may not exist. Confirm each French file before a pilot. Since 2026-12-22 the French entries use the file names and sizes in Silo72's directory (see "Added from Silo72's directory" below), which are newer but still not confirmed on Kiwix's own server.
 - **Wikipedia:** NOMAD downloads the chosen option's address directly, with no catalogue lookup. So the French options in `fr/wikipedia.json` will fail until their file names and sizes are confirmed. NOMAD also only lets a node pick one Wikipedia, and its clean-up code assumes `wikipedia_en_` file names. For now the other language's Wikipedia sits in `kiwix-categories.json` as its own category. The dashboard work should decide whether to allow two choices instead.
 - **Maps:** none of the 14 Canadian packs exist yet. Their addresses use `https://content.opboreal.ca/maps/`, the planned content host (decided 2026-12-14: a public read-only bucket behind that name, so a CDN can be added later by changing DNS only). That name doesn't resolve yet. Don't point a live node's maps setting here until the packs are built and hosted.
 
@@ -73,6 +98,25 @@ Six regions, 14 packs: Atlantic Canada (NL, NS, NB, PE), Quebec, Ontario (Southe
 Each pack is meant to combine OpenStreetMap (as a Protomaps basemap extract, as NOMAD does), NRCan CanVec contours and water, and Canadian Geographical Names for search. Credit line: "© OpenStreetMap contributors (ODbL). Contains information licensed under the Open Government Licence – Canada."
 
 NOMAD can already cut a whole-country map, Canada included, from Protomaps' daily world build on the device (`map_service.ts`, `extractRegion`). That gives OpenStreetMap only, with no CanVec contours, and no province-sized packs.
+
+## Canadian packs and the maple leaf (2026-12-23)
+
+Any entry can say where its content comes from with `boreal.origin` (ISO country code). `"CA"` makes the dashboard show a small maple leaf beside the pack, on its category card and on its map collection, and Content Explorer has a "Canadian sources only" switch. A category or map collection can also carry `origin: "CA"` itself. Mark a pack Canadian when a Canadian publisher or Canadian open data made it, not when it is merely useful in Canada (Wikipedia is not marked).
+
+Marked now: the new `canada` category (first in the list), all 14 map packs, and every Places layer. All of them are `to-build`, so until the first ones are built and set to `ready`, a node shows no leaf at all.
+
+### Canada: emergencies and health (`canada` category)
+
+| Pack | Licence | Bundle | Built by |
+|---|---|---|---|
+| Canadian health facilities (`boreal_ca_health-facilities`) | OGL – Canada | kit | `content-build/health-facilities` |
+| Canada.ca: Get prepared (`boreal_ca_canada-ca-preparedness`) | canada.ca terms, non-commercial | download-only | `content-build/canada-ca` |
+
+Both point at `https://content.opboreal.ca/zim/`, which isn't served yet: the files go to the same storage planned for `/maps/`. The health data are from 2019-2020 (ODHF v1.1, the newest Statistics Canada has published).
+
+## Places layers (`places.json`, 2026-12-23)
+
+`places.json` (one file, titles in both languages) lists map pin layers for the dashboard's Places panel: `places-ca-health` (all of Canada, from ODHF) and one OpenStreetMap layer per province or territory (`places-ca-<code>-osm`). A node downloads a layer from an allowed site, checks `sha256` when given, checks the file is points with known kinds, and keeps it in `storage/maps/places/`. Format and kinds: `admin/app/boreal/places.ts`; builders in `content-build/`. Layers are `to-build` until uploaded to `https://content.opboreal.ca/places/`.
 
 ## Added from Silo72's directory (2026-12-22)
 

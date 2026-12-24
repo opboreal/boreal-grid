@@ -16,11 +16,10 @@
  * - A language with no catalog folder (BOREAL_CATALOG_LOCALES, default "en,fr")
  *   uses English.
  */
-import axios from 'axios'
 import logger from '@adonisjs/core/services/logger'
 import { DateTime } from 'luxon'
 import CollectionManifest from '#models/collection_manifest'
-import { BOREAL_CATALOG_URL } from './config.js'
+import { fetchCatalogFile } from './catalog_source.js'
 import { nodeDefaultLocale } from './i18n.js'
 import { overlayCategories, overlayCollections } from './catalog_overlay.js'
 import type {
@@ -50,13 +49,18 @@ export function catalogLocale(code: string): string {
   return CATALOG_LOCALES.includes(base) ? base : 'en'
 }
 
-function fileUrl(file: CatalogFile, locale: string): string {
-  return `${BOREAL_CATALOG_URL}/${catalogLocale(locale)}/${file}.json`
+/** Path of a catalog file, relative to the catalog base (app/boreal/catalog_source.ts). */
+function filePath(file: CatalogFile, locale: string): string {
+  return `${catalogLocale(locale)}/${file}.json`
 }
 
-/** Address of the catalog file the node offers packs from (node default language). */
-export async function baseCatalogUrl(file: CatalogFile): Promise<string> {
-  return fileUrl(file, await nodeDefaultLocale())
+/**
+ * Path of the catalog file the node offers packs from (node default language),
+ * relative to the catalog base. Fetch it with fetchCatalogFile, which falls back
+ * to the copy that ships with the node.
+ */
+export async function baseCatalogPath(file: CatalogFile): Promise<string> {
+  return filePath(file, await nodeDefaultLocale())
 }
 
 const memory = new Map<string, { spec: any; at: number }>()
@@ -70,9 +74,11 @@ function cacheKey(type: OverlayType, locale: string) {
 export async function refreshOverlay(type: OverlayType, locale: string): Promise<boolean> {
   const key = cacheKey(type, locale)
   try {
-    const { data } = await axios.get(fileUrl(FILE_FOR[type], locale), { timeout: 15000 })
-    const list = type === 'zim_categories' ? data?.categories : data?.collections
-    if (!Array.isArray(list)) throw new Error('unexpected catalog shape')
+    const { data } = await fetchCatalogFile<any>(filePath(FILE_FOR[type], locale), (body: any) => {
+      const list = type === 'zim_categories' ? body?.categories : body?.collections
+      if (!Array.isArray(list)) throw new Error('unexpected catalog shape')
+      return body
+    })
     const row = await CollectionManifest.find(key as any)
     if (row) {
       row.spec_version = String(data.spec_version ?? '')

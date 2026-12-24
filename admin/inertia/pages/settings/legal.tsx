@@ -90,6 +90,8 @@ export default function LegalPage() {
               <li><Trans t={t} i18nKey="legal.privacy.localFirst" components={{ b: <strong /> }} /></li>
               <li><Trans t={t} i18nKey="legal.privacy.noAccounts" components={{ b: <strong /> }} /></li>
               <li><Trans t={t} i18nKey="legal.privacy.networkOptional" components={{ b: <strong /> }} /></li>
+              {/* Op BOREAL 2026-12-22: the hosted catalog's access logs */}
+              <li><Trans t={t} i18nKey="legal.privacy.catalogLogs" components={{ b: <strong /> }} /></li>
             </ul>
           </section>
 

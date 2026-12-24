@@ -46,6 +46,7 @@ import {
   IconShieldCheck,
   IconShieldLock,
   IconStethoscope,
+  IconFirstAidKit, // Op BOREAL: Canada category
   IconSun,
   IconTool,
   IconTrash,
@@ -125,6 +126,7 @@ export const icons = {
   IconShieldCheck,
   IconShieldLock,
   IconStethoscope,
+  IconFirstAidKit, // Op BOREAL: Canada category
   IconSun,
   IconTool,
   IconTrash,

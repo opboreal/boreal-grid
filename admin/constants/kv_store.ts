@@ -32,6 +32,7 @@ export const SETTINGS_KEYS: KVStoreKey[] = [
     'contentAutoUpdate.windowEnd',
     'contentAutoUpdate.cooloffHours',
     'contentAutoUpdate.maxBytesPerWindow',
+    'content.allowedDownloadSites',
     'benchmark.rerunBannerDismissed',
     'apps.homebox.apiKeyPepper'
 ];

@@ -389,5 +389,11 @@
     "unnamed": "Sans nom",
     "loading": "Chargement…",
     "pleaseWait": "Veuillez patienter"
+  },
+  "origin": {
+    "canadian": "Source canadienne",
+    "canadianOnly": "Sources canadiennes seulement",
+    "canadianHint": "Les ensembles marqués d'une feuille d'érable viennent d'éditeurs canadiens ou de données ouvertes canadiennes.",
+    "noneCanadian": "Aucun ensemble canadien dans cette liste pour l'instant."
   }
 }

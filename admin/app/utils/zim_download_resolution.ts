@@ -48,6 +48,17 @@ export function resolveZimDownload(
     }
   }
 
+  // Op BOREAL: a catalog entry with a checksum pins the install to that exact,
+  // checked file. Jumping to a newer Kiwix build would download a file nobody
+  // has checked against the catalog. Content updates still offer newer builds.
+  if (resource.sha256) {
+    return {
+      url: resource.url,
+      version: resource.version,
+      sizeBytes: manifestSizeBytes,
+    }
+  }
+
   if (!latest || compareZimVersions(latest.version, resource.version) < 0) {
     return {
       url: resource.url,

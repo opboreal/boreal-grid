@@ -26,7 +26,8 @@
             "status": "to-build",
             "licence_checked": "verified 2026-12-14",
             "bundle": "kit",
-            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search."
+            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search.",
+            "origin": "CA"
           }
         },
         {
@@ -47,7 +48,8 @@
             "status": "to-build",
             "licence_checked": "verified 2026-12-14",
             "bundle": "kit",
-            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search."
+            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search.",
+            "origin": "CA"
           }
         },
         {
@@ -68,7 +70,8 @@
             "status": "to-build",
             "licence_checked": "verified 2026-12-14",
             "bundle": "kit",
-            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search."
+            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search.",
+            "origin": "CA"
           }
         },
         {
@@ -89,10 +92,12 @@
             "status": "to-build",
             "licence_checked": "verified 2026-12-14",
             "bundle": "kit",
-            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search."
+            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search.",
+            "origin": "CA"
           }
         }
-      ]
+      ],
+      "origin": "CA"
     },
     {
       "name": "Quebec",
@@ -119,10 +124,12 @@
             "status": "to-build",
             "licence_checked": "verified 2026-12-14",
             "bundle": "kit",
-            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search."
+            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search.",
+            "origin": "CA"
           }
         }
-      ]
+      ],
+      "origin": "CA"
     },
     {
       "name": "Ontario",
@@ -149,7 +156,8 @@
             "status": "to-build",
             "licence_checked": "verified 2026-12-14",
             "bundle": "kit",
-            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search. Northern Ontario follows the province's official list of Northern Ontario districts; Southern Ontario is the rest of the province."
+            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search. Northern Ontario follows the province's official list of Northern Ontario districts; Southern Ontario is the rest of the province.",
+            "origin": "CA"
           }
         },
         {
@@ -170,10 +178,12 @@
             "status": "to-build",
             "licence_checked": "verified 2026-12-14",
             "bundle": "kit",
-            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search. Northern Ontario follows the province's official list of Northern Ontario districts; Southern Ontario is the rest of the province."
+            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search. Northern Ontario follows the province's official list of Northern Ontario districts; Southern Ontario is the rest of the province.",
+            "origin": "CA"
           }
         }
-      ]
+      ],
+      "origin": "CA"
     },
     {
       "name": "Prairies",
@@ -200,7 +210,8 @@
             "status": "to-build",
             "licence_checked": "verified 2026-12-14",
             "bundle": "kit",
-            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search."
+            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search.",
+            "origin": "CA"
           }
         },
         {
@@ -221,7 +232,8 @@
             "status": "to-build",
             "licence_checked": "verified 2026-12-14",
             "bundle": "kit",
-            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search."
+            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search.",
+            "origin": "CA"
           }
         },
         {
@@ -242,10 +254,12 @@
             "status": "to-build",
             "licence_checked": "verified 2026-12-14",
             "bundle": "kit",
-            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search."
+            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search.",
+            "origin": "CA"
           }
         }
-      ]
+      ],
+      "origin": "CA"
     },
     {
       "name": "British Columbia",
@@ -272,10 +286,12 @@
             "status": "to-build",
             "licence_checked": "verified 2026-12-14",
             "bundle": "kit",
-            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search."
+            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search.",
+            "origin": "CA"
           }
         }
-      ]
+      ],
+      "origin": "CA"
     },
     {
       "name": "The North",
@@ -302,7 +318,8 @@
             "status": "to-build",
             "licence_checked": "verified 2026-12-14",
             "bundle": "kit",
-            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search."
+            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search.",
+            "origin": "CA"
           }
         },
         {
@@ -323,7 +340,8 @@
             "status": "to-build",
             "licence_checked": "verified 2026-12-14",
             "bundle": "kit",
-            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search."
+            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search.",
+            "origin": "CA"
           }
         },
         {
@@ -344,10 +362,12 @@
             "status": "to-build",
             "licence_checked": "verified 2026-12-14",
             "bundle": "kit",
-            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search."
+            "notes": "To build: no file exists yet, and the download address is a placeholder until hosting is decided. Build from OpenStreetMap (Protomaps basemap) plus NRCan CanVec contours and water, with Canadian Geographical Names for search.",
+            "origin": "CA"
           }
         }
-      ]
+      ],
+      "origin": "CA"
     }
   ]
 }

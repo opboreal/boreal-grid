@@ -189,5 +189,40 @@
     "delete": "Delete",
     "cancel": "Cancel",
     "download": "Download"
+  },
+  "places": {
+    "title": "Places",
+    "close": "Close",
+    "nearestHospital": "Nearest hospital",
+    "nearestHint": "Finds the hospitals closest to the centre of the map",
+    "nearestTitle": "Closest hospitals to the map centre",
+    "noneNear": "No hospitals in the installed places.",
+    "straightLine": "{{km}} km in a straight line from the map centre",
+    "straightLineNote": "Straight-line distance, not driving distance.",
+    "confirm": "In an emergency call 911. Confirm services by phone when you can.",
+    "dataDate": "data from {{date}}",
+    "searchPlaceholder": "Find a place by name, town or postal code",
+    "show": "Show on the map",
+    "layers": "Places layers",
+    "noneInstalled": "No places downloaded yet.",
+    "remove": "Remove",
+    "download": "Download",
+    "downloading": "Downloading…",
+    "catalogOffline": "Connect to the internet once to see the places you can download.",
+    "emergency": "emergency department",
+    "kinds": {
+      "hospital": "Hospital",
+      "clinic": "Clinic",
+      "pharmacy": "Pharmacy",
+      "care-home": "Care home",
+      "aed": "Defibrillator (AED)",
+      "fire": "Fire hall",
+      "police": "Police",
+      "shelter": "Shelter or meeting point",
+      "community": "Community centre",
+      "water": "Drinking water",
+      "fuel": "Fuel",
+      "phone": "Emergency phone"
+    }
   }
 }

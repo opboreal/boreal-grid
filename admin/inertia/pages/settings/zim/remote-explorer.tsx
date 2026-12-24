@@ -1,4 +1,4 @@
-// Modified by Op BOREAL: BOREAL name and logo (see inertia/lib/brand.ts); strings moved to language files (ADR 0006).
+// Modified by Op BOREAL: BOREAL name and logo (see inertia/lib/brand.ts); strings moved to language files (ADR 0006); Canadian sources filter.
 import {
   keepPreviousData,
   useInfiniteQuery,
@@ -35,6 +35,8 @@ import {
 } from '@tabler/icons-react'
 import useDebounce from '~/hooks/useDebounce'
 import CategoryCard from '~/components/CategoryCard'
+import { MapleLeaf } from '~/components/CanadianBadge'
+import { isCanadianCategory } from '~/lib/origin'
 import CreatorPacksSection from '~/components/CreatorPacksSection'
 import TierSelectionModal from '~/components/TierSelectionModal'
 import WikipediaSelector from '~/components/WikipediaSelector'
@@ -73,6 +75,7 @@ export default function ZimRemoteExplorer() {
 
   // Category/tier selection state
   const [tierModalOpen, setTierModalOpen] = useState(false)
+  const [canadianOnly, setCanadianOnly] = useState(false)
   const [activeCategory, setActiveCategory] = useState<CategoryWithStatus | null>(null)
 
   // Wikipedia selection state
@@ -574,19 +577,36 @@ export default function ZimRemoteExplorer() {
               <h3 className="text-xl font-semibold text-text-primary">{t('explorer.additionalTitle')}</h3>
               <p className="text-sm text-text-muted">{t('explorer.additionalSubtitle')}</p>
             </div>
+            <label
+              className="ml-auto flex items-center gap-2 text-sm text-text-primary cursor-pointer select-none"
+              title={t('origin.canadianHint')}
+            >
+              <input
+                type="checkbox"
+                checked={canadianOnly}
+                onChange={(e) => setCanadianOnly(e.target.checked)}
+              />
+              <MapleLeaf className="w-4 h-4" />
+              {t('origin.canadianOnly')}
+            </label>
           </div>
           {categories && categories.length > 0 ? (
             <>
               <div className="mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {categories.map((category) => (
-                  <CategoryCard
-                    key={category.slug}
-                    category={category}
-                    selectedTier={null}
-                    onClick={handleCategoryClick}
-                  />
-                ))}
+                {categories
+                  .filter((category) => !canadianOnly || isCanadianCategory(category))
+                  .map((category) => (
+                    <CategoryCard
+                      key={category.slug}
+                      category={category}
+                      selectedTier={null}
+                      onClick={handleCategoryClick}
+                    />
+                  ))}
               </div>
+              {canadianOnly && !categories.some(isCanadianCategory) && (
+                <p className="mt-2 text-sm text-text-muted">{t('origin.noneCanadian')}</p>
+              )}
 
               {/* Tier Selection Modal */}
               <TierSelectionModal

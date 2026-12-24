@@ -17,6 +17,34 @@ import {
   isMatchingResume,
 } from './download_integrity.js'
 import { statfs } from 'fs/promises'
+// Op BOREAL: catalog checksums (app/boreal/download_policy.ts)
+import { ChecksumMismatchError, normaliseSha256, sha256OfFile } from '../boreal/download_policy.js'
+
+/**
+ * Op BOREAL: compare a file with the catalog's SHA-256. Resolves true when it
+ * matches or no checksum is expected; deletes the file and resolves false when
+ * it doesn't.
+ */
+async function checksumMatches(file: string, expected: string | undefined): Promise<boolean> {
+  if (!expected) return true
+  const actual = await sha256OfFile(file)
+  if (actual === expected) {
+    logger.info(`[Download] Checksum matches for ${path.basename(file)}`)
+    return true
+  }
+  logger.warn(
+    `[Download] Checksum mismatch for ${path.basename(file)}: expected ${expected}, got ${actual}. File deleted.`
+  )
+  await deleteFileIfExists(file)
+  return false
+}
+
+function checksumError(file: string): ChecksumMismatchError {
+  return new ChecksumMismatchError(
+    `${path.basename(file)} did not match the checksum in the Op BOREAL catalog, so it was deleted. ` +
+      'The file on the download site may have changed or been damaged on the way.'
+  )
+}
 
 async function getFreeBytesAt(dir: string): Promise<number | null> {
   try {
@@ -76,7 +104,9 @@ export async function doResumableDownload({
   forceNew = false,
   allowedMimeTypes,
   requestHeaders,
+  sha256,
 }: DoResumableDownloadParams): Promise<string> {
+  const expectedSha256 = normaliseSha256(sha256)
   const dirname = path.dirname(filepath)
   await ensureDirectoryExists(dirname)
 
@@ -143,11 +173,14 @@ export async function doResumableDownload({
   // If final file already exists at correct size, return early (idempotent)
   const finalFileStats = await getFileStatsIfExists(filepath)
   if (finalFileStats && Number(finalFileStats.size) === totalBytes && totalBytes > 0 && !forceNew) {
-    return filepath
+    // Op BOREAL: a file already in place counts only if it matches the catalog's
+    // checksum; otherwise it was deleted and is downloaded again below.
+    if (await checksumMatches(filepath, expectedSha256)) return filepath
   }
 
   // If .tmp file is already at correct size (complete but never renamed), just rename it
   if (startByte === totalBytes && totalBytes > 0 && !forceNew) {
+    if (!(await checksumMatches(tempPath, expectedSha256))) throw checksumError(filepath)
     await rename(tempPath, filepath)
     if (onComplete) {
       await onComplete(url, filepath)
@@ -314,6 +347,16 @@ export async function doResumableDownload({
             `Download incomplete: received ${downloadedBytes} of ${totalBytes} bytes (${completeness})`
           )
         )
+        return
+      }
+      // Op BOREAL: hash before the file goes anywhere Kiwix or the map server can see it.
+      try {
+        if (!(await checksumMatches(tempPath, expectedSha256))) {
+          reject(checksumError(filepath))
+          return
+        }
+      } catch (hashError) {
+        reject(hashError)
         return
       }
       try {

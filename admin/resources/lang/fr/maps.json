@@ -189,5 +189,40 @@
     "delete": "Supprimer",
     "cancel": "Annuler",
     "download": "Télécharger"
+  },
+  "places": {
+    "title": "Lieux",
+    "close": "Fermer",
+    "nearestHospital": "Hôpital le plus proche",
+    "nearestHint": "Trouve les hôpitaux les plus proches du centre de la carte",
+    "nearestTitle": "Hôpitaux les plus proches du centre de la carte",
+    "noneNear": "Aucun hôpital dans les lieux installés.",
+    "straightLine": "{{km}} km à vol d’oiseau du centre de la carte",
+    "straightLineNote": "Distance à vol d’oiseau, pas la distance par la route.",
+    "confirm": "En cas d’urgence, composez le 911. Confirmez les services par téléphone si possible.",
+    "dataDate": "données de {{date}}",
+    "searchPlaceholder": "Trouver un lieu par nom, localité ou code postal",
+    "show": "Afficher sur la carte",
+    "layers": "Couches de lieux",
+    "noneInstalled": "Aucun lieu téléchargé pour l’instant.",
+    "remove": "Supprimer",
+    "download": "Télécharger",
+    "downloading": "Téléchargement…",
+    "catalogOffline": "Connectez-vous à Internet une fois pour voir les lieux à télécharger.",
+    "emergency": "service d’urgence",
+    "kinds": {
+      "hospital": "Hôpital",
+      "clinic": "Clinique",
+      "pharmacy": "Pharmacie",
+      "care-home": "Soins de longue durée",
+      "aed": "Défibrillateur (DEA)",
+      "fire": "Caserne de pompiers",
+      "police": "Police",
+      "shelter": "Refuge ou point de rassemblement",
+      "community": "Centre communautaire",
+      "water": "Eau potable",
+      "fuel": "Carburant",
+      "phone": "Téléphone d’urgence"
+    }
   }
 }

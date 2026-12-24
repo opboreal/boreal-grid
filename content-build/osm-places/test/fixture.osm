@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="boreal-fixture">
+  <node id="1" lat="48.750" lon="-86.100" version="1"><tag k="amenity" v="hospital"/><tag k="name" v="Example General Hospital"/><tag k="emergency" v="yes"/><tag k="addr:housenumber" v="100"/><tag k="addr:street" v="Main Street"/><tag k="addr:city" v="Example Falls"/></node>
+  <node id="2" lat="48.751" lon="-86.101" version="1"><tag k="amenity" v="pharmacy"/><tag k="name" v="Example Pharmacy"/></node>
+  <node id="3" lat="48.752" lon="-86.102" version="1"><tag k="amenity" v="drinking_water"/></node>
+  <node id="4" lat="48.753" lon="-86.103" version="1"><tag k="amenity" v="cafe"/><tag k="name" v="Not wanted"/></node>
+  <node id="5" lat="48.754" lon="-86.104" version="1"><tag k="emergency" v="defibrillator"/></node>
+  <node id="6" lat="48.755" lon="-86.105" version="1"><tag k="amenity" v="clinic"/></node>
+  <node id="10" lat="48.760" lon="-86.110" version="1"/>
+  <node id="11" lat="48.760" lon="-86.112" version="1"/>
+  <node id="12" lat="48.762" lon="-86.112" version="1"/>
+  <node id="13" lat="48.762" lon="-86.110" version="1"/>
+  <way id="20" version="1"><nd ref="10"/><nd ref="11"/><nd ref="12"/><nd ref="13"/><nd ref="10"/><tag k="amenity" v="fire_station"/><tag k="name" v="Example Fire Hall"/></way>
+</osm>
