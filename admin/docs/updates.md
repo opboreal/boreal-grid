@@ -1,6 +1,6 @@
-# Keeping NOMAD Updated
+# Keeping Op BOREAL Updated
 
-NOMAD works best when it's kept current while you have internet, so it's ready with the latest software and content the next time you go offline. This page explains what can be updated, how to do it on demand, and how to let NOMAD handle it for you automatically.
+Op BOREAL works best when it's kept current while you have internet, so it's ready with the latest software and content the next time you go offline. This page explains what can be updated and how.
 
 ---
 
@@ -8,60 +8,62 @@ NOMAD works best when it's kept current while you have internet, so it's ready w
 
 There are three separate things that can be updated, and you control each one independently:
 
-1. **Software (the core)** — NOMAD itself: the Command Center, new features, bug fixes, and security improvements.
+1. **Op BOREAL itself** — the dashboard and its services: new features, bug fixes, and security improvements.
 2. **Apps** — the installable apps from the [Supply Depot](/supply-depot) (Kiwix, the AI Assistant, and any others you've added).
 3. **Content** — your offline material: Wikipedia and other Kiwix libraries, and downloaded map regions.
 
-You can update any of these on demand, or set any of them to update automatically.
+---
+
+## Updating Op BOREAL itself
+
+**Op BOREAL never downloads or installs a new version by itself.** **[Settings → Check for Updates](/settings/update)** only checks whether a newer version exists, using Op BOREAL's release file on content.opboreal.ca. When one does, the page links to its release notes. When the node is offline, the page says it couldn't check and shows the result of the last good check.
+
+During testing (versions before 1.0), you update a node by hand on the node itself, and **each version's release notes say how**. Usually it's a pull of the new version and a restart, in a terminal on the node:
+
+```bash
+cd ~/boreal-grid
+git switch main && git pull --ff-only
+cd bench
+sudo ./up.sh
+sudo ./smoke-test.sh
+```
+
+Some versions need a fresh install instead: uninstall with `sudo ./uninstall.sh` (answer Y to keep your downloaded packs and maps), pull the new version, then start it with `sudo ./up.sh`. Settings, notes and installed apps don't carry over a fresh install, so reinstall apps from the Supply Depot afterwards. The [install run sheet](https://github.com/opboreal/boreal-grid/blob/main/docs/run-sheet/INSTALL.en.md) has each step with what to expect.
+
+Project NOMAD®'s own updater, early access channel and automatic core updates are switched off in Op BOREAL, because they would replace Op BOREAL with Project NOMAD.
 
 ---
 
-## Updating on demand
+## Updating apps and content on demand
 
-To check for and install updates yourself:
-
-1. Go to **[Settings → Check for Updates](/settings/update)**.
-2. If a software update is available, click to install it. NOMAD downloads the update and restarts (usually 2–5 minutes).
-3. Apps can be updated from their card in the [Supply Depot](/supply-depot) using **Manage › Update**.
-4. Content is managed from **Settings → Content Manager** and **Content Explorer**, where you can download newer versions of installed libraries and maps.
-
-If a software or app update ever fails, NOMAD is designed to recover gracefully — the previous working version keeps running, so your server stays up.
+- **Apps:** update each one from its card in the [Supply Depot](/supply-depot) using **Manage › Update**. If an app update fails, the previous working version keeps running.
+- **Content:** in **Settings → Content Manager** and **Content Explorer**, download newer versions of installed libraries; in **Settings → Maps Manager**, newer map regions.
 
 ---
 
-## Automatic updates
+## Automatic app and content updates
 
-NOMAD can keep itself current without you having to remember to check. **Automatic updates are opt-in and off by default** — nothing updates on its own until you turn it on. You manage all of it from **Settings → Updates**.
+Apps and content can keep themselves current. **Automatic updates are opt-in and off by default** — nothing updates on its own until you turn it on. You manage both from **[Settings → Check for Updates](/settings/update)**.
 
-A few things are true across all three:
+A few things are true for both:
 
-- **You choose a time window.** Automatic updates only run during the hours you set, so they never interrupt you mid-use.
+- **They run at night.** Automatic updates only run inside a time window, so they never interrupt you mid-use.
 - **Major versions are never automatic.** Only minor and patch updates apply on their own; a big version jump always waits for you to do it manually, on purpose.
-- **Safety checks come first.** Before applying anything, NOMAD confirms there's enough disk space and that no other update, download, or install is already in progress.
-- **Being offline is harmless.** If NOMAD can't reach the internet to check, it simply skips that round and tries again later.
-
-### Automatic software (core) updates
-
-Turn this on from **Settings → Updates**. When enabled, NOMAD updates its own core to newer releases within the same major version, during your chosen window, after a configurable **cool-off** period (so a brand-new release has time to prove itself before your server takes it). The same page shows the toggle, the window, the cool-off setting, and live status. If updates fail repeatedly for a real reason, NOMAD turns the feature back off and lets you know rather than retrying forever.
+- **Safety checks come first.** Before applying anything, Op BOREAL confirms there's enough disk space and that no other update, download, or install is already in progress.
+- **Being offline is harmless.** If the node can't reach the internet to check, it simply skips that round and tries again later.
 
 ### Automatic app updates
 
-App auto-updates are opt-in at **two levels**: a master switch in **Settings → Updates**, *and* a per-app toggle on each app's card in the [Supply Depot](/supply-depot). Both have to be on for an app to update itself. App updates share the same update window and cool-off as the core, apply only minor and patch versions, and back off automatically for any individual app that keeps failing.
+App auto-updates are opt-in at **two levels**: a master switch on the Check for Updates page, *and* a per-app toggle on each app's card in the [Supply Depot](/supply-depot). Both have to be on for an app to update itself. App updates run in the window shown on that page (2:00 to 5:00 by default) after a 72-hour **cool-off** period, so a brand-new release has time to prove itself. Op BOREAL doesn't offer a way to change that window or cool-off yet. App updates apply only minor and patch versions, and back off automatically for any individual app that keeps failing.
 
 ### Automatic content updates
 
-Installed Wikipedia/ZIM libraries and map regions can refresh themselves too. Because content downloads are large (often many gigabytes), content updates run on their **own dedicated overnight window** with a **bandwidth cap**, separate from the software and app schedule. NOMAD checks the upstream Kiwix and map catalogs directly, and when a Wikipedia library is replaced with a newer version, it keeps the AI Knowledge Base in sync automatically.
-
----
-
-## Early Access Channel
-
-Want new features before they reach the stable release? Enable the **Early Access Channel** from the [Check for Updates](/settings/update) page to receive release-candidate builds. Early-access builds may contain rough edges — you can switch back to stable at any time.
+Installed Wikipedia/ZIM libraries and map regions can refresh themselves too. Because content downloads are large (often many gigabytes), content updates run in their **own overnight window** with a **bandwidth cap**, both of which you set on the Check for Updates page. Downloads only come from the sites allowed in **[Settings → Advanced](/settings/advanced)**, and when a Wikipedia library is replaced with a newer version, the AI Knowledge Base is kept in sync automatically.
 
 ---
 
 ## Before you go offline
 
-Whatever you choose, the habit that matters most is simple: **update while you still have internet.** Whether you do it by hand or let automatic updates handle it, make sure your software and content are current before you head somewhere without a connection. When you're offline, you'll have the last synced versions of everything ready to go.
+Whatever you choose, the habit that matters most is simple: **update while you still have internet.** Make sure your apps and content are current before you head somewhere without a connection. When you're offline, you'll have the last synced versions of everything ready to go.
 
 **[Check for Updates →](/settings/update)** · **[See what's new in each version →](/docs/release-notes)**

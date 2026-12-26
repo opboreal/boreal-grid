@@ -88,7 +88,7 @@ export const BOREAL_BENCHMARK_URL = envString(
 ).replace(/\/+$/, '')
 
 /**
- * Hidden switch: also offer sharing to Project N.O.M.A.D.'s community
+ * Hidden switch: also offer sharing to Project NOMAD's community
  * leaderboard. Off until Op BOREAL and NOMAD agree that BOREAL results belong there.
  */
 export const BOREAL_NOMAD_LEADERBOARD = envBool('BOREAL_NOMAD_LEADERBOARD', false)

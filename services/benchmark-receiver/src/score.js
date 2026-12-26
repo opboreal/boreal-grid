@@ -1,6 +1,6 @@
 // Op BOREAL Score, computed by the service from the measurements a node sends.
 //
-// The formula and reference values are Project N.O.M.A.D.'s Score v2
+// The formula and reference values are Project NOMAD's Score v2
 // (admin/app/services/benchmark_service.ts, Apache 2.0), so an Op BOREAL score
 // and a NOMAD score for the same machine are the same number. NOMAD's Reference
 // Build scores exactly 1000; higher is better and there is no ceiling.

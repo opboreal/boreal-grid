@@ -1,8 +1,10 @@
 # Community Add-Ons
 
-Project NOMAD ships with a curated set of built-in tools and content, but the community has started building add-ons that extend the platform with specialized offline content packs. These are third-party projects, not maintained by the NOMAD team. Install them at your own discretion, and please direct any bugs or feature requests to the add-on's own repository.
+Op BOREAL ships with a curated set of built-in tools and content, but people have started building add-ons with specialized offline content packs. The add-ons below were built by the Project NOMAD® community. Because Op BOREAL uses the same Kiwix library, they can work on an Op BOREAL node too, with the paths and names given below. Op BOREAL hasn't tested them.
 
-Have you built a NOMAD add-on? Open an issue on the [Project NOMAD GitHub repository](https://github.com/Crosstalk-Solutions/project-nomad/issues/new) or send us a note through the [contact form on projectnomad.us](https://www.projectnomad.us/contact), and we'll review it for inclusion on this page.
+These are third-party projects, not maintained by Op BOREAL or by Project NOMAD. Install them at your own discretion, and please direct any bugs or feature requests to the add-on's own repository.
+
+Have you built an add-on that works with Op BOREAL? Open an issue on [github.com/opboreal/boreal-grid](https://github.com/opboreal/boreal-grid/issues) and we'll review it for inclusion on this page.
 
 ---
 
@@ -32,9 +34,9 @@ Final ZIM size is around 700 MB. The builder downloads about 6 GB of source file
 
 Each add-on has its own install instructions, but most ZIM packs follow the same shape:
 
-1. Clone the add-on's repository onto your NOMAD host over SSH.
+1. Clone the add-on's repository onto your Op BOREAL node over SSH.
 2. Check the README for required build dependencies. Most need `git`, `python3`, `unzip`, and `zim-tools`.
-3. Run the included `install.sh` with a `--deploy` flag, pointing it at your Kiwix library path (`/opt/project-nomad/storage/zim`) and your Kiwix container name (`nomad_kiwix_server`).
+3. Run the included `install.sh` with a `--deploy` flag, pointing it at Op BOREAL's Kiwix library path (`/opt/boreal-bench/storage/zim`, or the `zim` folder under `BOREAL_STORAGE` if you changed it) and Op BOREAL's Kiwix container name (`boreal_kiwix_server`). The add-ons' own instructions give Project NOMAD's path and name, which are different.
 4. The script builds the ZIM, copies it into your Kiwix library, registers it with Kiwix, and restarts the Kiwix container.
 
 Once the script finishes, the new content will appear in your Information Library the next time you load it.
@@ -45,4 +47,4 @@ Expect the initial build to take anywhere from a few minutes to an hour or more 
 
 ## A Note on Support
 
-These add-ons are community-built and community-maintained. If something goes wrong with an install script or the content inside a ZIM, please open an issue on the add-on's own repository rather than Project NOMAD's. We're happy to help if the issue is with NOMAD itself, for example if Kiwix isn't picking up a new ZIM after an install, but we can't maintain or support third-party content.
+These add-ons are community-built and community-maintained. If something goes wrong with an install script or the content inside a ZIM, please open an issue on the add-on's own repository, not Op BOREAL's or Project NOMAD's. We're happy to help if the issue is with Op BOREAL itself, for example if Kiwix isn't picking up a new ZIM after an install, but we can't maintain or support third-party content.

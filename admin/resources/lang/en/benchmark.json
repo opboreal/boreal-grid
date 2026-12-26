@@ -44,13 +44,13 @@
     "partialCta": "This is a partial result, not your Op BOREAL Score. Run a Full Benchmark to get your Op BOREAL Score.",
     "legacyScore": "Legacy Score",
     "outOf100": "out of 100",
-    "v2Tooltip": "The Op BOREAL Score uses Project N.O.M.A.D.'s Score v2 formula: an uncapped index against NOMAD's Reference Build, which scores exactly 1000. Higher is better, and there is no ceiling.",
+    "v2Tooltip": "The Op BOREAL Score uses Project NOMAD®'s Score v2 formula: an uncapped index against NOMAD's Reference Build, which scores exactly 1000. Higher is better, and there is no ceiling.",
     "referenceBuild": "Reference Build = 1000.",
     "legacyScale": "Legacy scale: {{score}} / 100",
     "composite": "Your Op BOREAL Score is a weighted composite of all benchmark results."
   },
   "share": {
-    "heading": "Share with the Project N.O.M.A.D. community",
+    "heading": "Share with the Project NOMAD community",
     "text": "Share your benchmark on the community leaderboard. Choose a Builder Tag to claim your spot, or share anonymously.",
     "builderTag": "Your Builder Tag",
     "anonymous": "Share anonymously (no Builder Tag shown on leaderboard)",

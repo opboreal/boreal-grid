@@ -127,7 +127,7 @@ cd boreal-grid
 cat VERSION
 ```
 
-**Checkpoint:** `VERSION` prints the version you expect (0.4.0 when this was written).
+**Checkpoint:** `VERSION` prints the version you expect (0.3.0 when this was written).
 
 **If it fails:** check the internet connection and the address. The repository is public, so git
 should not ask you to sign in; if it does, the address is mistyped.
@@ -194,7 +194,8 @@ are `Up`: `boreal_admin`, `boreal_catalog`, `boreal_dozzle`, `boreal_mysql`, `bo
 
 **If it fails:**
 - `Can't reach Docker from this shell`: run it with `sudo`.
-- `dashboard health endpoint` fails right after starting: wait a minute and run it again.
+- `dashboard health endpoint` fails right after starting: the test already waits up to two minutes for the
+  dashboard, so wait another minute and run it again.
 - Anything else: open the log viewer at http://localhost:19999 and look at `boreal_admin`, or run
   `sudo docker logs --tail 100 boreal_admin`. Save the output for your report.
 

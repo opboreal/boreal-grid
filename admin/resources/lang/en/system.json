@@ -242,12 +242,12 @@
     "heading": "Legal Notices",
     "license": {
       "heading": "License Agreement",
-      "downstream": "Op BOREAL™ is a downstream distribution of Project N.O.M.A.D. by Crosstalk Solutions, LLC, with changes by the Op BOREAL project. Op BOREAL is not affiliated with or endorsed by Crosstalk Solutions, LLC.",
+      "downstream": "Op BOREAL™ is a downstream distribution of Project NOMAD® by Crosstalk Solutions, LLC, with changes by the Op BOREAL project. Op BOREAL is not affiliated with or endorsed by Crosstalk Solutions, LLC.",
       "englishNote": ""
     },
     "thirdParty": {
       "heading": "Third-Party Software Attribution",
-      "intro": "Op BOREAL, through Project N.O.M.A.D., integrates the following open source projects. We are grateful to their developers and communities:",
+      "intro": "Op BOREAL, through Project NOMAD, integrates the following open source projects. We are grateful to their developers and communities:",
       "kiwix": "Offline Wikipedia and content reader (GPL-3.0 License)",
       "kolibri": "Offline learning platform by Learning Equality (MIT License)",
       "ollama": "Local large language model runtime (MIT License)",
@@ -289,13 +289,27 @@
     }
   },
   "support": {
-    "pageTitle": "Support the Project | Project NOMAD",
+    "pageTitle": "Support the Project | Op BOREAL",
     "heading": "Support the Project",
-    "intro": "Project NOMAD is 100% free and open source — no subscriptions, no paywalls, no catch. If you'd like to help keep the project going, here are a few ways to show your support.",
+    "intro": "Op BOREAL and Project NOMAD®, the project it is built on, are both free and open source. Here's how you can help each one.",
+    "boreal": {
+      "heading": "Support Op BOREAL",
+      "text": "Donations to Op BOREAL fund its own work, starting with languages. Our first focus is Inuktut, Dënesųłiné and Plains Cree, translated by community translators, not by AI. Our first goal is CA$2,500.",
+      "button": "Support Op BOREAL on Ko-fi",
+      "otherHeading": "Other ways to help Op BOREAL",
+      "report": "<link>Report problems and suggest features</link> on GitHub",
+      "french": "Read French fluently? <link>Tell us</link> where the French text reads wrong. It hasn't had a fluent review yet.",
+      "benchmark": "<link>Share a benchmark</link> so Op BOREAL can choose which hardware to recommend",
+      "share": "Tell someone who'd use an offline node about Op BOREAL"
+    },
+    "nomad": {
+      "heading": "Support Project NOMAD",
+      "intro": "Op BOREAL is built on Project NOMAD by Crosstalk Solutions. These links support Project NOMAD directly."
+    },
     "coffee": {
-      "heading": "Buy Us a Coffee",
-      "text": "Every contribution helps fund development, server costs, and new content packs for NOMAD. Even a small donation goes a long way.",
-      "button": "Support on Ko-fi"
+      "heading": "Buy the Project NOMAD team a coffee",
+      "text": "Every contribution helps fund Project NOMAD's development, server costs, and new content packs. Even a small donation goes a long way.",
+      "button": "Support Project NOMAD on Ko-fi"
     },
     "rogue": {
       "heading": "Need Help With Your Home Network?",
@@ -304,11 +318,11 @@
       "visit": "Visit Rogue.Support"
     },
     "other": {
-      "heading": "Other Ways to Help",
-      "star": "<link>Star the project on GitHub</link> — it helps more people discover NOMAD",
-      "report": "<link>Report bugs and suggest features</link> — every report makes NOMAD better",
-      "share": "Share NOMAD with someone who'd use it — word of mouth is the best marketing",
-      "discord": "<link>Join the Discord community</link> — hang out, share your build, help other users"
+      "heading": "Other ways to help Project NOMAD",
+      "star": "<link>Star Project NOMAD on GitHub</link> — it helps more people discover it",
+      "report": "<link>Report Project NOMAD bugs and suggest features</link> — every report makes it better",
+      "share": "Share Project NOMAD with someone who'd use it — word of mouth is the best marketing",
+      "discord": "<link>Join Project NOMAD's Discord community</link> — hang out, share your build, help other users"
     }
   }
 }

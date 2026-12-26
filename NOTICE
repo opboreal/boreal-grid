@@ -1,7 +1,7 @@
 Op BOREAL
 Copyright 2026 Op BOREAL contributors
 
-This product is a downstream distribution of Project N.O.M.A.D.
+This product is a downstream distribution of Project NOMAD®
 (https://github.com/Crosstalk-Solutions/project-nomad), Copyright Crosstalk
 Solutions, LLC, licensed under the Apache License, Version 2.0 (see LICENSE).
 The upstream source was imported unmodified at commit
@@ -10,7 +10,8 @@ f0786a0fa5daf3f3fd6a8e9ee6d49f2bed0a836f (v1.35.3, 8 December 2026).
 Files changed by Op BOREAL are listed in docs/boreal/CHANGES-FROM-NOMAD.md,
 and changed source files carry a "Modified by Op BOREAL" note.
 
-"Project N.O.M.A.D." and "Crosstalk Solutions" are names of their owners.
+Project NOMAD® is a registered United States trademark of its owner.
+"NOMAD" and "Crosstalk Solutions" are also names of their owners.
 Op BOREAL is not affiliated with or endorsed by Crosstalk Solutions, LLC.
 
 "Op BOREAL", "BOREAL Grid", "BOREAL Beacon", "BOREAL Relay" and the Op BOREAL

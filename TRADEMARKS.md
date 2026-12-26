@@ -92,11 +92,13 @@ A fork can say where it came from, in text, without the logos. For example:
 Keep the copyright notices, the `LICENSE` and the `NOTICE` file as the Apache License requires.
 Those notices are attribution, which is required, not endorsement, which you can't claim.
 
-## Project N.O.M.A.D. and other names
+## Project NOMAD and other names
 
-Op BOREAL is built on [Project N.O.M.A.D.](https://github.com/Crosstalk-Solutions/project-nomad)
-by Crosstalk Solutions, LLC, under the Apache License 2.0. "Project N.O.M.A.D.", "NOMAD" and
-"Crosstalk Solutions" belong to their owners. This policy covers only the Op BOREAL marks and gives
+Op BOREAL is built on [Project NOMAD®](https://github.com/Crosstalk-Solutions/project-nomad)
+by Crosstalk Solutions, LLC, under the Apache License 2.0. Project NOMAD® is a registered United
+States trademark of its owner, not an Op BOREAL mark. "NOMAD" and "Crosstalk Solutions" also belong
+to their owners. Write the name as "Project NOMAD", not the retired "N.O.M.A.D.", with ® at its
+first prominent mention on a page. This policy covers only the Op BOREAL marks and gives
 no rights to NOMAD's. Op BOREAL is not affiliated with or endorsed by Crosstalk Solutions, and if
 you use NOMAD's names, follow their owners' rules.
 

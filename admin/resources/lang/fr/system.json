@@ -243,12 +243,12 @@
     "heading": "Mentions légales",
     "license": {
       "heading": "Contrat de licence",
-      "downstream": "Op BOREAL™ est une distribution dérivée de Project N.O.M.A.D. de Crosstalk Solutions, LLC, modifiée par le projet Op BOREAL. Op BOREAL n’est ni affilié à Crosstalk Solutions, LLC ni approuvé par cette entreprise.",
+      "downstream": "Op BOREAL™ est une distribution dérivée de Project NOMAD® de Crosstalk Solutions, LLC, modifiée par le projet Op BOREAL. Op BOREAL n’est ni affilié à Crosstalk Solutions, LLC ni approuvé par cette entreprise.",
       "englishNote": "Le texte de la licence ci-dessous est reproduit dans sa version originale anglaise, qui seule fait foi."
     },
     "thirdParty": {
       "heading": "Logiciels tiers",
-      "intro": "Op BOREAL, par l’intermédiaire de Project N.O.M.A.D., intègre les projets libres suivants. Nous remercions leurs développeurs et leurs communautés :",
+      "intro": "Op BOREAL, par l’intermédiaire de Project NOMAD, intègre les projets libres suivants. Nous remercions leurs développeurs et leurs communautés :",
       "kiwix": "Lecteur hors ligne de Wikipédia et d’autres contenus (licence GPL-3.0)",
       "kolibri": "Plateforme d’apprentissage hors ligne de Learning Equality (licence MIT)",
       "ollama": "Moteur d’exécution local de grands modèles de langage (licence MIT)",
@@ -290,13 +290,27 @@
     }
   },
   "support": {
-    "pageTitle": "Soutenir le projet | Project NOMAD",
+    "pageTitle": "Soutenir le projet | Op BOREAL",
     "heading": "Soutenir le projet",
-    "intro": "Project NOMAD est entièrement gratuit et libre — aucun abonnement, aucun accès payant, aucun piège. Si vous souhaitez aider à faire vivre le projet, voici quelques façons de nous soutenir.",
+    "intro": "Op BOREAL et Project NOMAD®, le projet sur lequel il est bâti, sont tous deux gratuits et libres. Voici comment aider chacun d’eux.",
+    "boreal": {
+      "heading": "Soutenir Op BOREAL",
+      "text": "Les dons à Op BOREAL financent son propre travail, à commencer par les langues. Nos premières langues seront l’inuktut, le dënesųłiné et le cri des Plaines, traduites par des traductrices et traducteurs de ces communautés, et non par l’IA. Notre premier objectif est de 2 500 $ CA.",
+      "button": "Soutenir Op BOREAL sur Ko-fi",
+      "otherHeading": "Autres façons d’aider Op BOREAL",
+      "report": "<link>Signalez des problèmes et suggérez des fonctions</link> sur GitHub",
+      "french": "Vous lisez couramment le français? <link>Dites-nous</link> où le texte français sonne faux. Il n’a pas encore été révisé par une personne francophone.",
+      "benchmark": "<link>Partagez un test de performance</link> pour aider Op BOREAL à choisir le matériel à recommander",
+      "share": "Parlez d’Op BOREAL à quelqu’un qui utiliserait un nœud hors ligne"
+    },
+    "nomad": {
+      "heading": "Soutenir Project NOMAD",
+      "intro": "Op BOREAL est bâti sur Project NOMAD, de Crosstalk Solutions. Ces liens soutiennent directement Project NOMAD."
+    },
     "coffee": {
-      "heading": "Offrez-nous un café",
-      "text": "Chaque contribution aide à financer le développement, les coûts des serveurs et de nouveaux paquets de contenu pour NOMAD. Même un petit don fait une grande différence.",
-      "button": "Nous soutenir sur Ko-fi"
+      "heading": "Offrez un café à l’équipe de Project NOMAD",
+      "text": "Chaque contribution aide à financer le développement de Project NOMAD, les coûts de ses serveurs et de nouveaux paquets de contenu. Même un petit don fait une grande différence.",
+      "button": "Soutenir Project NOMAD sur Ko-fi"
     },
     "rogue": {
       "heading": "Besoin d’aide avec votre réseau domestique?",
@@ -305,11 +319,11 @@
       "visit": "Visiter Rogue.Support"
     },
     "other": {
-      "heading": "Autres façons d’aider",
-      "star": "<link>Ajoutez une étoile au projet sur GitHub</link> — cela aide plus de gens à découvrir NOMAD",
-      "report": "<link>Signalez des bogues et suggérez des fonctions</link> — chaque signalement améliore NOMAD",
-      "share": "Faites connaître NOMAD à quelqu’un qui l’utiliserait — le bouche-à-oreille est la meilleure publicité",
-      "discord": "<link>Joignez-vous à la communauté Discord</link> — venez échanger, montrer votre installation et aider d’autres utilisateurs"
+      "heading": "Autres façons d’aider Project NOMAD",
+      "star": "<link>Ajoutez une étoile à Project NOMAD sur GitHub</link> — cela aide plus de gens à le découvrir",
+      "report": "<link>Signalez des bogues de Project NOMAD et suggérez des fonctions</link> — chaque signalement l’améliore",
+      "share": "Faites connaître Project NOMAD à quelqu’un qui l’utiliserait — le bouche-à-oreille est la meilleure publicité",
+      "discord": "<link>Joignez-vous à la communauté Discord de Project NOMAD</link> — venez échanger, montrer votre installation et aider d’autres utilisateurs"
     }
   }
 }

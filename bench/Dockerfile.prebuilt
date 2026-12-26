@@ -14,7 +14,7 @@ COPY --from=node /usr/local/bin/node /usr/local/bin/node
 COPY pmtiles /usr/local/bin/pmtiles
 
 LABEL org.opencontainers.image.title="Op BOREAL" \
-      org.opencontainers.image.description="Op BOREAL Base node dashboard (bench build), a downstream distribution of Project N.O.M.A.D." \
+      org.opencontainers.image.description="Op BOREAL Base node dashboard (bench build), a downstream distribution of Project NOMAD" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.revision="${VCS_REF}" \
       org.opencontainers.image.vendor="Op BOREAL" \

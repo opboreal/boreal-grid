@@ -15,7 +15,7 @@
     "progress": {
       "detecting": "Detecting system hardware…",
       "starting": "Starting benchmark…",
-      "calculating": "Calculating NOMAD score…",
+      "calculating": "Calculating Op BOREAL Score…",
       "completed": "Benchmark completed successfully",
       "failed": "Benchmark failed: {{error}}",
       "cpuSingle": "Running CPU benchmark (single-thread)…",
@@ -54,7 +54,7 @@
       "onlyFull": "Only full benchmarks can be shared with the community. Run a Full Benchmark to share your results.",
       "needsAi": "Benchmark must include AI performance data. Ensure AI Assistant is installed and run a Full Benchmark.",
       "alreadySubmitted": "Benchmark result has already been submitted",
-      "remoteAi": "This NOMAD is set to use a remote AI host, so the AI portion of this benchmark measured that machine, not this one. Leaderboard results have to be measured entirely on the hardware being submitted. To share a result, clear the remote host under Settings → Models so AI runs locally, then run a Full Benchmark.",
+      "remoteAi": "This node is set to use a remote AI host, so the AI portion of this benchmark measured that machine, not this one. Leaderboard results have to be measured entirely on the hardware being submitted. To share a result, clear the remote host under Settings → Models so AI runs locally, then run a Full Benchmark.",
       "missingRaw": {
         "cpuSingle": "This benchmark is missing the CPU single-thread raw measurement needed for the v2 leaderboard. Re-run a Full Benchmark to share your results.",
         "cpuMulti": "This benchmark is missing the CPU multi-thread raw measurement needed for the v2 leaderboard. Re-run a Full Benchmark to share your results.",
@@ -66,7 +66,7 @@
       "missingCpuParams": "This benchmark is missing CPU test parameters needed for the v2 leaderboard. Re-run a Full Benchmark to share your results.",
       "missingProvenance": "This benchmark is missing harness provenance (sysbench/Ollama version). Re-run a Full Benchmark to share your results."
     },
-    "nomadLeaderboardOff": "Sharing with the Project N.O.M.A.D. leaderboard is not switched on for this node.",
+    "nomadLeaderboardOff": "Sharing with the Project NOMAD leaderboard is not switched on for this node.",
     "boreal": {
       "onlyFullOrSystem": "Only Full and System benchmarks can be shared.",
       "noNodeId": "This node has no sharing ID yet. Try again.",
@@ -174,7 +174,7 @@
     "checksumMismatch": "{{file}} did not match the checksum in the Op BOREAL catalog, so it was deleted. The file on the download site may have changed or been damaged on the way."
   },
   "maps": {
-    "basemapDownloadFailed": "Could not download the base map. Please connect this NOMAD to the internet and try again.",
+    "basemapDownloadFailed": "Could not download the base map. Please connect this node to the internet and try again.",
     "collectionDownloadStarted": "Collection download started successfully",
     "extractStarted": "Extract started successfully",
     "baseAssetsMissing": "Base map assets are missing and could not be downloaded. Please check your connection and try again.",
@@ -307,7 +307,7 @@
     "needUserMessage": "Images require a user message."
   },
   "ollama": {
-    "visionUnconfirmed": "NOMAD cannot confirm that \"{{model}}\" accepts images, and this image request failed. Choose a model marked \"Supports images\", or remove the image and try again.",
+    "visionUnconfirmed": "Op BOREAL cannot confirm that \"{{model}}\" accepts images, and this image request failed. Choose a model marked \"Supports images\", or remove the image and try again.",
     "multipartNeedsJson": "Multipart chat requests require a JSON payload.",
     "multipartInvalidJson": "The multipart chat payload is not valid JSON.",
     "modelNoImages": "The selected model \"{{model}}\" does not support image input.",
@@ -432,7 +432,7 @@
     "portInUse": {
       "port": "port {{port}}",
       "unknownPort": "a required port",
-      "ollama": "Couldn't start because {{portText}} is already in use on this machine. This usually means Ollama is already installed and running directly on the host (outside NOMAD). Stop and disable the host Ollama service (e.g. \"sudo systemctl stop ollama\" then \"sudo systemctl disable ollama\"), then try again.",
+      "ollama": "Couldn't start because {{portText}} is already in use on this machine. This usually means Ollama is already installed and running directly on the host (outside Op BOREAL). Stop and disable the host Ollama service (e.g. \"sudo systemctl stop ollama\" then \"sudo systemctl disable ollama\"), then try again.",
       "other": "Couldn't start because {{portText}} is already in use on this machine. Stop whatever is using {{portText}} on the host, then try again."
     }
   },
@@ -508,10 +508,10 @@
     "colonInPath": "Volume paths must not contain a colon (\":\"): \"{{host}}\" → \"{{container}}\".",
     "dockerSocket": "Mounting the Docker socket (\"{{path}}\") is not allowed — it grants full host control.",
     "systemDirectory": "Mounting system directory \"{{path}}\" is not allowed.",
-    "installTree": "Mounting \"{{path}}\" would expose project-nomad's own files and is not allowed.",
+    "installTree": "Mounting \"{{path}}\" would expose Op BOREAL's own files and is not allowed.",
     "outsideStorageRoot": "Volume \"{{path}}\" is outside the managed storage root ({{root}}). Make sure you trust this image with access to that path.",
     "invalidImage": "\"{{image}}\" is not a valid image reference.",
-    "untrustedRegistry": "Image is from \"{{registry}}\", which is outside project-nomad's trusted registries. Only install images you trust.",
+    "untrustedRegistry": "Image is from \"{{registry}}\", which is outside Op BOREAL's trusted registries. Only install images you trust.",
     "movingTagLatest": "Image \"{{image}}\" uses a moving tag (:latest). Pin a specific version for reproducible installs.",
     "movingTagNone": "Image \"{{image}}\" uses a moving tag (no tag). Pin a specific version for reproducible installs."
   },

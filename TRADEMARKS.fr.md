@@ -109,12 +109,14 @@ Conservez les avis de droit d'auteur, le fichier `LICENSE` et le fichier `NOTICE
 la licence Apache. Ces avis sont une attribution, qui est obligatoire, et non un appui, que vous ne
 pouvez pas revendiquer.
 
-## Project N.O.M.A.D. et autres noms
+## Project NOMAD et autres noms
 
 Op BOREAL est construit à partir de
-[Project N.O.M.A.D.](https://github.com/Crosstalk-Solutions/project-nomad), de Crosstalk
-Solutions, LLC, sous licence Apache 2.0. « Project N.O.M.A.D. », « NOMAD » et « Crosstalk
-Solutions » appartiennent à leurs titulaires. La présente politique ne vise que les marques
+[Project NOMAD®](https://github.com/Crosstalk-Solutions/project-nomad), de Crosstalk
+Solutions, LLC, sous licence Apache 2.0. Project NOMAD® est une marque déposée aux États-Unis
+qui appartient à son titulaire; ce n'est pas une marque d'Op BOREAL. « NOMAD » et « Crosstalk
+Solutions » appartiennent aussi à leurs titulaires. Écrivez le nom « Project NOMAD », et non
+l'ancien « N.O.M.A.D. », avec le symbole ® à sa première mention en évidence sur une page. La présente politique ne vise que les marques
 d'Op BOREAL et n'accorde aucun droit sur celles de NOMAD. Op BOREAL n'est ni affilié à Crosstalk
 Solutions ni approuvé par celle-ci; si vous utilisez les noms de NOMAD, suivez les règles de leurs
 titulaires.

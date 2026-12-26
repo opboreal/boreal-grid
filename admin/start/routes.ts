@@ -863,7 +863,7 @@ router
       summary: 'Share a benchmark result',
       description:
         'Op BOREAL: sends one result to the Op BOREAL benchmark service when sharing is switched on in the benchmark settings. ' +
-        "target 'nomad' sends to Project N.O.M.A.D.'s leaderboard instead, only when the node runs with BOREAL_NOMAD_LEADERBOARD=true.",
+        "target 'nomad' sends to Project NOMAD's leaderboard instead, only when the node runs with BOREAL_NOMAD_LEADERBOARD=true.",
       tags: ['benchmark'],
       request: submitBenchmarkValidator,
     })

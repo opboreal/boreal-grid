@@ -6,7 +6,7 @@ Your offline knowledge node is ready to use.
 
 **Op BOREAL** is a Canadian, open-source, offline-first resilience node. It keeps knowledge, maps and tools on hardware you control, so they keep working when the internet doesn't.
 
-It is built on Project N.O.M.A.D. and works in English and French. Change the language with the switch at the top right of any page, or set the default for this node in **[Settings → Language](/settings/language)**.
+It is built on [Project NOMAD®](/docs/about) and works in English and French. Change the language with the switch at the top right of any page, or set the default for this node in **[Settings → Language](/settings/language)**.
 
 ## What can you do?
 

@@ -6,7 +6,7 @@ Votre nœud de connaissances hors ligne est prêt.
 
 **Op BOREAL** est un nœud de résilience canadien, à code source ouvert, conçu d’abord pour fonctionner hors ligne. Il garde le savoir, les cartes et les outils sur du matériel que vous contrôlez, pour qu’ils restent utilisables quand Internet ne l’est plus.
 
-Il est bâti sur Project N.O.M.A.D. et fonctionne en français et en anglais. Changez de langue avec le sélecteur en haut à droite de chaque page, ou choisissez la langue par défaut de ce nœud dans **[Paramètres → Langue](/settings/language)**.
+Il est bâti sur [Project NOMAD®](/docs/about) et fonctionne en français et en anglais. Changez de langue avec le sélecteur en haut à droite de chaque page, ou choisissez la langue par défaut de ce nœud dans **[Paramètres → Langue](/settings/language)**.
 
 ## Que pouvez-vous faire?
 

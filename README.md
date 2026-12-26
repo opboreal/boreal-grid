@@ -13,9 +13,9 @@ Our mission is to keep knowledge accessible and communities connected without re
 - **BOREAL Relay** — decentralised communications integrations.
 
 ## Status
-Early testing. Version 0.4.0 is a **pre-release** for testers: a Base node with offline reference packs, maps, notes and other tools, served from a small computer on your own network, in English and French. The install run sheet and the French text are drafts. There is no login yet, so run it only on a network you trust.
+Early testing. Version 0.4.1 is a **pre-release** for testers: a Base node with offline reference packs, maps, notes and other tools, served from a small computer on your own network, in English and French. The install run sheet and the French text are drafts. There is no login yet, so run it only on a network you trust.
 
-Op BOREAL is a downstream distribution of [Project N.O.M.A.D.](https://github.com/Crosstalk-Solutions/project-nomad) (Apache 2.0). What Op BOREAL changed is listed in [docs/boreal/CHANGES-FROM-NOMAD.md](docs/boreal/CHANGES-FROM-NOMAD.md). Op BOREAL is not affiliated with or endorsed by Crosstalk Solutions.
+Op BOREAL is a downstream distribution of [Project NOMAD®](https://github.com/Crosstalk-Solutions/project-nomad) (Apache 2.0). What Op BOREAL changed is listed in [docs/boreal/CHANGES-FROM-NOMAD.md](docs/boreal/CHANGES-FROM-NOMAD.md). Op BOREAL is not affiliated with or endorsed by Crosstalk Solutions.
 
 ## Install
 Follow the draft run sheet: [docs/run-sheet/INSTALL.en.md](docs/run-sheet/INSTALL.en.md). It needs a 64-bit Linux machine with Docker; supported kits are a Raspberry Pi 5 8 GB with NVMe or an Intel N100-class mini PC. Every install is still a test run, so please record what happened in the run sheet's dry-run record or in an issue.

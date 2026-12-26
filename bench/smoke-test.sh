@@ -10,6 +10,20 @@ if ! docker info >/dev/null 2>&1; then
   echo "Can't reach Docker from this shell. Run it with sudo: sudo ./smoke-test.sh" >&2
   exit 1
 fi
+# Right after ./up.sh the dashboard can take a minute or two to start (first start sets up
+# its database). Wait for it, so an early run doesn't report a healthy install as broken.
+# BOREAL_WAIT=0 skips the wait.
+wait_max="${BOREAL_WAIT:-120}"
+if [ "$wait_max" -gt 0 ] && ! curl -fsS "$BASE/api/health" >/dev/null 2>&1; then
+  printf 'Waiting up to %ss for the dashboard to start' "$wait_max"
+  waited=0
+  until curl -fsS "$BASE/api/health" >/dev/null 2>&1; do
+    if [ "$waited" -ge "$wait_max" ]; then printf ' ... not up yet, checking anyway\n'; break; fi
+    sleep 5; waited=$((waited+5)); printf '.'
+  done
+  [ "$waited" -lt "$wait_max" ] && printf ' up after %ss\n' "$waited"
+fi
+
 check() { # name, command...
   local name="$1"; shift
   if "$@" >/dev/null 2>&1; then echo "PASS  $name"; else echo "FAIL  $name"; fail=$((fail+1)); fi

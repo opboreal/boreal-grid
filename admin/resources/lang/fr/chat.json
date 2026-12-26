@@ -296,9 +296,9 @@
         "collection": "Collection",
         "active": "Actif"
       },
-      "adminDocsGroup_one": "Documentation de Project NOMAD · {{formatted}} fichier",
-      "adminDocsGroup_many": "Documentation de Project NOMAD · {{formatted}} fichiers",
-      "adminDocsGroup_other": "Documentation de Project NOMAD · {{formatted}} fichiers",
+      "adminDocsGroup_one": "Documentation d’Op BOREAL · {{formatted}} fichier",
+      "adminDocsGroup_many": "Documentation d’Op BOREAL · {{formatted}} fichiers",
+      "adminDocsGroup_other": "Documentation d’Op BOREAL · {{formatted}} fichiers",
       "collectionGroup_one": "{{name}} · {{formatted}} fichier",
       "collectionGroup_many": "{{name}} · {{formatted}} fichiers",
       "collectionGroup_other": "{{name}} · {{formatted}} fichiers",

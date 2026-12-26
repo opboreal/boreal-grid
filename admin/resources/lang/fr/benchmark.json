@@ -44,13 +44,13 @@
     "partialCta": "Ceci est un résultat partiel, pas votre score Op BOREAL. Lancez un banc d’essai complet pour obtenir votre score Op BOREAL.",
     "legacyScore": "Ancien score",
     "outOf100": "sur 100",
-    "v2Tooltip": "Le score Op BOREAL utilise la formule du score v2 de Project N.O.M.A.D. : un indice sans plafond, calculé par rapport à la configuration de référence NOMAD, qui obtient exactement 1000. Plus le score est élevé, mieux c’est, et il n’y a pas de maximum.",
+    "v2Tooltip": "Le score Op BOREAL utilise la formule du score v2 de Project NOMAD® : un indice sans plafond, calculé par rapport à la configuration de référence NOMAD, qui obtient exactement 1000. Plus le score est élevé, mieux c’est, et il n’y a pas de maximum.",
     "referenceBuild": "Configuration de référence = 1000.",
     "legacyScale": "Ancienne échelle : {{score}} / 100",
     "composite": "Votre score Op BOREAL est une moyenne pondérée de tous les résultats du banc d’essai."
   },
   "share": {
-    "heading": "Partager avec la communauté Project N.O.M.A.D.",
+    "heading": "Partager avec la communauté Project NOMAD",
     "text": "Publiez votre résultat au classement de la communauté. Choisissez une étiquette de monteur pour réserver votre place, ou partagez-le anonymement.",
     "builderTag": "Votre étiquette de monteur",
     "anonymous": "Partager anonymement (aucune étiquette de monteur affichée au classement)",

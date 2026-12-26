@@ -75,7 +75,7 @@ RUN set -eux; \
 # Labels
 # Modified by Op BOREAL: image labels name BOREAL; NOMAD stays credited in NOTICE.
 LABEL org.opencontainers.image.title="Op BOREAL" \
-      org.opencontainers.image.description="Op BOREAL Base node dashboard, a downstream distribution of Project N.O.M.A.D." \
+      org.opencontainers.image.description="Op BOREAL Base node dashboard, a downstream distribution of Project NOMAD" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.created="${BUILD_DATE}" \
       org.opencontainers.image.revision="${VCS_REF}" \

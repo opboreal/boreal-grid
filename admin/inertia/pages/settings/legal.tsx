@@ -1,4 +1,4 @@
-// Modified by Op BOREAL: BOREAL name; Project N.O.M.A.D. credited as upstream; ADR 0006: strings moved to language files
+// Modified by Op BOREAL: BOREAL name; Project NOMAD credited as upstream; ADR 0006: strings moved to language files
 // (the Apache License notice and copyright line stay in English: the English text is the binding one).
 import { Head } from '@inertiajs/react'
 import { Trans, useTranslation } from 'react-i18next'

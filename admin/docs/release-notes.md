@@ -1,19 +1,114 @@
 # Release Notes
 
-## Version 1.35.3 - December 8, 2026
+## Op BOREAL
 
-### Features
+Op BOREAL's own versions. How to update is in each version's notes and in the [Updates guide](/docs/updates). The full history is in [CHANGELOG.md](https://github.com/opboreal/boreal-grid/blob/main/CHANGELOG.md).
 
-### Bug Fixes
+### 0.4.1
 
-### Improvements
+Op BOREAL™ 0.4.1 is a pre-release of the BOREAL Grid Base node for testers. It fixes small problems found in 0.4.0 and makes the help pages and Settings describe Op BOREAL, with credit to Project NOMAD®. The install run sheet and the French text are drafts, and there is no dashboard login yet. USE AT YOUR OWN RISK.
+
+#### Install or update
+
+New install: follow the draft run sheet, [docs/run-sheet/INSTALL.en.md](https://github.com/opboreal/boreal-grid/blob/v0.4.1/docs/run-sheet/INSTALL.en.md).
+
+From 0.4.0 (or 0.3.0): in your copy, `git pull --ff-only`, then `cd bench && sudo ./up.sh` (not `BOREAL_PREBUILT=1`, which keeps the old image), then `sudo ./smoke-test.sh`. No database migration, no fresh install; your packs and maps stay.
+
+#### What's new in 0.4.1
+
+- **Project NOMAD® name:** written "Project NOMAD", as Crosstalk Solutions asked, with ® at its first prominent mention. The old acronym is retired.
+- **Help pages:** they now describe Op BOREAL: how to install and update it, its supported hardware, its benchmark sharing, and where to report problems, with credit to Project NOMAD. The FAQ's maintenance answers use Op BOREAL's own scripts. English only, apart from the home page.
+- **Settings:** Support the Project starts with a Support Op BOREAL section (Ko-fi; our first languages are Inuktut, Dënesųłiné and Plains Cree, by community translators), with Project NOMAD's own support page kept below it. Settings messages say "node" or "Op BOREAL" instead of "NOMAD".
+- **AI model downloads:** a model download that is waiting to retry shows as queued, not "Download failed".
+- **Smoke test:** waits up to two minutes for the dashboard to start, so running it straight after `up.sh` no longer reports a healthy install as failures.
+
+Full history: [CHANGELOG.md](https://github.com/opboreal/boreal-grid/blob/v0.4.1/CHANGELOG.md).
+
+#### Before you rely on it
+
+- The hospital list comes from Statistics Canada's Open Database of Healthcare Facilities, collected in 2019 and 2020, the newest published. Some facilities will have closed or moved. In an emergency call 911, and confirm services by phone when you can.
+- Distances are in a straight line, not by road.
+- No login: anyone on your network can use the dashboard. Use a network you trust, and don't expose port 1867 to the internet.
+- First-time setup needs internet.
+- The French text, including drug and safety text, has not been reviewed by a fluent reader yet.
+- Map base files, the benchmark tool and parts of the AI assistant still download from Project NOMAD's servers.
+- Tested on one Intel laptop with Ubuntu 26.04.1 so far; no Raspberry Pi 5 or N100 install yet.
+
+### 0.4.0 (2026-12-24)
+
+Op BOREAL™ 0.4.0 is a pre-release of the BOREAL Grid Base node for testers. It marks Canadian content with a maple leaf, puts hospitals and other useful places on the offline map, and reads its content catalog from content.opboreal.ca with safer downloads. The install run sheet and the French text are drafts, and there is no dashboard login yet. USE AT YOUR OWN RISK.
+
+#### Install or update
+
+New install: follow the draft run sheet, [docs/run-sheet/INSTALL.en.md](https://github.com/opboreal/boreal-grid/blob/v0.4.0/docs/run-sheet/INSTALL.en.md).
+
+From 0.3.0: in your copy, `git pull --ff-only`, then `cd bench && sudo ./up.sh`. No database migration, no fresh install; your packs and maps stay.
+
+#### What's new in 0.4.0
+
+- **Places on the map:** hospitals, clinics, pharmacies, fire halls, police, defibrillators, shelters, community centres, drinking water and fuel, from downloadable Places layers, published on content.opboreal.ca as each is built. A **Nearest hospital** button finds the closest hospitals to the centre of the map (straight-line distance), and you can search places by name, town or postal code.
+- **Canadian content at a glance:** Canadian packs, categories and map packs show a maple leaf, and Content Explorer has a "Canadian sources only" switch. A new "Canada: emergencies and health" category holds Canadian health facilities (Statistics Canada data) and the Government of Canada's Get Prepared pages in English and French.
+- **Safer catalog:** the content catalog comes from content.opboreal.ca, so new packs reach nodes without an update, and falls back to the copy that ships with your install when offline. Packs download only from allowed sites (Settings > Advanced), and packs with a checksum are checked before they replace anything.
+- **Kiwix packs:** checksums added and dead download links fixed.
+
+Full history: [CHANGELOG.md](https://github.com/opboreal/boreal-grid/blob/v0.4.0/CHANGELOG.md).
+
+#### Before you rely on it
+
+- The hospital list comes from Statistics Canada's Open Database of Healthcare Facilities, collected in 2019 and 2020, the newest published. Some facilities will have closed or moved. In an emergency call 911, and confirm services by phone when you can.
+- Distances are in a straight line, not by road.
+- No login: anyone on your network can use the dashboard. Use a network you trust, and don't expose port 1867 to the internet.
+- First-time setup needs internet.
+- The French text, including drug and safety text, has not been reviewed by a fluent reader yet.
+- Map base files, the benchmark tool and parts of the AI assistant still download from Project NOMAD's servers.
+- Tested on one Intel laptop with Ubuntu 26.04.1 so far; no Raspberry Pi 5 or N100 install yet.
+
+### 0.3.0 (2026-12-22)
+
+Op BOREAL™ 0.3.0 is the first public pre-release of the BOREAL Grid Base node: offline Wikipedia and reference packs, maps, notes and other tools, served from a small Linux computer on your own network, in English and French. It is for testers. The install run sheet and the French text are drafts, and there is no dashboard login yet. USE AT YOUR OWN RISK.
+
+#### Install
+
+Follow the draft run sheet: [docs/run-sheet/INSTALL.en.md](https://github.com/opboreal/boreal-grid/blob/v0.3.0/docs/run-sheet/INSTALL.en.md). You need a 64-bit Linux machine with Docker Engine and Compose v2. Supported kits: Raspberry Pi 5 8 GB with NVMe, or an Intel N100-class mini PC; anything else is community supported. Please record how your install went, in the run sheet's dry-run record or in an issue.
+
+#### What's new in 0.3.0
+
+- **Updates:** Settings > Update checks Op BOREAL's own release file at content.opboreal.ca. Offline it says it couldn't check. It never downloads or installs anything.
+- **Benchmarks:** results can be shared with Op BOREAL's own benchmark service, only after you switch sharing on, with a preview of exactly what is sent. No IP address is stored. System benchmarks (without AI) can be shared too.
+- **AI models:** the model list comes from the Op BOREAL catalog, with French descriptions, and a warning shows when the AI host is outside your local network.
+- **API reference:** named Op BOREAL, documents the language editor, and no longer loads fonts or features from outside servers.
+- Installs from this public repository.
+
+Full history: [CHANGELOG.md](https://github.com/opboreal/boreal-grid/blob/v0.3.0/CHANGELOG.md).
+
+#### Before you rely on it
+
+- No login: anyone on your network can use the dashboard. Use a network you trust, and don't expose port 1867 to the internet.
+- First-time setup needs internet.
+- The French text, including drug and safety text, has not been reviewed by a fluent reader yet.
+- Map base files, the benchmark tool and parts of the AI assistant still download from Project NOMAD's servers.
+- Tested on one Intel laptop with Ubuntu 26.04.1 so far; no Raspberry Pi 5 or N100 install yet.
+
+The full list is under "Known issues" in the run sheet.
+
+## Project NOMAD release notes
+
+Op BOREAL is built on Project NOMAD by Crosstalk Solutions, imported at version 1.35.3. These are Project NOMAD's own release notes up to that version, kept for reference. They describe Project NOMAD, not Op BOREAL: some features below, such as its updater and leaderboard, are switched off or replaced in Op BOREAL. Project NOMAD's newer releases are at [github.com/Crosstalk-Solutions/project-nomad](https://github.com/Crosstalk-Solutions/project-nomad/releases).
+
+### Version 1.35.3 - December 8, 2026
+
+#### Features
+
+#### Bug Fixes
+
+#### Improvements
 - **Dependencies**: update various dependencies to their latest versions to improve security and stability (#1727). Thanks @jakeaturner for the contribution!
 
-## Version 1.35.2 - November 24, 2026
+### Version 1.35.2 - November 24, 2026
 
-### Features
+#### Features
 
-### Bug Fixes
+#### Bug Fixes
 - **Apps**: keep a path UI location when editing an app, so the AI Assistant tile opens chat instead of the Ollama API, and repair rows already saved with the broken location (#1584, #1604). Thanks @FuryNocturn and @jakeaturner for the contribution!
 - **Collections**: repoint Military Medicine to its renamed ZIM (#1556). Thanks @suvenaga for the contribution!
 - **Collections**: keep installs, updates and cleanup working when openZIM renames a curated ZIM (#1561, #1588). Thanks @chriscrosstalk for the contribution!
@@ -30,23 +125,23 @@
 - **Translate**: stop crash-looping on CPUs without AVX, and show why translation is unavailable (#1527). Thanks @MiguelGalrao for the contribution!
 - **UI**: let the Service Logs sidebar link honor a custom URL (#1374). Thanks @Yi-111-a and @chriscrosstalk for the contribution!
 
-### Improvements
+#### Improvements
 - **Docs**: simplify the FAQ memory requirements section (#1430). Thanks @mdtasnimulhoque for the contribution!
 
-## Version 1.35.1 - October 5, 2026
+### Version 1.35.1 - October 5, 2026
 
-### Features
+#### Features
 
-### Bug Fixes
+#### Bug Fixes
 - **AI**: probe a model the list reports without vision before disabling image attachments, so `gemma3` accepts images again (#1409). Thanks @chriscrosstalk for the contribution!
 - **Translate**: forward upstream redirects instead of following them, so books open styled and their article links resolve (#1379). Thanks @chriscrosstalk for the contribution!
 - **Translate**: download every released language instead of crashing on pre-release models, and list all supported languages in the docs (#1405). Thanks @chriscrosstalk for the contribution!
 
-### Improvements
+#### Improvements
 
-## Version 1.35.0 - September 29, 2026
+### Version 1.35.0 - September 29, 2026
 
-### Features
+#### Features
 - **AI**: support local vision attachments in chat (#1288). Thanks @gabegraves and @chriscrosstalk for the contribution!
 - **AI**: show source document and date as citations under RAG answers (#1287). Thanks @chriscrosstalk for the contribution!
 - **AI**: budget the prompt and actually set the context window on a native Ollama chat path (#1253). Thanks @jakeaturner for the contribution!
@@ -62,7 +157,7 @@
 - **Maps**: full marker management (visibility, search/sort, per-marker icon and colour, coordinate navigation, delete confirmation) (#1291). Thanks @kennethbrewer3 and @chriscrosstalk for the contribution!
 - **Translate**: offline machine translation for the Information Library, shipped as a Supply Depot app (#1292). Thanks @chriscrosstalk for the contribution!
 
-### Bug Fixes
+#### Bug Fixes
 - **AI**: stop `<think>` output leaking into titles, chips, and the RAG rewrite (#1254). Thanks @jakeaturner for the contribution!
 - **AI**: report a failed Ollama model pull as a failure instead of a success (#1274). Thanks @chriscrosstalk for the contribution!
 - **AI**: don't probe the native embed endpoint on a non-Ollama backend (#1284). Thanks @chriscrosstalk for the contribution!
@@ -96,7 +191,7 @@
 - **UI**: restore dark mode text contrast (#1358). Thanks @Tiancheng-Xu for the contribution!
 - **ZIM**: resolve flavoured and non-English ZIMs in the update check (#1298). Thanks @chriscrosstalk for the contribution!
 
-### Improvements
+#### Improvements
 - **Brand**: replace the retired N.O.M.A.D. badge with the new logo (#1375). Thanks @chriscrosstalk for the contribution!
 - **CI**: add a weekly schedule trigger to collection URL validation (#1217). Thanks @cclavin for the contribution!
 - **Dashboard**: tighten the Drug Reference tile description (#1297). Thanks @chriscrosstalk for the contribution!
@@ -105,9 +200,9 @@
 - **Eval**: standardized RAG quality evaluation harness with a frozen corpus and golden question set (#1233). Thanks @jakeaturner for the contribution!
 - **Install**: add the Project NOMAD ASCII banner to the installer (#1310). Thanks @chriscrosstalk for the contribution!
 
-## Version 1.34.0 - August 4, 2026
+### Version 1.34.0 - August 4, 2026
 
-### Features
+#### Features
 - **AI**: nomad.md for custom instructions (#1127). Thanks @jakeaturner for the contribution!
 - **AI**: per-model thinking toggle with global default (off) (#1079). Thanks @chriscrosstalk for the contribution!
 - **API Documentation**: Auto-generating OpenAPI docs with Scalar UI (#1128). Thanks @jakeaturner for the contribution!
@@ -129,7 +224,7 @@
 - **Maps**: add notes input to map pin placement popup (#926). Thanks @chriscrosstalk for the contribution!
 - **RAG**: add subject/collection organization to knowledge base (#1063). Thanks @just-jbc for the contribution!
 
-### Bug Fixes
+#### Bug Fixes
 - **AI**: stream thinking from /v1 reasoning field + abort on client disconnect (#1078). Thanks @chriscrosstalk for the contribution!
 - **AI**: stop forcing HSA_OVERRIDE=11.0.0 on natively-supported AMD iGPUs (#1076). Thanks @chriscrosstalk for the contribution!
 - **AI**: set OLLAMA_IGPU_ENABLE on AMD provisioning so iGPUs are used (#1074). Thanks @chriscrosstalk for the contribution!
@@ -164,7 +259,7 @@
 - **UI**: add API reference link to the Settings sidebar. Thanks @jakeaturner for the contribution!
 - **Updater**: prune superseded images after update to reclaim disk (#1101). Thanks @chriscrosstalk for the contribution!
 
-### Improvements
+#### Improvements
 - **Brand**: add ™ to Project NOMAD wordmark on prominent surfaces. Thanks @chriscrosstalk for the contribution!
 - **Brand**: standardize brand name to Project NOMAD, retire backronym. Thanks @chriscrosstalk for the contribution!
 - **Build**: run drug reference codegen step (#1132). Thanks @jakeaturner for the contribution!
@@ -183,9 +278,9 @@
 - **Drug Reference**: make collections JSON the single source for curated data (#1130). Thanks @caweis for the contribution!
 - **Drug Reference**: tabbed redesign with grouped search, multi-select situations, and a disclaimer gate (#1137). Thanks @chriscrosstalk for the contribution!
 
-## Version 1.33.0 - June 23, 2026
+### Version 1.33.0 - June 23, 2026
 
-### Features
+#### Features
 - **Supply Depot — Custom Apps**: The Supply Depot is NOMAD's new home for installable apps, and it now lets you run your *own* custom Docker containers — not just the curated catalog. Specify an image, port mappings, volume binds, environment variables, and memory/CPU limits, and NOMAD spins it up as a managed sibling container. A live, debounced pre-flight check warns about port conflicts and resource limits as you type and hard-blocks unsafe configurations, with an "install anyway" override for warning-only cases (e.g. an untrusted registry or a `:latest` tag). Installed custom apps can be edited, updated (re-pull latest + recreate with a safe rollback if the new container fails), and removed (optionally deleting the image), and every installed app — curated or custom — gets per-container **Logs** and **Stats** modals. Host-path binds are hardened against escapes and logs/stats are scoped to NOMAD-managed containers only. Thanks @jakeaturner for the contribution!
 - **Supply Depot — Curated App Onboarding & Fixes**: Each curated app now ships with NOMAD-specific getting-started docs (first run, default logins, where data lives, what does and doesn't work offline), deep-linked from a **Manage › Docs** item on the card. Alongside it is a round of install fixes so the nine documented apps — Stirling PDF, File Browser, Calibre-Web, IT Tools, Excalidraw, Homebox, Vaultwarden, Jellyfin, Meshtastic Web — work out of the box: seeded logins instead of random passwords buried in logs, a bundled Calibre library, HTTPS-by-default where the app requires a secure context (Vaultwarden), corrected internal ports (Meshtastic Web), pre-created media folders (Jellyfin), and a swap to a maintained image (Homebox). You can now also **edit curated apps**, not just custom ones — edits are merged into the app's existing config (preserving advanced settings like GPU device requests) and flag the app so the seeder stops overwriting it, while untouched apps still receive catalog updates. Thanks @chriscrosstalk for the contribution!
 - **Automatic Core Updates**: NOMAD's own admin/core image can now update itself hands-off, gated by layered safety checks. It's opt-in and off by default, runs only inside a user-configured time window, and applies only same-major, strictly-newer GA releases (major bumps stay manual) past a configurable cool-off — behind pre-flight checks for the update sidecar, no in-flight updates/downloads/installs, and sufficient host disk. It auto-disables after repeated genuine failures, while transient offline release lookups are treated as harmless skips. Settings → Updates exposes the toggle, window, cool-off, and live status. This is the first leg of the auto-update trilogy. Thanks @jakeaturner for the contribution!
@@ -199,7 +294,7 @@
 - **Advanced Settings — Internet Test URL**: Added a new Advanced Settings page with an option to override the default internet test "beacon" URL (more advanced settings to come). Previously, overriding this URL required an ENV variable change and container restart. The legacy ENV variable is still respected if you've set it. Thanks @jakeaturner for the contribution!
 - **RAG**: Embedding jobs can now be cancelled, allowing users to clear stuck jobs that haven't explicitly failed. Thanks @jakeaturner for the contribution!
 
-### Bug Fixes
+#### Bug Fixes
 - **Storage**: When the admin storage volume is relocated to another disk, child apps (Kiwix, Ollama, Qdrant, Flatnotes, Kolibri) now automatically follow to the new location instead of mounting the old, empty path. The host storage root is now derived from the admin's actual mount, with an explicit `NOMAD_STORAGE_PATH` override and clearer compose comments. Thanks @chriscrosstalk for the fix!
 - **System**: A failed service update now rolls back to the previous container if the new one fails to start, so the service stays up on the old version instead of being left down. Also clears any stale leftover container so a retry can't wedge indefinitely. Thanks @chriscrosstalk for the fix!
 - **System**: Service install failures caused by a host port conflict (commonly a native Ollama install already on port 11434) now show a clear, actionable message with the exact commands to resolve it, instead of a raw Docker error. Thanks @chriscrosstalk for the fix!
@@ -220,7 +315,7 @@
 - **Security**: Hardened the private-URL/SSRF guard by replacing the regex blocklist with proper IP-range classification (`ipaddr.js`) and normalizing the host first. This blocks alternate IP encodings and trailing-dot bypasses (e.g. `localhost.`) while no longer over-blocking legitimate public addresses. RFC1918 ranges and bare LAN hostnames remain allowed for local appliances. Thanks @chriscrosstalk for the fix!
 - **Install**: Hardened the install script — the NVIDIA toolkit GPG step now runs non-interactively so it doesn't silently skip on non-TTY installs, and helper-script downloads now retry to reduce transient partial-install failures. Thanks @Gujiassh for the fix!
 
-### Improvements
+#### Improvements
 - **License & Docs**: Corrected the package license metadata to `Apache-2.0` (the project has been Apache-2.0 for some time), added a real project description, and fixed a dead Troubleshooting link plus several README typos. Thanks @aqilaziz for the contribution!
 - **Docs**: Fixed a few typos and punctuation in the README. Thanks @teccdev for the contribution!
 - **Dependencies**: Bumped React and React DOM. Thanks @jakeaturner for the contribution!
@@ -229,21 +324,21 @@
 - **Supply Depot**: Pinned all curated image versions to ensure consistent baseline deployments. Thanks @jakeaturner for the contribution!
 - **Supply Depot**: Bumped the default versions of CyberChef to 10.24.0 and Ollama to 0.24.0. Thanks @jakeaturner for the contribution!
 
-## Version 1.32.1 - May 27, 2026
+### Version 1.32.1 - May 27, 2026
 
-### Features
+#### Features
 
-### Bug Fixes
+#### Bug Fixes
 - fix(logging): also write production logs to stdout for docker visibility (#870). Thanks @chriscrosstalk for the contribution!
 - fix(KB): cursor on Always/Manual ingest policy buttons (#927). Thanks @chriscrosstalk for the contribution!
 
-### Improvements
+#### Improvements
 - perf(KB): swap Qdrant full-scroll for facet on source enumeration (#928). Thanks @chriscrosstalk for the contribution!
 - chore(deps): bump various dependencies. Thanks @jakeaturner for the contribution!
 
-## Version 1.32.0 - May 20, 2026
+### Version 1.32.0 - May 20, 2026
 
-### Features
+#### Features
 - **AI:** improved AMD GPU acceleration for Ollama via ROCm + HSA override (#804)
 - **chat:** confirm-on-switch + one-chat-model-at-a-time enforcement (#ffa70a5)
 - **content-manager:** add sortable file size column (#698), closes #685
@@ -265,7 +360,7 @@
 - **Maps:** regional map downloads via go-pmtiles extract (#780) (#94059b0)
 - **maps:** show map coordinates on mouse move (#786) (#08838b1)
 
-### Bug Fixes
+#### Bug Fixes
 - **AI:** add truncation DEBUG log (#e3b758f)
 - **AI:** improve remote Ollama url validation to prevent SSRF vulnerability (#989a401)
 - **AI:** pre-cap embed input + log fallback reason (#881) (#2dec5bf), closes #369 #670
@@ -310,11 +405,11 @@
 - **UI:** wire map file delete confirmation to API (#732) (#e561ce8)
 - **ZIM:** preserve co-existing Wikipedia corpora on cleanup (#884) (#5e2c599)
 
-### Improvements
+#### Improvements
 
-## Version 1.31.1 - April 21, 2026
+### Version 1.31.1 - April 21, 2026
 
-### Features
+#### Features
 - feat(content): custom ZIM library sources with pre-seeded mirrors (#593). Thanks @chriscrosstalk!
 - feat(content-manager): add sortable file size column (#698). Thanks @chriscrosstalk!
 - feat(ai-chat): allow cancelling in-progress model downloads (#701). Thanks @chriscrosstalk!
@@ -337,7 +432,7 @@
 - feat(KB): per-file ingest action + state indicator on Stored Files (§5) (#909). Thanks @chriscrosstalk!
 - feat(chat): confirm-on-switch + one-chat-model-at-a-time enforcement (#916). Thanks @chriscrosstalk!
 
-### Bug Fixes
+#### Bug Fixes
 - fix(downloads): stage downloads to .tmp to prevent Kiwix loading partial files (#448). Thanks @artbird309!
 - fix(security): close remaining security audit items 3 & 4 (CWE-918, CWE-209) (#552). Thanks @LuisMIguelFurlanettoSousa!
 - fix(ai-chat): add null check to model name (#645). Thanks @hestela!
@@ -385,7 +480,7 @@
 - fix(AI): improve remote Ollama url validation to prevent SSRF vuln (#920). Thanks @jakeaturner!
 - fix(models): correct inverted belongsTo keys on ChatMessage.session (#921). Thanks @jakeaturner!
 
-### Improvements
+#### Improvements
 - docs: add Community Add-Ons page with field manuals + W3Schools packs (#753). Thanks @chriscrosstalk!
 - docs: add map marker API reference (#783). Thanks @kennethbrewer3!
 - docs: require linked issue for non-trivial PRs (#799). Thanks @chriscrosstalk!
@@ -400,21 +495,21 @@
 - build(deps): bump protocol-buffers-schema from 3.6.0 to 3.6.1 in /admin (#736). Thanks @dependabot[bot]!
 - build(deps): bump protobufjs from 7.5.4 to 7.5.5 in /admin (#737). Thanks @dependabot[bot]!
 
-## Version 1.31.1 - April 21, 2026
+### Version 1.31.1 - April 21, 2026
 
-### Features
+#### Features
 - **AI Assistant**: Added improved support for AMD GPU acceleration for Ollama via ROCm + HSA override. Thanks @chriscrosstalk for the contribution!
 - **Content Explorer**: Added support for custom ZIM library sources and pre-seeded ZIM library mirrors in addition to the default Kiwix library. Thanks @chriscrosstalk for the contribution!
 - **Content Manager**: Content update sizes and downloads are now properly displayed in Active Downloads with progress bars and friendly names. Thanks @chriscrosstalk for the contribution!
 - **Maps**: Map regions can now be extracted and downloaded locally from PMTiles to avoid the need for a full global map download for users who only want specific regions. Thanks @bgauger for the contribution!
 
-### Bug Fixes
+#### Bug Fixes
 - **API**: Compression is now skipped for Server-Sent Events (SSE) responses to prevent issues with streaming endpoints. Thanks @chriscrosstalk for the fix!
 - **Maps**: Fixed logic issues with the global map banner display. Thanks @Gujiassh for the fix!
 - **Maps**: The selected map file is now properly deleted after confirming the action in the UI. Thanks @cuyua9 for the fix!
 - **System**: Fixed an issue where the a pending update could still be indicated in the UI even after the system was updated successfully. Thanks @jakeaturner for the fix!
 
-### Improvements
+#### Improvements
 - **Build**: The Command Center image now uses the VERSION build arg to write `app/version.json` with the current version for improved version tracking and debugging, even in RC environments. Thanks @chriscrosstalk for the contribution!
 - **Content Manager**: Added a sortable file size column to the ZIM files table in the Content Manager for easier management of storage space. Thanks @chriscrosstalk for the contribution!
 - **Dependencies**: All package.json dependencies have been pinned to specific versions to ensure stability and reduce the risk of unexpected breaking changes/supply-chain compromises from upstream packages. Thanks @jakeaturner for the contribution!
@@ -428,11 +523,11 @@
 - **RAG**: NOMAD now properly passed `num_ctx` and truncation to the Ollama embedding endpoint to ensure that the context window of the model is best utilized for embeddings. Thanks @chriscrosstalk for the contribution!
 - **RAG**: Added a manual start button for Qdrant and a self-healing mechanism for Qdrant's restart-policy to ensure that the vector database is running properly for embedding and retrieval tasks. Thanks @hestela for the contribution!
 
-## Version 1.31.1 - April 21, 2026
+### Version 1.31.1 - April 21, 2026
 
-### Features
+#### Features
 
-### Bug Fixes
+#### Bug Fixes
 - **AI Assistant**: In-progress model downloads can now be cancelled properly and the progress UI now matches that of file downloads. Thanks @chriscrosstalk for the contribution!
 - **AI Assistant**: Fixed an issue where the AI Assistant settings page could crash if a model object did not have a details property. Thanks @hestela for the fix!
 - **AI Assistant**: Fixed an issue with non-embeddable files being queued for embedding and flooding logs with errors. Thanks @sbruschke for the bug report and @chriscrosstalk for the fix!
@@ -447,16 +542,16 @@
 - **UI**: Fixed an issue with broken pagination for the Content Explorer that could cause some users to see a "No records found" message indefinitely. Thanks @johno10661 for the bug report and @chriscrosstalk for the fix!
 - **UI**: Fixed an issue where all storage devices could report as "NAS Storage" regardless of actual type. Thanks @bgauger for the fix!
 
-### Improvements
+#### Improvements
 - **AI Assistant**: Now uses the currently loaded model for query rewriting and chat title generation for improved performance and consistency. Thanks @hestela for the contribution!
 - **AI Assistant**: When a remote Ollama URL is configured, the Command Center will now attempt to stop NOMAD's local Ollama container to free up resources and avoid confusion. Thanks @chriscrosstalk for the contribution!
 - **Dependencies**: Updated various dependencies to close security vulnerabilities and improve stability
 - **Docs**: Added a "Community Add-Ons" page to the documentation to highlight some of the amazing community contributions that have been made since launch. Thanks @chriscrosstalk for the contribution!
 - **Privacy**: Added the appropriate environment variable to disable telemetry for the Qdrant container. Note that this will only take effect on new installations of if the Qdrant container is force re-installed on existing installations. Thanks @berkdamerc for the find and @chriscrosstalk for the contribution!
 
-## Version 1.31.0 - April 3, 2026
+### Version 1.31.0 - April 3, 2026
 
-### Features
+#### Features
 - **AI Assistant**: Added support for remote OpenAI-compatible hosts (e.g. Ollama, LM Studio, etc.) to support running models on seperate hardware from the Command Center host. Thanks @hestela for the contribution!
 - **AI Assistant**: Disabled Ollama Cloud support (not compatible with NOMAD's architecture) and added support for flash_attn to improve performance of compatible models. Thanks @hestela for the contribution!
 - **Information Library (Kiwix)**: The Kiwix container now uses an XML library file approach instead of a glob-based approach to inform the Kiwix container of available ZIM files. This allows for much more robust handling of ZIM files and avoids issues with the container failing to start due to incomplete/corrupt ZIM files being present in the storage directory. Thanks @jakeaturner for the contribution!
@@ -469,7 +564,7 @@
 - **UI**: Converted all PNGs to WEBP for reduced image sizes and improved performance. Thanks @hestela for the contribution!
 - **UI**: Added an Installed Models section to AI Assistant settings. Thanks @chriscrosstalk for the contribution!
 
-### Bug Fixes
+#### Bug Fixes
 - **Maps**: The maps API endpoints now properly check for "X-Forwarded-Proto" to support scenarios where the Command Center is behind a reverse proxy that terminates TLS. Thanks @davidgross for the fix!
 - **Maps**: Fixed an issue where the maps API endpoints could fail with an internal error if a hostname was used to access the Command Center instead of an IP address or localhost. Thanks @jakeaturner for the fix!
 - **Queue**: Increased the BullMQ lockDuration to prevent jobs from being killed prematurely on slower systems. Thanks @bgauger for the contribution!
@@ -479,7 +574,7 @@
 - **Security**: Improved URL validation logic for ZIM downloads to prevent SSRF vulnerabilities. Thanks @sebastiondev for the fix!
 - **UI**: Fixed the activity feed height in Easy Setup and added automatic scrolling to the latest message during installation. Thanks @chriscrosstalk for the contribution!
 
-### Improvements
+#### Improvements
 
 - **Dependencies**: Updated various dependencies to close security vulnerabilities and improve stability
 - **Docker**: NOMAD now adds 'com.docker.compose.project': 'project-nomad-managed' and 'io.project-nomad.managed': 'true' labels to all containers installed via the Command Center to improve compatibility with other Docker management tools and make it easier to identify and manage NOMAD containers. Thanks @techyogi for the contribution!
@@ -492,17 +587,17 @@
 - **Performance**: Added light caching of certain Docker socket interactions and custom AI Assistant name resolution to improve performance and reduce redundant calls to the Docker API. Thanks @jakeaturner for the contribution!
 - **Performance**: Switched to Inertia router navigation calls where appropriate to take advantage of Inertia's built-in caching and performance optimizations for a smoother user experience. Thanks @jakeaturner for the contribution!
 
-## Version 1.30.3 - March 25, 2026
+### Version 1.30.3 - March 25, 2026
 
-### Features
+#### Features
 
-### Bug Fixes
+#### Bug Fixes
 - **Benchmark**: Fixed an issue where CPU and Disk Write scores could be displayed as 0 if the measured values was less than half of the reference mark. Thanks @bortlesboat for the fix!
 - **Content Manager**: Fixed a missing API client method that was causing ZIM file deletions to fail. Thanks @LuisMIguelFurlanettoSousa for the fix!
 - **Install**: Fixed an issue where the install script could incorrectly report the Docker NVIDIA runtime as missing. Thanks @brenex for the fix!
 - **Support the Project**: Fixed a broken link to Rogue Support. Thanks @chriscrosstalk for the fix!
 
-### Improvements
+#### Improvements
 - **AI Assistant**: Improved error reporting and handling for model downloads. Thanks @chriscrosstalk for the contribution!
 - **AI Assistant**: Bumped the default version of Ollama installed to v0.18.1 to take advantage of the latest performance improvements and bug fixes.
 - **Apps**: Improved error reporting and handling for service installation failures. Thanks @trek-e for the contribution!
@@ -512,15 +607,15 @@
 - **Install**: Increased the retries limit for the MySQL service in Docker Compose to improve stability during installation on systems with slower performance. Thanks @dx4956 for the contribution!
 - **Install**: Fixed an issue where stale data could cause credentials mismatch in MySQL on reinstall. Thanks @chriscrosstalk for the fix!
 
-## Version 1.30.0 - March 20, 2026
+### Version 1.30.0 - March 20, 2026
 
-### Features
+#### Features
 - **Night Ops**: Added our most requested feature — a dark mode theme for the Command Center interface! Activate it from the footer and enjoy the sleek new look during your late-night missions. Thanks @chriscrosstalk for the contribution!
 - **Debug Info**: Added a new "Debug Info" modal accessible from the footer that provides detailed system and application information for troubleshooting and support. Thanks @chriscrosstalk for the contribution!
 - **Support the Project**: Added a new "Support the Project" page in settings with links to community resources, donation options, and ways to contribute.
 - **Install**: The main NOMAD image is now fully self-contained and directly usable with Docker Compose, allowing for more flexible and customizable installations without relying on external scripts. The image remains fully backwards compatible with existing installations, and the install script has been updated to reflect the simpler deployment process.
 
-### Bug Fixes
+#### Bug Fixes
 - **Settings**: Storage usage display now prefers real block devices over tempfs. Thanks @Bortlesboat for the fix!
 - **Settings**: Fixed an issue where device matching and mount entry deduplication logic could cause incorrect storage usage reporting and missing devices in storage displays.
 - **Maps**: The Maps page now respects the request protocol (http vs https) to ensure map tiles load correctly. Thanks @davidgross for the bug report!
@@ -531,7 +626,7 @@
 - **System Updates**: Fixed an issue where the update banner would persist even after the system was updated successfully. Thanks @chriscrosstalk for the fix!
 - **Performance**: Various small memory leak fixes and performance improvements across the UI to ensure a smoother experience.
 
-### Improvements
+#### Improvements
 - **Ollama**: Improved GPU detection logic to ensure the latest GPU config is always passed to the Ollama container on update
 - **Ollama**: The detected GPU type is now persisted in the database for more reliable configuration and troubleshooting across updates and restarts. Thanks @chriscrosstalk for the contribution!
 - **Downloads**: Users can now dismiss failed download notifications to reduce clutter in the UI. Thanks @chriscrosstalk for the contribution!
@@ -545,98 +640,98 @@
 - **Documentation**: Updated installation instructions to reflect the new option for manual deployment via Docker Compose without the install script.
 
 
-## Version 1.29.0 - March 11, 2026
+### Version 1.29.0 - March 11, 2026
 
-### Features
+#### Features
 - **AI Assistant**: Added improved user guidance for troubleshooting GPU pass-through issues
 - **AI Assistant**: The last used model is now automatically selected when a new chat is started
 - **Settings**: NOMAD now automatically performs nightly checks for available app updates, and users can select and apply updates from the Apps page in Settings
 
-### Bug Fixes
+#### Bug Fixes
 - **Settings**: Fixed an issue where the AI Assistant settings page would be shown in navigation even if the AI Assistant was not installed, thus causing 404 errors when clicked
 - **Security**: Path traversal and SSRF mitigations
 - **AI Assistant**: Fixed an issue that was causing intermittent failures saving chat session titles
 
-### Improvements
+#### Improvements
 - **AI Assistant**: Extensive performance improvements and improved RAG intelligence/context usage
 
-## Version 1.28.0 - March 5, 2026
+### Version 1.28.0 - March 5, 2026
 
-### Features
+#### Features
 - **RAG**: Added support for viewing active embedding jobs in the processing queue and improved job progress tracking with more granular status updates
 - **RAG**: Added support for removing documents from the knowledge base (deletion from Qdrant and local storage)
 
-### Bug Fixes
+#### Bug Fixes
 - **Install**: Fixed broken url's in install script and updated to prompt for Apache 2.0 license acceptance
 - **Docs**: Updated legal notices to reflect Apache 2.0 license and added Qdrant attribution
 - **Dependencies**: Various minor dependency updates to close security vulnerabilities
 
-### Improvements
+#### Improvements
 - **License**: Added Apache 2.0 license file to repository for clarity and legal compliance
 
-## Version 1.27.0 - March 4, 2026
+### Version 1.27.0 - March 4, 2026
 
-### Features
+#### Features
 - **Settings**: Added pagination support for Ollama model list
 - **Early Access Channel**: Allows users to opt in to receive early access builds with the latest features and improvements before they hit stable releases
 
-### Bug Fixes
+#### Bug Fixes
 
-### Improvements
+#### Improvements
 - **AI Assistant**: Improved chat performance by optimizing query rewriting and response streaming logic
 - **CI/CD**: Updated release workflows to support release candidate versions
 - **KV Store**: Improved type safety in KV store implementation
 
-## Version 1.26.0 - February 19, 2026
+### Version 1.26.0 - February 19, 2026
 
-### Features
+#### Features
 - **AI Assistant**: Added support for showing reasoning stream for models with thinking capabilities
 - **AI Assistant**: Added support for response streaming for improved UX
 
-### Bug Fixes
+#### Bug Fixes
 
-### Improvements
+#### Improvements
 
 
-## Version 1.25.2 - February 18, 2026
+### Version 1.25.2 - February 18, 2026
 
-### Features
+#### Features
 
-### Bug Fixes
+#### Bug Fixes
 - **AI Assistant**: Fixed an error from chat suggestions when no Ollama models are installed
 - **AI Assistant**: Improved discrete GPU detection logic
 - **UI**: Legacy links to /docs and /knowledge-base now gracefully redirect to the correct pages instead of showing 404 errors
 
-### Improvements
+#### Improvements
 - **AI Assistant**: Chat suggestions are now disabled by default to avoid overwhelming smaller hardware setups
 
-## Version 1.25.1 - February 12, 2026
+### Version 1.25.1 - February 12, 2026
 
-### Features
+#### Features
 
-### Bug Fixes
+#### Bug Fixes
 - **Settings**: Fix potential stale cache issue when checking for system updates
 - **Settings**: Improve user guidance during system updates
 
-### Improvements
+#### Improvements
 
 
-## Version 1.25.0 - February 12, 2026
+### Version 1.25.0 - February 12, 2026
 
-### Features
+#### Features
 - **Collections**: Complete overhaul of collection management with dynamic manifests, database tracking of installed resources, and improved UI for managing ZIM files and map assets
 - **Collections**: Added support for checking if newer versions of installed resources are available based on manifest data
-### Bug Fixes
+#### Bug Fixes
 - **Benchmark**: Improved error handling and status code propagation for better user feedback on submission failures
 - **Benchmark**: Fix a race condition in the sysbench container management that could lead to benchmark test failures
 
-### Improvements
+#### Improvements
 
 ---
 
-## Version 1.24.0 - February 10, 2026
+### Version 1.24.0 - February 10, 2026
 
-### 🚀 Features
+#### 🚀 Features
 
 - **AI Assistant**: Query rewriting for enhanced context retrieval
 - **AI Assistant**: Allow manual scan and resync of Knowledge Base
@@ -646,7 +741,7 @@
 - **System**: Cron job for automatic update checks
 - **Docs**: Polished documentation rendering with desert-themed components
 
-### 🐛 Bug Fixes
+#### 🐛 Bug Fixes
 
 - **AI Assistant**: Chat suggestion performance improvements
 - **AI Assistant**: Inline code rendering
@@ -658,7 +753,7 @@
 - **Downloads**: Sort active downloads by progress descending
 - **Docs**: Fix multiple broken internal links and route references
 
-### ✨ Improvements
+#### ✨ Improvements
 
 - **Docs**: Overhauled in-app documentation with sidebar ordering
 - **Docs**: Updated README with feature overview
@@ -666,16 +761,16 @@
 
 ---
 
-## Version 1.23.0 - February 5, 2026
+### Version 1.23.0 - February 5, 2026
 
-### 🚀 Features
+#### 🚀 Features
 
 - **Maps**: Maps now use full page by default
 - **Navigation**: Added "Back to Home" link on standard header pages
 - **AI**: Fuzzy search for AI models list
 - **UI**: Improved global error reporting with user notifications
 
-### 🐛 Bug Fixes
+#### 🐛 Bug Fixes
 
 - **Kiwix**: Avoid restarting the Kiwix container while download jobs are running
 - **Docker**: Ensure containers are fully removed on failed service install
@@ -683,20 +778,20 @@
 - **Curated Collections**: Prevent duplicate resources when fetching latest collections
 - **Content Tiers**: Rework tier system to dynamically determine install status on the server side
 
-### ✨ Improvements
+#### ✨ Improvements
 
 - **Docs**: Added pretty rendering for markdown tables in documentation pages
 
 ---
 
-## Version 1.22.0 - February 4, 2026
+### Version 1.22.0 - February 4, 2026
 
-### 🚀 Features
+#### 🚀 Features
 
 - **Content Manager**: Display friendly names (Title and Summary) instead of raw filenames for ZIM files
 - **AI Knowledge Base**: Automatically add NOMAD documentation to AI Knowledge Base on install
 
-### 🐛 Bug Fixes
+#### 🐛 Bug Fixes
 
 - **Maps**: Ensure map asset URLs resolve correctly when accessed via hostname
 - **Wikipedia**: Prevent loading spinner overlay during download
@@ -704,29 +799,29 @@
 - **AI Chat**: Hide chat button and page unless AI Assistant is actually installed
 - **Settings**: Rename confusing "Port" column to "Location" in Apps Settings
 
-### ✨ Improvements
+#### ✨ Improvements
 
 - **Ollama**: Cleanup model download logic and improve progress tracking
 
 ---
 
-## Version 1.21.0 - February 2, 2026
+### Version 1.21.0 - February 2, 2026
 
-### 🚀 Features
+#### 🚀 Features
 
 - **AI Assistant**: Built-in AI chat interface — no more separate Open WebUI app
 - **Knowledge Base**: Document upload with OCR, semantic search (RAG), and contextual AI responses via Qdrant
 - **Wikipedia Selector**: Dedicated Wikipedia content management with smart package selection
 - **GPU Support**: NVIDIA and AMD GPU passthrough for Ollama (faster AI inference)
 
-### 🐛 Bug Fixes
+#### 🐛 Bug Fixes
 
 - **Benchmark**: Detect Intel Arc Graphics on Core Ultra processors
 - **Easy Setup**: Remove built-in System Benchmark from wizard (now in Settings)
 - **Icons**: Switch to Tabler Icons for consistency, remove unused icon libraries
 - **Docker**: Avoid re-pulling existing images during install
 
-### ✨ Improvements
+#### ✨ Improvements
 
 - **Ollama**: Fallback list of recommended models if api.projectnomad.us is down
 - **Ollama/Qdrant**: Docker images pinned to specific versions for stability
@@ -735,62 +830,62 @@
 
 ---
 
-## Version 1.20.0 - January 28, 2026
+### Version 1.20.0 - January 28, 2026
 
-### 🚀 Features
+#### 🚀 Features
 
 - **Collections**: Expanded curated categories with more content and improved tier selection modal UX
 - **Legal**: Expanded Legal Notices and moved to bottom of Settings sidebar
 
-### 🐛 Bug Fixes
+#### 🐛 Bug Fixes
 
 - **Install**: Handle missing curl dependency on fresh Ubuntu installs
 - **Migrations**: Fix timestamp ordering for builder_tag migration
 
 ---
 
-## Version 1.19.0 - January 28, 2026
+### Version 1.19.0 - January 28, 2026
 
-### 🚀 Features
+#### 🚀 Features
 
 - **Benchmark**: Builder Tag system — claim leaderboard spots with NOMAD-themed tags (e.g., "Tactical-Llama-1234")
 - **Benchmark**: Full benchmark with AI now required for community sharing; HMAC-signed submissions
 - **Release Notes**: Subscribe to release notes via email
 - **Maps**: Automatically download base map assets if missing
 
-### 🐛 Bug Fixes
+#### 🐛 Bug Fixes
 
 - **System Info**: Fall back to fsSize when disk array is empty (fixes "No storage devices detected")
 
 ---
 
-## Version 1.18.0 - January 24, 2026
+### Version 1.18.0 - January 24, 2026
 
-### 🚀 Features
+#### 🚀 Features
 
 - **Collections**: Improved curated collections UX with persistent tier selection and submit-to-confirm workflow
 
-### 🐛 Bug Fixes
+#### 🐛 Bug Fixes
 
 - **Benchmark**: Fix AI benchmark connectivity (Docker container couldn't reach Ollama on host)
 - **Open WebUI**: Fix install status indicator
 
-### ✨ Improvements
+#### ✨ Improvements
 
 - **Docker**: Container URL resolution utility and networking improvements
 
 ---
 
-## Version 1.17.0 - January 23, 2026
+### Version 1.17.0 - January 23, 2026
 
-### 🚀 Features
+#### 🚀 Features
 
 - **System Benchmark**: Hardware scoring with NOMAD Score, circular gauges, and community leaderboard submission
 - **Dashboard**: User-friendly app names with "Powered by" open source attribution
 - **Settings**: Updated nomenclature and added tiered content collections to Settings pages
 - **Queues**: Support working all queues with a single command
 
-### 🐛 Bug Fixes
+#### 🐛 Bug Fixes
 
 - **Easy Setup**: Select valid primary disk for storage projection bar
 - **Docs**: Remove broken service links that pointed to invalid routes
@@ -800,24 +895,24 @@
 
 ---
 
-## Version 1.16.0 - January 20, 2026
+### Version 1.16.0 - January 20, 2026
 
-### 🚀 Features
+#### 🚀 Features
 
 - **Apps**: Force-reinstall option for installed applications
 - **Open WebUI**: Manage Ollama models directly from Command Center
 - **Easy Setup**: Show selected AI model size in storage projection bar
 
-### ✨ Improvements
+#### ✨ Improvements
 
 - **Curated Categories**: Improved fetching from GitHub
 - **Build**: Added dockerignore file
 
 ---
 
-## Version 1.15.0 - January 19, 2026
+### Version 1.15.0 - January 19, 2026
 
-### 🚀 Features
+#### 🚀 Features
 
 - **Easy Setup Wizard**: Redesigned Step 1 with user-friendly capability cards instead of app names
 - **Tiered Collections**: Category-based content collections with Essential, Standard, and Comprehensive tiers
@@ -825,7 +920,7 @@
 - **Windows Support**: Docker Desktop support for local development with platform detection and NOMAD_STORAGE_PATH env var
 - **Documentation**: Comprehensive in-app documentation (Home, Getting Started, FAQ, Use Cases)
 
-### ✨ Improvements
+#### ✨ Improvements
 
 - **Easy Setup**: Renamed step 3 label from "ZIM Files" to "Content"
 - **Notifications**: Fixed auto-dismiss not working due to stale closure
@@ -833,40 +928,40 @@
 
 ---
 
-## Version 1.14.0 - January 16, 2026
+### Version 1.14.0 - January 16, 2026
 
-### 🚀 Features
+#### 🚀 Features
 
 - **Collections**: Auto-fetch latest curated collections from GitHub
 
-### 🐛 Bug Fixes
+#### 🐛 Bug Fixes
 
 - **Docker**: Improved container state management
 
 ---
 
-## Version 1.13.0 - January 15, 2026
+### Version 1.13.0 - January 15, 2026
 
-### 🚀 Features
+#### 🚀 Features
 
 - **Easy Setup Wizard**: Initial implementation of the guided first-time setup experience
 - **Maps**: Enhanced missing assets warnings
 - **Apps**: Improved app cards with custom icons
 
-### 🐛 Bug Fixes
+#### 🐛 Bug Fixes
 
 - **Curated Collections**: UI tweaks
 - **Install**: Changed admin container pull_policy to always
 
 ---
 
-## Version 1.12.0 - 1.12.3 - December 24, 2025 - January 13, 2026
+### Version 1.12.0 - 1.12.3 - December 24, 2025 - January 13, 2026
 
-### 🚀 Features
+#### 🚀 Features
 
 - **System**: Check internet status on backend with custom test URL support
 
-### 🐛 Bug Fixes
+#### 🐛 Bug Fixes
 
 - **Admin**: Improved service install status management
 - **Admin**: Improved duplicate install request handling
@@ -884,56 +979,56 @@
 
 ---
 
-## Version 1.11.0 - 1.11.1 - December 24, 2025
+### Version 1.11.0 - 1.11.1 - December 24, 2025
 
-### 🚀 Features
+#### 🚀 Features
 
 - **Maps**: Curated map region collections
 - **Collections**: Map region collection definitions
 
-### 🐛 Bug Fixes
+#### 🐛 Bug Fixes
 
 - **Maps**: Fixed custom pmtiles file downloads
 - **Docs**: Documentation renderer fixes
 
 ---
 
-## Version 1.10.1 - December 5, 2025
+### Version 1.10.1 - December 5, 2025
 
-### ✨ Improvements
+#### ✨ Improvements
 - **Kiwix**: ZIM storage path improvements
 
 ---
 
-## Version 1.10.0 - December 5, 2025
+### Version 1.10.0 - December 5, 2025
 
-### 🚀 Features
+#### 🚀 Features
 
 - Disk info monitoring
 
-### ✨ Improvements
+#### ✨ Improvements
 
 - **Install**: Add Redis env variables to compose file
 - **Kiwix**: Initial download and setup
 
 ---
 
-## Version 1.9.0 - December 5, 2025
+### Version 1.9.0 - December 5, 2025
 
-### 🚀 Features
+#### 🚀 Features
 
 - Background job management with BullMQ
 
-### ✨ Improvements
+#### ✨ Improvements
 
 - **Install**: Character escaping in env variables
 - **Install**: Host env variable
 
 ---
 
-## Version 1.8.0 - December 5, 2025
+### Version 1.8.0 - December 5, 2025
 
-### 🚀 Features
+#### 🚀 Features
 
 - Alert and button styles redesign
 - System info page redesign
@@ -941,16 +1036,16 @@
 - Custom map and ZIM file downloads (WIP)
 - New maps system (WIP)
 
-### ✨ Improvements
+#### ✨ Improvements
 
 - **DockerService**: Cleanup old OSM stuff
 - **Install**: Standardize compose file names
 
 ---
 
-## Version 1.7.0 - December 5, 2025
+### Version 1.7.0 - December 5, 2025
 
-### 🚀 Features
+#### 🚀 Features
 
 - Alert and button styles redesign
 - System info page redesign
@@ -958,68 +1053,68 @@
 - Custom map and ZIM file downloads (WIP)
 - New maps system (WIP)
 
-### ✨ Improvements
+#### ✨ Improvements
 
 - **DockerService**: Cleanup old OSM stuff
 - **Install**: Standardize compose file names
 
 ---
 
-## Version 1.6.0 - November 18, 2025
+### Version 1.6.0 - November 18, 2025
 
-### 🚀 Features
+#### 🚀 Features
 
 - Added Kolibri to standard app library
 
-### ✨ Improvements
+#### ✨ Improvements
 
 - Standardize container names in management-compose
 
 ---
 
-## Version 1.5.0 - November 18, 2025
+### Version 1.5.0 - November 18, 2025
 
-### 🚀 Features
+#### 🚀 Features
 
 - Version footer and fix CI version handling
 
 ---
 
-## Version 1.4.0 - November 18, 2025
+### Version 1.4.0 - November 18, 2025
 
-### 🚀 Features
+#### 🚀 Features
 
 - **Services**: Friendly names and descriptions
 
-### ✨ Improvements
+#### ✨ Improvements
 
 - **Scripts**: Logs directory creation improvements
 - **Scripts**: Fix typo in management-compose file path
 
 ---
 
-## Version 1.3.0 - October 9, 2025
+### Version 1.3.0 - October 9, 2025
 
-### 🚀 New Features
+#### 🚀 New Features
 
 - Uninstall script now removes non-management NOMAD app containers
 
-### ✨ Improvements
+#### ✨ Improvements
 
 - **OpenStreetMap**: Apply dir permission fixes more robustly
 
 ---
 
-## Version 1.2.0 - October 7, 2025
+### Version 1.2.0 - October 7, 2025
 
-### 🚀 New Features
+#### 🚀 New Features
 
 - Added CyberChef to standard app library
 - Added Dozzle to core containers for enhanced logs and metrics
 - Added FlatNotes to standard app library
 - Uninstall helper script available
 
-### ✨ Improvements
+#### ✨ Improvements
 
 - **OpenStreetMap**:
     - Fixed directory paths and access issues
@@ -1031,16 +1126,16 @@
 
 ---
 
-## Version 1.1.0 - August 20, 2025
+### Version 1.1.0 - August 20, 2025
 
-### 🚀 New Features
+#### 🚀 New Features
 
 **OpenStreetMap Installation**
 - Added OpenStreetMap to installable applications
 - Automatically downloads and imports US Pacific region during installation.
 - Supports rendered tile caching for enhanced performance.
 
-### ✨ Improvements
+#### ✨ Improvements
 
 - **Apps**: Added start/stop/restart controls for each application container in settings
 - **ZIM Manager**: Error-handling/resumable downloads + enhanced UI
@@ -1049,19 +1144,19 @@
 - **UI**: Added general UI enhancements such as alerts and error dialogs
 - Standardized container naming to reduce potential for conflicts with existing containers on host system
 
-### ⚠️ Breaking Changes
+#### ⚠️ Breaking Changes
 
 - **Container Naming**: As a result of standardized container naming, it is recommend that you do a fresh install of Project NOMAD and any apps to avoid potential conflicts/duplication of containers
 
-### 📚 Documentation
+#### 📚 Documentation
 
 - Added release notes page
 
 ---
 
-## Version 1.0.1 - July 11, 2025
+### Version 1.0.1 - July 11, 2025
 
-### 🐛 Bug Fixes
+#### 🐛 Bug Fixes
 
 - **Docs**: Fixed doc rendering
 - **Install**: Fixed installation script URLs
@@ -1069,9 +1164,9 @@
 
 ---
 
-## Version 1.0.0 - July 11, 2025
+### Version 1.0.0 - July 11, 2025
 
-### 🚀 New Features
+#### 🚀 New Features
 
 - Initial alpha release for app installation and documentation
 - OpenWebUI, Ollama, Kiwix installation
@@ -1079,7 +1174,7 @@
 
 ---
 
-## Support
+### Support
 
 - **Discord:** [Join the Community](https://www.projectnomad.us/discord) — Get help, share your builds, and connect with other NOMAD users
 - **Bug Reports:** [GitHub Issues](https://github.com/Crosstalk-Solutions/project-nomad/issues)

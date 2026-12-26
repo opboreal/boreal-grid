@@ -1,6 +1,6 @@
 /*
  * Op BOREAL names shown in the dashboard (added by Op BOREAL).
- * Keep NOMAD credited: Op BOREAL is a downstream distribution of Project N.O.M.A.D.
+ * Keep NOMAD credited: Op BOREAL is a downstream distribution of Project NOMAD.
  *
  * Op BOREAL brand rule: the name is always
  * "Op BOREAL". BRAND_MARK carries the ™ and goes where the name stands beside
@@ -21,11 +21,11 @@ export const DASHBOARD_NAME = 'Op BOREAL Dashboard'
 export const DASHBOARD_LOCKUP = `${BRAND_MARK} Dashboard`
 export const LOGO_SRC = '/boreal-emblem.webp'
 export const LOGO_ALT = 'Op BOREAL logo'
-export const UPSTREAM_CREDIT = 'Built on Project N.O.M.A.D.'
+export const UPSTREAM_CREDIT = 'Built on Project NOMAD®'
 
 /** Alt text for the logo, in the interface language. */
 export const logoAlt = () => i18n.t('about:brand.logoAlt')
-/** "Built on Project N.O.M.A.D.", in the interface language. */
+/** "Built on Project NOMAD®", in the interface language. */
 export const upstreamCredit = () => i18n.t('about:brand.upstreamCredit')
 /** "Canadian Offline Resilience Initiative", in the interface language. */
 export const slogan = () => i18n.t('about:brand.slogan')

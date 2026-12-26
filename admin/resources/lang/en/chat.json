@@ -287,8 +287,8 @@
         "collection": "Collection",
         "active": "Active"
       },
-      "adminDocsGroup_one": "Project NOMAD documentation · {{formatted}} file",
-      "adminDocsGroup_other": "Project NOMAD documentation · {{formatted}} files",
+      "adminDocsGroup_one": "Op BOREAL documentation · {{formatted}} file",
+      "adminDocsGroup_other": "Op BOREAL documentation · {{formatted}} files",
       "collectionGroup_one": "{{name}} · {{formatted}} file",
       "collectionGroup_other": "{{name}} · {{formatted}} files",
       "warnings": {

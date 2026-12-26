@@ -50,7 +50,7 @@ Settings you can put in `bench/.env` before `./up.sh`:
 | `BOREAL_ALLOWED_DOWNLOAD_SITES` | `download.kiwix.org,content.opboreal.ca` | Default sites catalog packs may download from. The owner can change the list in Settings > Advanced |
 | `BOREAL_BENCHMARK_URL` | `https://benchmarks.opboreal.ca` | Op BOREAL benchmark service. Results go there only after the owner switches sharing on in Settings > Benchmark and presses Share. |
 | `BOREAL_RELEASES_URL` | `https://content.opboreal.ca/catalog/releases/latest.json` | Release file read by Settings > Update. Read only; nothing is installed. |
-| `BOREAL_NOMAD_LEADERBOARD` | `false` | Hidden option: also offer sharing with Project N.O.M.A.D.'s community leaderboard. |
+| `BOREAL_NOMAD_LEADERBOARD` | `false` | Hidden option: also offer sharing with Project NOMAD's community leaderboard. |
 
 ## Building for x86 and ARM, or where the network is locked down
 

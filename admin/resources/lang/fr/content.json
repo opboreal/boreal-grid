@@ -74,7 +74,7 @@
     "uninstallTitle": "Désinstaller {{name}}?",
     "uninstallTitleGeneric": "Désinstaller un ensemble de créateurs",
     "uninstallPack": "Désinstaller l’ensemble",
-    "uninstallBody": "Les vidéos téléchargées ({{size}}) seront retirées de ce NOMAD. Vous pourrez réinstaller l’ensemble en tout temps.",
+    "uninstallBody": "Les vidéos téléchargées ({{size}}) seront retirées de ce nœud. Vous pourrez réinstaller l’ensemble en tout temps.",
     "videosAndSize_one": "{{count}} vidéo · {{size}}",
     "videosAndSize_many": "{{count}} vidéos · {{size}}",
     "videosAndSize_other": "{{count}} vidéos · {{size}}"

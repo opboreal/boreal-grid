@@ -8,7 +8,27 @@ this was forked from).
 Numbering: `0.MINOR.PATCH` until the first field release. A new MINOR for each set of changes that is
 tested on the bench (or that needs a fresh install); a new PATCH for fixes on top of it.
 
-## 0.4.0 (not released yet)
+## 0.4.1
+
+- No database migration and no fresh install: `git pull --ff-only`, then `bench/up.sh` (it rebuilds the dashboard image).
+- Dashboard FAQ: maintenance answers use Op BOREAL's bench scripts (`smoke-test.sh`, `down.sh`, `up.sh`, `uninstall.sh`)
+  and say not to use Project NOMAD's scripts, which manage NOMAD, not Op BOREAL.
+- Easy Setup and downloads: an AI model download that is waiting to retry now shows as queued, not "Download failed".
+- Smoke test waits up to two minutes for the dashboard to start before checking (`BOREAL_WAIT`, `0` to skip),
+  so running it straight after `./up.sh` no longer reports a healthy install as nine failures.
+- Upstream name: "Project N.O.M.A.D." is now written "Project NOMAD", as Crosstalk Solutions asked (the
+  acronym is retired). Project NOMAD® carries ® at its first prominent mention (dashboard credit line, Legal
+  page, README, NOTICE), and TRADEMARKS.md says it is a registered US trademark of its owner.
+- Help pages (dashboard docs) describe Op BOREAL rather than Project NOMAD: install and supported hardware,
+  manual updates, benchmark sharing with Op BOREAL, the no-login warning, Op BOREAL paths and ports, and issues
+  on boreal-grid. About has a "Built on Project NOMAD®" section; Release Notes list Op BOREAL's versions first,
+  with Project NOMAD's notes kept below as upstream history. English only, apart from the home page.
+- Settings > Support the Project: a "Support Op BOREAL" section comes first (Ko-fi, first goal CA$2,500, first
+  languages Inuktut, Dënesųłiné and Plains Cree by community translators), with Project NOMAD's own support
+  content kept below and labelled as Project NOMAD's. Settings messages that called the node "NOMAD" now say
+  node or Op BOREAL.
+
+## 0.4.0 (2026-12-24)
 
 - Trademark policy: `TRADEMARKS.md` (and a French draft, `TRADEMARKS.fr.md`) says how the Op BOREAL name
   and logos may be used. The code stays Apache 2.0; forks and modified builds use their own name and logo.
@@ -34,7 +54,7 @@ tested on the bench (or that needs a fresh install); a new PATCH for fixes on to
 
 - Benchmarks: results can be shared with Op BOREAL's own benchmark service (`services/benchmark-receiver`), only after the
   owner switches sharing on, with a preview of exactly what is sent. System benchmarks (no AI) can be shared too.
-  Sharing with Project N.O.M.A.D.'s leaderboard is off and hidden unless the node runs with `BOREAL_NOMAD_LEADERBOARD=true`.
+  Sharing with Project NOMAD's leaderboard is off and hidden unless the node runs with `BOREAL_NOMAD_LEADERBOARD=true`.
   The score is called the Op BOREAL Score; it uses NOMAD's Score v2 formula, so the numbers match NOMAD's.
 - Settings > Update checks Op BOREAL's release file (`catalog/releases/latest.json`, published at content.opboreal.ca)
   instead of always saying "up to date". Offline it says it couldn't check. It never downloads or installs anything.

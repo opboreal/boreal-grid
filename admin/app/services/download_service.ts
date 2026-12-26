@@ -97,14 +97,20 @@ export class DownloadService {
       }
     })
 
-    const modelDownloads = modelTagged.map(({ job }) => ({
+    // Op BOREAL (2026-12-24): report the job's real state. A model download dispatched
+    // while the AI Assistant is still installing fails its first attempts ("Ollama service
+    // is not installed or running") and BullMQ keeps that failedReason while the job waits
+    // to retry (state 'delayed'). Deriving the status from failedReason showed those
+    // retries as "Download failed" in Easy Setup, though the download starts by itself
+    // once Ollama is up. Only a job BullMQ has given up on (state 'failed') is failed.
+    const modelDownloads = modelTagged.map(({ job, state }) => ({
       jobId: job.id!.toString(),
       url: job.data.modelName || 'Unknown Model',
       progress: parseInt(job.progress.toString(), 10),
       filepath: job.data.modelName || 'Unknown Model',
       filetype: 'model',
-      status: (job.failedReason ? 'failed' : 'active') as 'active' | 'failed',
-      failedReason: job.failedReason || undefined,
+      status: state,
+      failedReason: state === 'failed' ? job.failedReason || undefined : undefined,
     }))
 
     // FDA drug dataset — DOWNLOAD phase only, collapsed to ONE card. The job fans

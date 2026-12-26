@@ -397,7 +397,7 @@ export class BenchmarkService {
   async submitToRepository(benchmarkId?: string, anonymous?: boolean): Promise<RepositorySubmitResponse> {
     if (!BOREAL_NOMAD_LEADERBOARD) {
       throw Object.assign(
-        submitError('Sharing with the Project N.O.M.A.D. leaderboard is not switched on for this node.', 'benchmark.nomadLeaderboardOff'),
+        submitError('Sharing with the Project NOMAD leaderboard is not switched on for this node.', 'benchmark.nomadLeaderboardOff'),
         { statusCode: 404 }
       )
     }

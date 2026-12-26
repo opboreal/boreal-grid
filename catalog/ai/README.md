@@ -1,6 +1,6 @@
 # AI model list
 
-`models.json` is the list of local AI models offered in Settings > Models. It uses Project N.O.M.A.D.'s model list format (`admin/types/ollama.ts`), plus:
+`models.json` is the list of local AI models offered in Settings > Models. It uses Project NOMAD's model list format (`admin/types/ollama.ts`), plus:
 
 - `recommended_order`: the dashboard's three recommended models are the three lowest numbers, in that order (NOMAD picks the most downloaded).
 - `description_fr`: French description, used when the node's default language is French.

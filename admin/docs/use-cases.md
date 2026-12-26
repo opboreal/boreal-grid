@@ -1,12 +1,12 @@
-# What Can You Do With NOMAD?
+# What Can You Do With Op BOREAL?
 
-NOMAD is designed to be your information lifeline when internet isn't available. Here's how different people use it.
+Op BOREAL is designed to be your information lifeline when internet isn't available. Here's how different people use it.
 
 ---
 
 ## Emergency Preparedness
 
-When disasters strike, internet and cell service often go down first. NOMAD keeps critical information at your fingertips.
+When disasters strike, internet and cell service often go down first. Op BOREAL keeps critical information at your fingertips.
 
 **What you can do:**
 - Look up first aid and emergency medical procedures
@@ -112,14 +112,14 @@ Some people simply prefer to keep their searches and questions private.
 **What you can do:**
 - Search Wikipedia without being tracked
 - Ask AI questions that stay on your own hardware
-- Upload sensitive documents to the Knowledge Base — they never leave your server
+- Upload sensitive documents to the Knowledge Base — they never leave your node
 - Learn about sensitive topics privately
 - Keep your intellectual curiosity to yourself
 
 **How it works:**
-- All data stays on your server
+- All data stays on your node
 - No search history sent to companies
-- No AI conversations leave your network — the AI chat is built into the Command Center
+- No AI conversations leave your network — the AI chat is built into the dashboard
 - All Knowledge Base processing happens locally
 - You control your own information
 
@@ -181,21 +181,21 @@ Storage is limited. Focus on:
 Add your own documents to the [Knowledge Base](/knowledge-base) — emergency plans, technical manuals, curriculum guides, or research papers. The AI can reference these when you ask questions.
 
 ### Step 4: Download While You Can
-Keep your server updated while you have internet. You never know when you'll need to go offline.
+Keep your node updated while you have internet. You never know when you'll need to go offline.
 
 ### Step 5: Practice
-Try using NOMAD before you need it. Familiarity with the tools makes them more useful in a crisis.
+Try using Op BOREAL before you need it. Familiarity with the tools makes them more useful in a crisis.
 
 ---
 
 ## Need Something Specific?
 
-NOMAD content is customizable. If you don't see what you need:
+Op BOREAL content is customizable. If you don't see what you need:
 
 1. **Browse [Content Explorer](/settings/zim/remote-explorer)** — Thousands of ZIM files including Wikipedia packages
 2. **Check [Content Manager](/settings/zim)** — Manage your installed content
 3. **Browse Kolibri channels** — Educational content for many subjects
 4. **Upload your own documents** — Add files to the [Knowledge Base](/knowledge-base) for AI-aware reference
-5. **Request features** — Let us know what content would help you on [Discord](https://www.projectnomad.us/discord)
+5. **Request content or features** — Tell us what would help you in an issue on [github.com/opboreal/boreal-grid](https://github.com/opboreal/boreal-grid/issues)
 
-Your offline server, your content choices.
+Your offline node, your content choices.

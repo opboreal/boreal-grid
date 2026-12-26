@@ -1,6 +1,6 @@
 # Op BOREAL content catalog
 
-Status: on `main` (first drafted on branch `content/boreal-catalog`). Built 2026-12-15 from Op BOREAL's content inventory (its "can ship now" list) and checked against Project N.O.M.A.D. at commit `f0786a0` (8 Dec 2026).
+Status: on `main` (first drafted on branch `content/boreal-catalog`). Built 2026-12-15 from Op BOREAL's content inventory (its "can ship now" list) and checked against Project NOMAD at commit `f0786a0` (8 Dec 2026).
 
 These files tell an Op BOREAL node what content it can download. They use the same JSON layout as NOMAD's `collections/` folder, so a copy of NOMAD can read them once its catalog addresses point here.
 
@@ -153,4 +153,4 @@ These are open-licensed but exist only as web pages or datasets, not as packs a 
 
 ## Credit
 
-The file layout follows Project N.O.M.A.D. by Crosstalk Solutions (Apache License 2.0). Pack ids, addresses, versions and sizes for packs NOMAD also lists come from its `collections/` files at commit `f0786a0`. Names, descriptions, French text, licence records and the Canadian map packs are BOREAL's own. No NOMAD code is copied here; when NOMAD's code is brought into this repository, its LICENSE and notices come with it.
+The file layout follows Project NOMAD by Crosstalk Solutions (Apache License 2.0). Pack ids, addresses, versions and sizes for packs NOMAD also lists come from its `collections/` files at commit `f0786a0`. Names, descriptions, French text, licence records and the Canadian map packs are BOREAL's own. No NOMAD code is copied here; when NOMAD's code is brought into this repository, its LICENSE and notices come with it.

@@ -70,7 +70,7 @@
     "uninstallTitle": "Uninstall {{name}}?",
     "uninstallTitleGeneric": "Uninstall Creator Pack",
     "uninstallPack": "Uninstall pack",
-    "uninstallBody": "This removes the downloaded videos ({{size}}) from this NOMAD. You can reinstall the pack anytime.",
+    "uninstallBody": "This removes the downloaded videos ({{size}}) from this node. You can reinstall the pack anytime.",
     "videosAndSize_one": "{{count}} video · {{size}}",
     "videosAndSize_other": "{{count}} videos · {{size}}"
   },

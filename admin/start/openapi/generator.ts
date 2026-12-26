@@ -59,7 +59,7 @@ export function buildOpenApiDocument(force = false): JsonObject {
       // Modified by Op BOREAL (2026-12-22): name and description.
       title: 'Op BOREAL Dashboard API',
       description:
-        'HTTP API of the Op BOREAL dashboard on this node, built on Project N.O.M.A.D.\'s admin API. ' +
+        'HTTP API of the Op BOREAL dashboard on this node, built on Project NOMAD\'s admin API. ' +
         'Generated from the application routes and VineJS validators. Requests go to this node only.',
       version: SystemService.getAppVersion(),
     },

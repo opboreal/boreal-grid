@@ -2,41 +2,41 @@
 
 ## General Questions
 
-### What is NOMAD?
-NOMAD is a personal server that gives you access to knowledge, education, and AI assistance without requiring an internet connection. It runs on your own hardware, keeping your data private and accessible anytime.
+### What is Op BOREAL?
+Op BOREAL is a Canadian, open-source, offline-first resilience node: a small computer on your own network that gives you knowledge, maps, education and tools without an internet connection, in English and French. It runs on your own hardware, keeping your data private and accessible anytime.
 
-### Do I need internet to use NOMAD?
+Op BOREAL is built on [Project NOMAD®](https://github.com/Crosstalk-Solutions/project-nomad) by Crosstalk Solutions, under the Apache License 2.0. See [About](/docs/about) for what comes from each.
+
+### Do I need internet to use Op BOREAL?
 No — that's the whole point. Once your content is downloaded, everything works offline. You only need internet to:
 - Download new content
 - Update the software
 - Sync the latest versions of Wikipedia, maps, etc.
 
-### What operating system does NOMAD need?
-Debian-based Linux. **Ubuntu 26.04 LTS is what we recommend and test on** for new installs.
+### What operating system does Op BOREAL need?
+Any 64-bit Linux that runs Docker Engine with Compose v2. **Ubuntu, Debian and Raspberry Pi OS are the main path**, and so far Op BOREAL has been tested on Ubuntu 26.04.1. Other distributions such as Mint, Fedora or Arch are community supported.
 
-Ubuntu 24.04 LTS and Debian 12 are also supported, so there is no need to reinstall if you are already on one of those. Windows users can follow the [WSL2 guide](https://www.projectnomad.us/install/wsl2), which is community-supported.
+Windows and macOS are not supported. Op BOREAL does not need a desktop environment, since everything is used through a browser.
 
-macOS and non-Debian distributions like Fedora or Arch are not officially supported. NOMAD does not need a desktop environment, so Ubuntu Server is a fine choice if you are comfortable at the terminal.
-
-For a full walkthrough including the Ubuntu install itself, see the [Installation Guide](https://www.projectnomad.us/install).
+For a step-by-step install, follow the [install run sheet](https://github.com/opboreal/boreal-grid/blob/main/docs/run-sheet/INSTALL.en.md). It is still a draft for testers.
 
 ### What hardware do I need?
-NOMAD is designed for capable hardware, especially if you want to use the AI features. Recommended:
-- Modern multi-core CPU (AMD Ryzen 7 with Radeon graphics is the community sweet spot)
-- 16GB+ RAM (32GB+ for best AI performance)
-- SSD storage (size depends on content — 500GB minimum, 1TB+ recommended)
-- NVIDIA or AMD GPU recommended for faster AI responses
+For a Base node (offline reference, maps, notes and other tools), Op BOREAL supports two kits:
+- **Raspberry Pi 5 with 8 GB** and an NVMe SSD
+- **An Intel N100-class mini PC**
 
-**For detailed build recommendations at three price points ($150–$1,000+), see the [Hardware Guide](https://www.projectnomad.us/hardware).**
+Other 64-bit Intel, AMD or ARM computers may work and are community supported. Plan for storage by the content you want: 100 GB or more for Wikipedia and maps.
+
+The AI Assistant is the exception. It needs a more powerful machine, ideally with an NVIDIA or AMD graphics card, and 16 GB of memory or more. Project NOMAD's [Hardware Guide](https://www.projectnomad.us/hardware) has AI-capable builds at three price points.
 
 ### How much RAM do I need?
 
 **Without the AI Assistant, the whole stack sits under 1GB.** Measured on a running
-install: the Command Center 241MB, MySQL 444MB, Redis 9MB, Kiwix 101MB, and the
+Project NOMAD install, which Op BOREAL is built on: the dashboard 241MB, MySQL 444MB, Redis 9MB, Kiwix 101MB, and the
 knowledge base index 155MB. That is why 4GB is a real minimum rather than a
 defensive one.
 
-**The AI is the variable, and it is the model rather than NOMAD.** Ollama idles at
+**The AI is the variable, and it is the model rather than Op BOREAL.** Ollama idles at
 roughly 1.2GB, and a model needs about its download size resident while it answers,
 so an 8B model at ~4.6GB wants about that much on top. **8GB is workable for a small model, 16GB is comfortable, and 32GB is the recommendation if you want to run larger ones.**
 
@@ -47,16 +47,16 @@ RAM, which is why a CPU-only box needs more of it.
 
 ### How much storage do I need?
 
-**To install NOMAD itself: about 5GB, so leave 10GB free.** That covers the
-Command Center and its database, before any content. Adding the AI Assistant
+**To install Op BOREAL itself: about 5GB, so leave 10GB free.** That covers the
+dashboard and its database, before any content. Adding the AI Assistant
 brings the total to roughly 25GB, because Ollama and a general-purpose model are
 both large.
 
 After that it depends entirely on what you download:
-- Full Wikipedia: ~95GB
-- Khan Academy courses: ~50GB
+- Full Wikipedia with images: ~124GB (without images: ~53GB)
+- Khan Academy courses in Kolibri: ~50GB
 - Medical references: ~500MB
-- US state maps: ~2-3GB each
+- Maps: depends on the region; the Maps Manager shows each size before you download
 - AI models: 10-40GB depending on model
 
 Start with essentials and add more as needed.
@@ -85,7 +85,7 @@ Content is as current as when it was last downloaded. Wikipedia snapshots are ty
 ### Can I add my own files?
 Yes — with the Knowledge Base. Upload PDFs, text files, and other documents to the [Knowledge Base](/knowledge-base), and the AI can reference them when answering your questions. This uses semantic search to find relevant information from your uploaded files.
 
-For Kiwix content, NOMAD uses standard ZIM files. For educational content, Kolibri uses its own channel format.
+For Kiwix content, Op BOREAL uses standard ZIM files. For educational content, Kolibri uses its own channel format.
 
 ### What are curated collection tiers?
 When selecting content in the Easy Setup wizard or Content Explorer, collections are organized into three tiers:
@@ -100,7 +100,7 @@ This helps you balance content coverage against storage usage.
 ## AI Questions
 
 ### How do I use the AI chat?
-1. Go to [AI Chat](/chat) from the Command Center
+1. Go to [AI Chat](/chat) from the dashboard
 2. Type your question or request
 3. The AI responds in conversational style
 
@@ -114,15 +114,17 @@ The AI must be installed first — enable it during Easy Setup or install it fro
 
 You can also remove documents from the Knowledge Base when they're no longer needed.
 
-NOMAD documentation is automatically added to the Knowledge Base when the AI Assistant is installed.
+This documentation is automatically added to the Knowledge Base when the AI Assistant is installed.
 
 ### What is the System Benchmark?
-The System Benchmark tests your hardware performance and generates a NOMAD Score — a weighted composite of CPU, memory, disk, and AI performance. You can create a Builder Tag (a NOMAD-themed identity like "Tactical-Llama-1234") and share your results with the [community leaderboard](https://benchmark.projectnomad.us).
+The System Benchmark tests your hardware performance and gives an Op BOREAL Score, a weighted composite of CPU, memory, disk, and AI performance. The score uses Project NOMAD's Score v2 formula.
+
+Sharing is off until you switch it on. Once it is on, you can share a result with Op BOREAL, under a Builder Tag or anonymously, and the page shows exactly what will be sent before you press Share. Shared results help Op BOREAL choose which hardware to recommend and are listed at [benchmarks.opboreal.ca](https://benchmarks.opboreal.ca).
 
 Go to **[System Benchmark →](/settings/benchmark)** to run one.
 
-### What is the Early Access Channel?
-The Early Access Channel lets you opt in to receive release candidate builds with the latest features and improvements before they hit stable releases. You can enable or disable it from **Settings → Check for Updates**. Early access builds may contain bugs — if you prefer stability, stay on the stable channel.
+### Is there an early access channel?
+Not in Op BOREAL. Project NOMAD's early access channel is switched off, because it would install Project NOMAD over Op BOREAL. Versions marked pre-release in the [Release Notes](/docs/release-notes) are Op BOREAL's test versions.
 
 ---
 
@@ -133,7 +135,7 @@ The Early Access Channel lets you opt in to receive release candidate builds wit
 **Try these steps:**
 1. Wait 30 seconds — some features take time to start
 2. Refresh the page (Ctrl+R or Cmd+R)
-3. Go back to the Command Center and try again
+3. Go back to the dashboard and try again
 4. Check Settings → System to see if the service is running
 5. Try restarting the service (Stop, then Start in the Supply Depot)
 
@@ -167,19 +169,19 @@ Local AI requires significant computing power. To improve speed:
 
 ### How do I enable GPU acceleration for AI?
 
-NOMAD automatically detects NVIDIA GPUs when the NVIDIA Container Toolkit is installed on the host system. To set up GPU acceleration:
+Op BOREAL detects NVIDIA GPUs when the NVIDIA Container Toolkit is installed on the host system. Op BOREAL's install doesn't set up the driver or the toolkit for you. To set up GPU acceleration:
 
 1. **Install an NVIDIA GPU** in your server (if not already present)
 2. **Install the NVIDIA Container Toolkit** on the host — follow the [official installation guide](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
 3. **Reinstall the AI Assistant** — Go to [Supply Depot](/supply-depot), find AI Assistant, and click **Force Reinstall**
 
-NOMAD will detect the GPU during installation and configure the AI to use it automatically. You'll see "NVIDIA container runtime detected" in the installation progress.
+Op BOREAL will detect the GPU during installation and configure the AI to use it automatically. You'll see "NVIDIA container runtime detected" in the installation progress.
 
 **Tip:** Run a [System Benchmark](/settings/benchmark) before and after to see the difference. GPU-accelerated systems typically see 100+ tokens per second vs 10-15 on CPU only.
 
 ### I added/changed my GPU but AI is still slow
 
-When you add or swap a GPU, NOMAD needs to reconfigure the AI container to use it:
+When you add or swap a GPU, Op BOREAL needs to reconfigure the AI container to use it:
 
 1. Make sure the **NVIDIA Container Toolkit** is installed on the host
 2. Go to **[Supply Depot](/supply-depot)**
@@ -189,7 +191,7 @@ Force Reinstall recreates the AI container with GPU support enabled. Without thi
 
 ### I see a "GPU passthrough not working" warning
 
-NOMAD checks whether your GPU is actually accessible inside the AI container. If a GPU is detected on the host but isn't working inside the container, you'll see a warning banner on the System Information and AI Settings pages. Click the **"Fix: Reinstall AI Assistant"** button to recreate the container with proper GPU access. This preserves your downloaded AI models.
+Op BOREAL checks whether your GPU is actually accessible inside the AI container. If a GPU is detected on the host but isn't working inside the container, you'll see a warning banner on the System Information and AI Settings pages. Click the **"Fix: Reinstall AI Assistant"** button to recreate the container with proper GPU access. This preserves your downloaded AI models.
 
 ### AI Chat not available
 
@@ -207,14 +209,14 @@ If a document upload appears stuck in the Knowledge Base:
 3. Try uploading a smaller document to verify the system is working
 4. Check **Settings → System** for any error messages
 
-### Benchmark won't submit to leaderboard
+### Benchmark won't share
 
-To share results with the community leaderboard:
-- You must run a **Full Benchmark** (not System Only or AI Only)
-- The benchmark must include AI results (AI Assistant must be installed and working)
-- Your score must be higher than any previous submission from the same hardware
+To share results with Op BOREAL:
+- Switch sharing on in **[Settings → Benchmark](/settings/benchmark)**
+- Run a **Full Benchmark** with the AI Assistant installed, or a **System Benchmark**. AI Only results can't be shared
+- The node needs an internet connection when you press Share
 
-If submission fails, check the error message for details.
+If sharing fails, check the error message for details.
 
 ### "Service unavailable" or connection errors
 
@@ -235,11 +237,11 @@ If the problem persists:
 
 ### The server won't start
 
-If you can't access the Command Center at all:
-1. Verify the server hardware is powered on
+If you can't reach the dashboard at all:
+1. Verify the node is powered on
 2. Check network connectivity
-3. Try accessing directly via the server's IP address
-4. Check server logs if you have console access
+3. Try the node's IP address directly, on port 1867 (for example `http://192.168.1.50:1867`)
+4. On the node itself, run the smoke test (see Command-Line Maintenance below) or look at the logs at `http://localhost:19999`
 
 ### I forgot my Kolibri password
 
@@ -251,11 +253,8 @@ Kolibri passwords are managed separately:
 
 ## Updates and Maintenance
 
-### How do I update NOMAD?
-1. Go to **Settings → Check for Updates**
-2. If an update is available, click to install
-3. The system will download updates and restart automatically
-4. This typically takes 2-5 minutes
+### How do I update Op BOREAL?
+**[Settings → Check for Updates](/settings/update)** tells you when a newer version exists and links to its release notes. Op BOREAL never installs a new version by itself. During testing (before version 1.0), you update by hand on the node, as each version's release notes describe; the [Updates guide](/docs/updates) has the commands.
 
 ### Should I update regularly?
 Yes, while you have internet access. Updates include:
@@ -264,8 +263,8 @@ Yes, while you have internet access. Updates include:
 - Security improvements
 - Performance enhancements
 
-### Can NOMAD update itself automatically?
-Yes. NOMAD can keep its software, its installed apps, and its content current on its own. Automatic updates are **opt-in and off by default** — you turn on what you want from **Settings → Updates** (and, for apps, a per-app toggle in the Supply Depot). They only run inside a time window you choose, after safety checks, and never apply major version jumps automatically. See the **[Updates guide](/docs/updates)** for a full walkthrough.
+### Can Op BOREAL update itself automatically?
+Not Op BOREAL itself. Installed apps and content can update automatically: this is **opt-in and off by default**, and you turn it on from **[Settings → Check for Updates](/settings/update)** (and, for apps, a per-app toggle in the Supply Depot). Automatic updates run overnight, after safety checks, and never apply major version jumps. See the **[Updates guide](/docs/updates)** for a full walkthrough.
 
 ### How do I update content (Wikipedia, etc.)?
 Content updates are separate from software updates:
@@ -277,64 +276,69 @@ You can also turn on **automatic content updates** so installed Wikipedia/ZIM li
 
 Tip: New Wikipedia snapshots are released approximately monthly.
 
-### What happens if an update fails?
-The system is designed to recover gracefully. If an update fails:
-1. The previous version should continue working
-2. Try the update again later
-3. Check Settings → System for error messages
+### What happens if an app update fails?
+The previous version of the app keeps running. Try the update again later, and check the app's logs from its **Manage** menu in the Supply Depot.
 
 ### Command-Line Maintenance
 
-For advanced troubleshooting or when you can't access the web interface, NOMAD includes helper scripts in `/opt/project-nomad`:
+For troubleshooting, or when you can't reach the web interface, Op BOREAL's helper scripts are in the `bench` folder of your Op BOREAL files (`~/boreal-grid/bench` if you followed the install guide). Run them from that folder:
 
-**Start all services:**
 ```bash
-sudo bash /opt/project-nomad/start_nomad.sh
+cd ~/boreal-grid/bench
 ```
 
-**Stop all services:**
+**Check that everything is running:**
 ```bash
-sudo bash /opt/project-nomad/stop_nomad.sh
+sudo ./smoke-test.sh
 ```
 
-**Update Command Center:**
+**Stop all services (your data stays):**
 ```bash
-sudo bash /opt/project-nomad/update_nomad.sh
+sudo ./down.sh
 ```
-*Note: This updates the Command Center only, not individual apps. Update apps through the web interface.*
 
-**Uninstall NOMAD:**
+**Start all services again:**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Crosstalk-Solutions/project-nomad/refs/heads/main/install/uninstall_nomad.sh -o uninstall_nomad.sh
-sudo bash uninstall_nomad.sh
+sudo BOREAL_PREBUILT=1 ./up.sh
 ```
-*Warning: This cannot be undone. All data will be deleted.*
+*Note: Apps the dashboard installed (such as Kiwix) need reinstalling from the dashboard after a stop and start. Your downloaded content stays.*
+
+**Uninstall Op BOREAL:**
+```bash
+sudo ./uninstall.sh --dry-run    # lists what would be removed, removes nothing
+sudo ./uninstall.sh
+```
+*Warning: This deletes Op BOREAL's settings and data and cannot be undone. It asks first, and asks whether to keep your downloaded packs and maps. It never touches Project NOMAD if NOMAD is installed on the same machine.*
+
+**Do not use Project NOMAD's scripts** (`/opt/project-nomad/...` or `uninstall_nomad.sh`) for Op BOREAL. They manage NOMAD, not Op BOREAL, and NOMAD's uninstall script deletes NOMAD and all its data.
 
 ---
 
 ## Privacy and Security
 
 ### Is my data private?
-Yes. NOMAD runs entirely on your hardware. Your searches, AI conversations, and usage data never leave your server.
+Yes. Op BOREAL runs entirely on your hardware. Your searches, documents and AI conversations stay on your node.
 
-### Can others access my server?
-By default, NOMAD is accessible on your local network. Anyone on the same network can access it. For public networks, consider additional security measures.
+When the node is online, it reads Op BOREAL's content catalog and release file from content.opboreal.ca, and downloads the content you choose from the allowed sites in **Settings → Advanced**. Those servers keep ordinary access logs. For now, map base files, the benchmark tool and parts of the AI Assistant still download from Project NOMAD's servers. Benchmark results are sent only if you switch sharing on and press Share. The privacy statement is on the [Legal Notices](/settings/legal) page.
+
+### Can others access my node?
+Yes, anyone on the same network. **Op BOREAL has no login yet**, so anyone who can reach the dashboard can use it, including installing and removing apps. Use it only on a network you trust, and don't open port 1867 to the internet.
 
 ### Does the AI send data anywhere?
-No. The AI runs completely locally. Your conversations are not sent to any external service. The AI chat is built into the Command Center — there's no separate service to configure.
+No. The AI runs completely locally. Your conversations are not sent to any external service. The AI chat is built into the dashboard — there's no separate service to configure.
 
 ---
 
 ## Getting More Help
 
 ### The AI can help
-Try asking a question in [AI Chat](/chat). The local AI can answer questions about many topics, including technical troubleshooting. If you've uploaded NOMAD documentation to the Knowledge Base, it can also help with NOMAD-specific questions.
+Try asking a question in [AI Chat](/chat). The local AI can answer questions about many topics, including technical troubleshooting. This documentation is in its Knowledge Base, so it can also help with questions about Op BOREAL.
 
 ### Check the documentation
 You're in the docs now. Use the menu to find specific topics.
 
-### Join the community
-Get help from other NOMAD users on **[Discord](https://www.projectnomad.us/discord)**.
+### Report a problem or suggest something
+Open an issue on **[github.com/opboreal/boreal-grid](https://github.com/opboreal/boreal-grid/issues)**. Don't post passwords, other sensitive information or security problems there.
 
 ### Release Notes
 See what's changed in each version: **[Release Notes](/docs/release-notes)**

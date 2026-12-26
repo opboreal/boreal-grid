@@ -15,7 +15,7 @@
     "progress": {
       "detecting": "Détection du matériel du système…",
       "starting": "Démarrage du test de performance…",
-      "calculating": "Calcul du score NOMAD…",
+      "calculating": "Calcul du score Op BOREAL…",
       "completed": "Test de performance terminé",
       "failed": "Échec du test de performance : {{error}}",
       "cpuSingle": "Test du processeur en cours (un fil d’exécution)…",
@@ -54,7 +54,7 @@
       "onlyFull": "Seuls les tests de performance complets peuvent être partagés avec la communauté. Lancez un test complet pour partager vos résultats.",
       "needsAi": "Le test de performance doit comprendre des données sur les performances de l’IA. Assurez-vous que l’Assistant IA est installé et lancez un test complet.",
       "alreadySubmitted": "Ce résultat de test de performance a déjà été soumis",
-      "remoteAi": "Ce NOMAD est réglé pour utiliser un hôte d’IA distant : la partie IA de ce test de performance a donc mesuré cette autre machine, et non celle-ci. Les résultats du classement doivent être mesurés entièrement sur le matériel soumis. Pour partager un résultat, retirez l’hôte distant sous Paramètres → Modèles pour que l’IA s’exécute localement, puis lancez un test complet.",
+      "remoteAi": "Ce nœud est réglé pour utiliser un hôte d’IA distant : la partie IA de ce test de performance a donc mesuré cette autre machine, et non celle-ci. Les résultats du classement doivent être mesurés entièrement sur le matériel soumis. Pour partager un résultat, retirez l’hôte distant sous Paramètres → Modèles pour que l’IA s’exécute localement, puis lancez un test complet.",
       "missingRaw": {
         "cpuSingle": "Il manque à ce test de performance la mesure brute du processeur à un fil d’exécution nécessaire au classement v2. Relancez un test complet pour partager vos résultats.",
         "cpuMulti": "Il manque à ce test de performance la mesure brute du processeur à plusieurs fils d’exécution nécessaire au classement v2. Relancez un test complet pour partager vos résultats.",
@@ -66,7 +66,7 @@
       "missingCpuParams": "Il manque à ce test de performance les paramètres du test du processeur nécessaires au classement v2. Relancez un test complet pour partager vos résultats.",
       "missingProvenance": "Il manque à ce test de performance la provenance de l’outil de mesure (version de sysbench et d’Ollama). Relancez un test complet pour partager vos résultats."
     },
-    "nomadLeaderboardOff": "Le partage avec le classement de Project N.O.M.A.D. n’est pas activé sur ce nœud.",
+    "nomadLeaderboardOff": "Le partage avec le classement de Project NOMAD n’est pas activé sur ce nœud.",
     "boreal": {
       "onlyFullOrSystem": "Seuls les bancs d’essai complets et système peuvent être partagés.",
       "noNodeId": "Ce nœud n’a pas encore d’identifiant de partage. Réessayez.",
@@ -175,7 +175,7 @@
     "checksumMismatch": "{{file}} ne correspondait pas à la somme de contrôle du catalogue d’Op BOREAL et a donc été supprimé. Le fichier sur le site de téléchargement a peut-être changé ou été endommagé pendant le transfert."
   },
   "maps": {
-    "basemapDownloadFailed": "Impossible de télécharger la carte de base. Connectez ce NOMAD à Internet, puis réessayez.",
+    "basemapDownloadFailed": "Impossible de télécharger la carte de base. Connectez ce nœud à Internet, puis réessayez.",
     "collectionDownloadStarted": "Téléchargement de la collection lancé",
     "extractStarted": "Extraction lancée",
     "baseAssetsMissing": "Les fichiers de la carte de base sont manquants et n’ont pas pu être téléchargés. Vérifiez votre connexion, puis réessayez.",
@@ -320,7 +320,7 @@
     "needUserMessage": "Les images doivent accompagner un message de l’utilisateur."
   },
   "ollama": {
-    "visionUnconfirmed": "NOMAD ne peut pas confirmer que « {{model}} » accepte les images, et cette requête avec image a échoué. Choisissez un modèle marqué « Prend en charge les images », ou retirez l’image et réessayez.",
+    "visionUnconfirmed": "Op BOREAL ne peut pas confirmer que « {{model}} » accepte les images, et cette requête avec image a échoué. Choisissez un modèle marqué « Prend en charge les images », ou retirez l’image et réessayez.",
     "multipartNeedsJson": "Les requêtes de clavardage multipart exigent un contenu JSON.",
     "multipartInvalidJson": "Le contenu de la requête de clavardage multipart n’est pas un JSON valide.",
     "modelNoImages": "Le modèle choisi, « {{model}} », ne prend pas en charge les images.",
@@ -445,7 +445,7 @@
     "portInUse": {
       "port": "le port {{port}}",
       "unknownPort": "un port nécessaire",
-      "ollama": "Démarrage impossible, car {{portText}} est déjà utilisé sur cette machine. Cela signifie habituellement qu’Ollama est déjà installé et en marche directement sur l’hôte (en dehors de NOMAD). Arrêtez et désactivez le service Ollama de l’hôte (p. ex. « sudo systemctl stop ollama », puis « sudo systemctl disable ollama »), puis réessayez.",
+      "ollama": "Démarrage impossible, car {{portText}} est déjà utilisé sur cette machine. Cela signifie habituellement qu’Ollama est déjà installé et en marche directement sur l’hôte (en dehors d’Op BOREAL). Arrêtez et désactivez le service Ollama de l’hôte (p. ex. « sudo systemctl stop ollama », puis « sudo systemctl disable ollama »), puis réessayez.",
       "other": "Démarrage impossible, car {{portText}} est déjà utilisé sur cette machine. Arrêtez ce qui utilise {{portText}} sur l’hôte, puis réessayez."
     }
   },
@@ -523,10 +523,10 @@
     "colonInPath": "Les chemins de volume ne doivent pas contenir de deux-points (« : ») : « {{host}} » → « {{container}} ».",
     "dockerSocket": "Le montage du socket Docker (« {{path}} ») n’est pas permis : il donne le contrôle complet de l’hôte.",
     "systemDirectory": "Le montage du répertoire système « {{path}} » n’est pas permis.",
-    "installTree": "Le montage de « {{path}} » exposerait les fichiers de project-nomad et n’est pas permis.",
+    "installTree": "Le montage de « {{path}} » exposerait les fichiers d’Op BOREAL et n’est pas permis.",
     "outsideStorageRoot": "Le volume « {{path}} » est hors de la racine de stockage gérée ({{root}}). Assurez-vous de faire confiance à cette image avant de lui donner accès à ce chemin.",
     "invalidImage": "« {{image}} » n’est pas une référence d’image valide.",
-    "untrustedRegistry": "L’image provient de « {{registry}} », qui ne fait pas partie des registres de confiance de project-nomad. N’installez que des images auxquelles vous faites confiance.",
+    "untrustedRegistry": "L’image provient de « {{registry}} », qui ne fait pas partie des registres de confiance d’Op BOREAL. N’installez que des images auxquelles vous faites confiance.",
     "movingTagLatest": "L’image « {{image}} » utilise une étiquette mobile (:latest). Fixez une version précise pour des installations reproductibles.",
     "movingTagNone": "L’image « {{image}} » utilise une étiquette mobile (aucune étiquette). Fixez une version précise pour des installations reproductibles."
   },
