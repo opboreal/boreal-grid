@@ -8,7 +8,31 @@ this was forked from).
 Numbering: `0.MINOR.PATCH` until the first field release. A new MINOR for each set of changes that is
 tested on the bench (or that needs a fresh install); a new PATCH for fixes on top of it.
 
-## 0.4.1
+## 0.4.2 (2026-12-27)
+
+### How to update
+On the node: `git pull --ff-only`, then `sudo ./up.sh` from `bench/`. No database migration. Installs now download a prebuilt image instead of building on the device.
+
+### Security
+- Ported the four Project NOMAD 1.36.0 security fixes. The biggest: other websites can no longer send commands to the dashboard from your browser.
+- Safer download file names and redirects, IPv6 address checks, and the translation app updated to the fixed image.
+- Updated dependencies with known flaws to fixed releases.
+
+### Fixes
+- Benchmark: only one run at a time, runs in the background, clears test containers left by a crash, and uses less memory for the AI test. Fixes a crash on machines with less RAM.
+- Content Explorer: Kiwix download links no longer cut off (Project NOMAD 1.36.1 fix).
+- AI Assistant answers in metric with a Canadian context by default.
+
+### New
+- Op BOREAL start icon in the menu and on the desktop: starts the node and opens the dashboard, without rebuilding.
+
+### Docs
+- Getting Started updated with Op BOREAL screenshots and current Easy Setup steps.
+- Map opens on Toronto and southern Ontario.
+- Medical notice on the Drug Reference page, in English and French.
+- Tip on renaming the AI Assistant.
+
+## 0.4.1 (2026-12-24)
 
 - No database migration and no fresh install: `git pull --ff-only`, then `bench/up.sh` (it rebuilds the dashboard image).
 - Dashboard FAQ: maintenance answers use Op BOREAL's bench scripts (`smoke-test.sh`, `down.sh`, `up.sh`, `uninstall.sh`)

@@ -12,12 +12,13 @@ const QUEUES = {
   download: 'downloads',
   drugDownload: 'drug-download',
   drugIngest: 'drug-ingest',
+  benchmark: 'benchmarks',
 }
 
 const optionsFor = (queue: string) => stallOptionsForQueue(queue, QUEUES)
 
 test('queues without an entry keep the default lock and BullMQ default maxStalledCount', () => {
-  for (const queue of ['benchmarks', 'model-downloads', 'update-checks', 'pmtiles-extracts']) {
+  for (const queue of ['model-downloads', 'update-checks', 'pmtiles-extracts']) {
     assert.deepEqual(optionsFor(queue), { lockDuration: DEFAULT_LOCK_DURATION })
   }
 })
@@ -25,7 +26,25 @@ test('queues without an entry keep the default lock and BullMQ default maxStalle
 test('an unlisted queue leaves maxStalledCount unset rather than setting it to a value', () => {
   // The caller spreads this key only when it is not undefined, so an explicit
   // value here would silently change every other queue's behaviour.
-  assert.equal('maxStalledCount' in optionsFor('benchmarks'), false)
+  assert.equal('maxStalledCount' in optionsFor('model-downloads'), false)
+})
+
+/**
+ * Op BOREAL (2026-12-27): a re-queued benchmark runs beside the first one on a
+ * machine that is already short of memory. Fail on the first stall instead.
+ */
+test('benchmarks never auto-recover a stalled job', () => {
+  assert.deepEqual(optionsFor('benchmarks'), {
+    lockDuration: DEFAULT_LOCK_DURATION,
+    maxStalledCount: 0,
+  })
+})
+
+test('callers that do not name the benchmark queue keep the default for it', () => {
+  const { benchmark: _omit, ...withoutBenchmark } = QUEUES
+  assert.deepEqual(stallOptionsForQueue('benchmarks', withoutBenchmark), {
+    lockDuration: DEFAULT_LOCK_DURATION,
+  })
 })
 
 /**

@@ -15,7 +15,7 @@ compose file runs on either.
   Mint, Raspberry Pi OS, Fedora, Arch...; distributions other than Ubuntu,
   Debian and Raspberry Pi OS are community supported)
 - About 10 GB free disk to start (more as you add content)
-- Internet the first time (to build the image and pull MySQL, Redis and nginx).
+- Internet the first time (to download or build the image and pull MySQL, Redis and nginx).
   After that the node runs offline, apart from content you choose to download.
 
 ## Run it
@@ -28,6 +28,13 @@ cd bench
 
 Open http://localhost:1867. Stop with `./down.sh`.
 
+Desktop icon: `sudo ./up.sh` adds an **Op BOREAL** icon to the applications menu and the desktop for
+the person who ran sudo, on machines with a desktop (`BOREAL_LAUNCHER=0` in `bench/.env` skips it).
+It runs `launcher/opboreal-launch.sh`, which starts Docker and the node's containers if they are
+stopped, waits for the dashboard and opens it; right-click for "Stop Op BOREAL". It never builds,
+downloads or updates: that stays `./up.sh`. Add or remove it by hand with
+`./launcher/install-launcher.sh` and `./launcher/install-launcher.sh --remove`.
+
 To remove BOREAL completely before a fresh install, run `sudo ./uninstall.sh`. It lists what it
 will remove (only `boreal_*` containers, the `boreal_default` network, BOREAL's images, its data
 folder and `bench/.env`) and asks before deleting. It also asks whether to keep the downloaded packs
@@ -35,6 +42,11 @@ and maps; kept, the next `./up.sh` picks them up without downloading. `--dry-run
 BOREAL can be run side-by-side with NOMAD depending on system resources. 
 
 The version shown in the dashboard comes from `../VERSION` (see `../CHANGELOG.md`).
+
+Where the dashboard image comes from: a release copy (from boreal-grid, from 0.4.2) downloads
+`ghcr.io/opboreal/base-node:<VERSION>` for its version (about 1.9 GB on disk, amd64 or arm64) and
+builds here only if the download fails. A development copy builds here. `BOREAL_BUILD=1` in
+`bench/.env` always builds here; `BOREAL_PREBUILT=1` uses an image you built with `./build-multiarch.sh`.
 
 Settings you can put in `bench/.env` before `./up.sh`:
 
@@ -51,6 +63,7 @@ Settings you can put in `bench/.env` before `./up.sh`:
 | `BOREAL_BENCHMARK_URL` | `https://benchmarks.opboreal.ca` | Op BOREAL benchmark service. Results go there only after the owner switches sharing on in Settings > Benchmark and presses Share. |
 | `BOREAL_RELEASES_URL` | `https://content.opboreal.ca/catalog/releases/latest.json` | Release file read by Settings > Update. Read only; nothing is installed. |
 | `BOREAL_NOMAD_LEADERBOARD` | `false` | Hidden option: also offer sharing with Project NOMAD's community leaderboard. |
+| `BOREAL_LAUNCHER` | 1 | `0`: `./up.sh` doesn't add the desktop icon |
 
 ## Building for x86 and ARM, or where the network is locked down
 

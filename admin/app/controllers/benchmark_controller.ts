@@ -1,4 +1,4 @@
-// Modified by Op BOREAL (ADR 0006): strings moved to language files
+// Modified by Op BOREAL (ADR 0006): strings moved to language files; (2026-12-27) refuse a second benchmark while one runs or waits
 import { inject } from '@adonisjs/core'
 import type { HttpContext } from '@adonisjs/core/http'
 import { BenchmarkService } from '#services/benchmark_service'
@@ -26,7 +26,8 @@ export default class BenchmarkController {
 
     // Check if a benchmark is already running
     const status = this.benchmarkService.getStatus()
-    if (status.status !== 'idle') {
+    // Op BOREAL: also busy when a run is going in the queue worker, or waiting there.
+    if (status.status !== 'idle' || (await RunBenchmarkJob.isBusy())) {
       return response.status(409).send({
         success: false,
         error: await tr(ctx, 'server:benchmark.alreadyRunning'),
@@ -90,7 +91,8 @@ export default class BenchmarkController {
   async runSystem(ctx: HttpContext) {
     const { response } = ctx
     const status = this.benchmarkService.getStatus()
-    if (status.status !== 'idle') {
+    // Op BOREAL: also busy when a run is going in the queue worker, or waiting there.
+    if (status.status !== 'idle' || (await RunBenchmarkJob.isBusy())) {
       return response.status(409).send({
         success: false,
         error: await tr(ctx, 'server:benchmark.alreadyRunning'),
@@ -117,7 +119,8 @@ export default class BenchmarkController {
   async runAI(ctx: HttpContext) {
     const { response } = ctx
     const status = this.benchmarkService.getStatus()
-    if (status.status !== 'idle') {
+    // Op BOREAL: also busy when a run is going in the queue worker, or waiting there.
+    if (status.status !== 'idle' || (await RunBenchmarkJob.isBusy())) {
       return response.status(409).send({
         success: false,
         error: await tr(ctx, 'server:benchmark.alreadyRunning'),

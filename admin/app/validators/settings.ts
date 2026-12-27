@@ -45,6 +45,10 @@ export function validateSettingValue(key: KVStoreKey, value: unknown): string | 
                 return 'Unknown language code.'
             }
             return null
+        case 'ai.remoteOllamaUrl':
+            // Readable here (the chat UI uses it), but only configure-remote validates the URL.
+            // Op BOREAL: message key for the language files
+            return new SettingValueError('Remote Ollama URL cannot be set here. Use POST /api/ollama/configure-remote.', 'settings.validation.remoteOllamaUrl')
         case 'autoUpdate.windowStart':
         case 'autoUpdate.windowEnd':
         case 'contentAutoUpdate.windowStart':

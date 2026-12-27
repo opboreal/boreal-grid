@@ -1,9 +1,9 @@
 {
-  "version": "0.4.1",
-  "released": null,
-  "notes_url": "https://github.com/opboreal/boreal-grid/releases/tag/v0.4.1",
-  "summary": {
-    "en": "Fixes and branding: the help pages and Settings now describe Op BOREAL and credit Project NOMAD®, a Support Op BOREAL section in Settings, an AI model download that is waiting to retry no longer shows as failed, and the smoke test waits for the dashboard to start.",
-    "fr": "Corrections et image de marque : les pages d'aide et les Paramètres décrivent maintenant Op BOREAL et créditent Project NOMAD®, une section Soutenir Op BOREAL dans les Paramètres, un téléchargement de modèle d'IA en attente d'un nouvel essai ne s'affiche plus comme échoué, et le script de vérification (smoke-test.sh) attend que le tableau de bord démarre."
-  }
+	"version": "0.4.2",
+	"released": null,
+	"notes_url": "https://github.com/opboreal/boreal-grid/releases/tag/v0.4.2",
+	"summary": {
+		"en": "Security fixes from Project NOMAD, a safer benchmark, a desktop start icon and updated docs.",
+		"fr": "Correctifs de sécurité de Project NOMAD, un banc d'essai plus sûr, une icône de démarrage et une documentation à jour."
+	}
 }

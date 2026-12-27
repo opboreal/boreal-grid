@@ -1,0 +1,4 @@
+# Op BOREAL: where bench/up.sh downloads the dashboard image for this release.
+# Only release copies (boreal-grid) have this file; without it up.sh builds the
+# image on this machine. Set BOREAL_BUILD=1 in bench/.env to always build here.
+ghcr.io/opboreal/base-node

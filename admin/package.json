@@ -1,6 +1,6 @@
 {
   "name": "project-nomad-admin",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "private": true,
   "type": "module",
   "license": "Apache-2.0",
@@ -66,7 +66,7 @@
     "prettier": "3.8.1",
     "ts-node-maintained": "10.9.6",
     "typescript": "5.8.3",
-    "vite": "6.4.5"
+    "vite": "6.4.6"
   },
   "dependencies": {
     "@adonisjs/auth": "9.6.0",
@@ -104,7 +104,7 @@
     "@vinejs/vine": "4.4.0",
     "@vitejs/plugin-react": "4.7.0",
     "autoprefixer": "10.5.0",
-    "axios": "1.20.0",
+    "axios": "1.23.0",
     "better-sqlite3": "12.6.2",
     "bullmq": "5.77.6",
     "cheerio": "1.2.0",
@@ -119,9 +119,9 @@
     "ipaddr.js": "2.4.0",
     "jszip": "3.10.1",
     "luxon": "3.7.2",
-    "mammoth": "1.12.0",
+    "mammoth": "1.13.1",
     "maplibre-gl": "4.7.1",
-    "mysql2": "3.23.1",
+    "mysql2": "3.27.0",
     "ollama": "0.6.3",
     "openai": "6.38.0",
     "pdf-parse": "2.4.5",
@@ -142,11 +142,11 @@
     "stream-json": "1.9.1",
     "systeminformation": "5.33.16",
     "tailwindcss": "4.2.2",
-    "tar": "7.5.16",
+    "tar": "7.5.24",
     "tesseract.js": "7.0.0",
     "url-join": "5.0.0",
     "yaml": "2.8.3",
-    "yauzl": "3.2.0"
+    "yauzl": "3.4.0"
   },
   "overrides": {
     "@qdrant/js-client-rest": {

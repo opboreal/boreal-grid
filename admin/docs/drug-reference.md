@@ -1,14 +1,20 @@
 # Drug Reference
 
+{% callout type="warning" title="Medical notice: for reference only, not medical advice" %}
+The Drug Reference shows the text of U.S. drug labels. It can't diagnose a problem, tell you what to take, or check whether two medicines are safe together.
+
+Canadian products can have different brand names, strengths and doses from the U.S. labels shown here. Follow the label on the package you actually have, and ask a pharmacist, doctor or nurse if you're unsure.
+
+**For a poisoning or overdose, call 911** (or your local emergency number) or a poison centre. **1-844-POISON-X (1-844-764-7669)** connects you to your local poison centre anywhere in Canada outside Quebec. In Quebec, call the **Centre antipoison du Québec at 1-800-463-5060**.
+{% /callout %}
+
 The Drug Reference is an offline, searchable database of **FDA drug labels**, the official information that comes with over-the-counter and prescription medicines. Once it is installed you can look up a medicine by name, work backwards from a situation to the medicines that treat it, and put two labels side by side, all with no internet connection.
 
 It is an optional add-on. A fresh Op BOREAL node does not have it until you choose to install it, because the dataset is large.
 
 The labels come from the United States. Medicines sold in Canada can have different brand names, strengths and directions: Health Canada's Drug Product Database lists the Canadian products.
 
-> **This is health information, not medical advice.** The Drug Reference shows you the manufacturer's FDA label text and matches situations to over-the-counter options. It cannot replace a doctor, pharmacist, or nurse. Always follow the directions on the actual product you have, and in a real emergency get professional help if you can.
-
-The first time you open the Drug Reference in a browser, you will see this warning as a dialog you have to acknowledge before the page will load. That acknowledgement is remembered per browser, so a different browser or device will show it again.
+The first time you open the Drug Reference in a browser, you will see a similar warning as a dialog you have to acknowledge before the page will load. That acknowledgement is remembered per browser, so a different browser or device will show it again.
 
 ---
 

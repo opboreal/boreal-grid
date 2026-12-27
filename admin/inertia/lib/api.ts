@@ -1017,6 +1017,8 @@ class API {
       const response = await this.client.post<RunBenchmarkResponse>(
         `/benchmark/run${sync ? '?sync=true' : ''}`,
         { benchmark_type: type },
+        // Op BOREAL: a 409 ("already running") carries a message for the page.
+        { validateStatus: (status) => status < 300 || status === 409 }
       )
       return response.data
     })()

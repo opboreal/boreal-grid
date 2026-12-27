@@ -1,3 +1,4 @@
+// Modified by Op BOREAL (2026-12-27): isBusy() so a second benchmark can't start beside the first
 import { Job } from 'bullmq'
 import { QueueService } from '#services/queue_service'
 import { BenchmarkService } from '#services/benchmark_service'
@@ -88,7 +89,23 @@ export class RunBenchmarkJob {
     }
   }
 
-  static async getJob(benchmarkId: string): Promise<Job | undefined> {
+  /**
+   * Op BOREAL (2026-12-27): is a benchmark already running or waiting to run?
+   * Counted in Redis, so it holds across the web server and the queue worker.
+   * Best-effort: if Redis can't be asked, it says no.
+   */
+  static async isBusy(): Promise<boolean> {
+    try {
+      const queue = QueueService.getInstance().getQueue(this.queue)
+      const counts = await queue.getJobCounts('active', 'waiting', 'delayed', 'prioritized')
+      return Object.values(counts).some((n) => n > 0)
+    } catch (error) {
+      logger.warn(`[RunBenchmarkJob] Could not check the benchmark queue: ${error.message}`)
+      return false
+    }
+  }
+
+    static async getJob(benchmarkId: string): Promise<Job | undefined> {
     const queueService = QueueService.getInstance()
     const queue = queueService.getQueue(this.queue)
     return await queue.getJob(benchmarkId)

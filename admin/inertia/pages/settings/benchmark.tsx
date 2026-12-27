@@ -102,15 +102,20 @@ export default function BenchmarkPage(props: {
       run.reset()
       setIsRunning(true)
 
-      // Use sync mode - runs inline without needing Redis/queue worker
-      return await api.runBenchmark(type, true)
+      // Op BOREAL (2026-12-27): run in the queue worker, not inside this request.
+      // NOMAD's page used sync mode, which holds one HTTP request open for the
+      // whole run; when that request drops (a long run, a reload), the page says
+      // it failed while the run goes on, and the next click starts a second one.
+      // Progress still arrives over SSE (transmit uses Redis across processes).
+      return await api.runBenchmark(type, false)
     },
     onSuccess: (data) => {
       // Dispatch only confirms the job started; the 'completed'/'error' SSE event
       // drives the rest (see useBenchmarkRun's onFinished).
       if (!data?.success) {
         setIsRunning(false)
-        setErrorMsg(t('run.startFailed'))
+        // Op BOREAL: show the server's reason (e.g. a benchmark is already running).
+        setErrorMsg(data?.error || t('run.startFailed'))
       }
     },
     onError: (error) => {

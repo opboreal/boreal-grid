@@ -1,3 +1,4 @@
+// Modified by Op BOREAL (2026-12-27): benchmarks fail on a stall instead of re-running
 /**
  * Per-queue BullMQ stall-recovery options.
  *
@@ -38,6 +39,8 @@ export interface StallQueueNames {
   download: string
   drugDownload: string
   drugIngest: string
+  /** Op BOREAL: benchmarks. Optional so callers written before it keep working. */
+  benchmark?: string
 }
 
 export function stallOptionsForQueue(queueName: string, queues: StallQueueNames): StallOptions {
@@ -62,6 +65,18 @@ export function stallOptionsForQueue(queueName: string, queues: StallQueueNames)
   // job on a second stall and bypasses its own `attempts: 10` retry policy.
   if (queueName === queues.download) {
     return { lockDuration: LONG_LOCK_DURATION, maxStalledCount: 3 }
+  }
+
+  // Op BOREAL (2026-12-27): never re-run a stalled benchmark. A benchmark is
+  // the heaviest thing a node does (all CPU threads, disk tests, then an 8B model
+  // in RAM). On a small machine that starts to swap, the worker can miss its lock
+  // renewal; BullMQ then re-queues the job while the first run is still going, and
+  // after a crash it would start the interrupted run again at boot. Two benchmarks
+  // at once is exactly what took the test laptop down. A benchmark that fails is
+  // visible and can be run again by hand. The default lock is kept so a job left
+  // "active" by a crash stops blocking new runs within minutes.
+  if (queues.benchmark !== undefined && queueName === queues.benchmark) {
+    return { lockDuration: DEFAULT_LOCK_DURATION, maxStalledCount: 0 }
   }
 
   return { lockDuration: DEFAULT_LOCK_DURATION }

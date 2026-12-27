@@ -1,4 +1,4 @@
-// Modified by Op BOREAL (ADR 0006): strings moved to language files
+// Modified by Op BOREAL (ADR 0006): strings moved to language files; (2026-12-27) memory, heat and container guards
 import { inject } from '@adonisjs/core'
 import logger from '@adonisjs/core/services/logger'
 import transmit from '@adonisjs/transmit/services/main'
@@ -56,6 +56,44 @@ import {
   type BorealBenchmarkSubmission,
   type BorealSubmitResponse,
 } from '../boreal/benchmark_share.js'
+// Op BOREAL (2026-12-27): memory and heat guards for small machines.
+import {
+  aiMemoryVerdict,
+  cooledEnough,
+  gb,
+  parseMemoryPressure,
+  pressureTooHigh,
+  thermalAction,
+  COOL_DOWN_MAX_WAIT_MS,
+  PRESSURE_POLL_MS,
+  type AiMemoryVerdict,
+} from '../boreal/benchmark_guard.js'
+
+/**
+ * Op BOREAL (2026-12-27): limits for each short-lived sysbench container. The
+ * memory test only moves 1K blocks and the disk tests use direct I/O, so 512 MB
+ * is far more than sysbench uses; the cap only stops a runaway from eating the
+ * host. The wait cap stops a stuck container from holding the benchmark forever.
+ */
+const SYSBENCH_MEMORY_LIMIT_BYTES = 512 * 1024 * 1024
+const SYSBENCH_MAX_WAIT_MS = 15 * 60 * 1000
+
+/**
+ * Op BOREAL (2026-12-27): context window for the AI benchmark. The prompt and
+ * its 256-token answer need well under 1K tokens; left unset, Ollama uses the
+ * node's chat context (seen at 32K on the test laptop: a 1.9 GB KV cache on top
+ * of the model). Throughput for a short prompt doesn't depend on it.
+ */
+const AI_BENCHMARK_NUM_CTX = 2048
+
+/**
+ * Op BOREAL (2026-12-27): one benchmark at a time per process, whichever path
+ * starts it. NOMAD kept "is a run going?" on each BenchmarkService instance, and
+ * every request gets a new instance, so a second click (or a request dropped by
+ * a timeout and sent again) ran a second benchmark beside the first. On the test
+ * laptop two runs overlapped in the disk tests and the machine ran out of memory.
+ */
+let activeRun: { id: string; status: BenchmarkStatus } | null = null
 
 /**
  * Op BOREAL (ADR 0006): an Error with English text (logs) plus a `server:` language-file
@@ -603,6 +641,10 @@ export class BenchmarkService {
    * Get current benchmark status
    */
   getStatus(): { status: BenchmarkStatus; benchmarkId: string | null } {
+    // Op BOREAL: a run started by another instance in this process counts too.
+    if (this.currentStatus === 'idle' && activeRun) {
+      return { status: activeRun.status, benchmarkId: activeRun.id }
+    }
     return {
       status: this.currentStatus,
       benchmarkId: this.currentBenchmarkId,
@@ -759,11 +801,12 @@ export class BenchmarkService {
    * Main benchmark execution method
    */
   private async _runBenchmark(type: BenchmarkType, includeAI: boolean): Promise<BenchmarkResult> {
-    if (this.currentStatus !== 'idle') {
+    if (this.currentStatus !== 'idle' || activeRun) {
       throw new Error('A benchmark is already running')
     }
 
     this.currentBenchmarkId = randomUUID()
+    activeRun = { id: this.currentBenchmarkId, status: 'starting' }
     this.currentStages = this._buildStageList(type, includeAI)
 
     // Start live host-telemetry sampling for the duration of the run. This runs
@@ -775,9 +818,24 @@ export class BenchmarkService {
     this._updateStatus('starting', 'server:benchmark.progress.starting')
 
     try {
+      let runAI = includeAI && (type === 'full' || type === 'ai')
+
+      // Op BOREAL (2026-12-27): before anything heavy, make sure the AI model can
+      // fit in this machine's RAM at all. A full benchmark goes on without the AI
+      // test; an AI-only benchmark stops here with the reason.
+      if (runAI) {
+        const memoryProblem = await this._aiMemoryProblem({ early: true })
+        if (memoryProblem) {
+          if (type === 'ai') throw new Error(memoryProblem)
+          runAI = false
+          this.currentStages = this._buildStageList(type, false)
+          this._updateStatus('starting', 'server:benchmark.progress.aiSkipped', { reason: memoryProblem })
+        }
+      }
+
       // Fail fast: if this run will download the (large) AI model, make sure there's
       // room BEFORE spending minutes on the system benchmarks.
-      if (includeAI && (type === 'full' || type === 'ai')) {
+      if (runAI) {
         await this._preflightModelDiskSpace()
       }
 
@@ -801,7 +859,7 @@ export class BenchmarkService {
 
       // Run AI benchmark if requested and Ollama is available
       let aiScores: Partial<AIScores> = {}
-      if (includeAI && (type === 'full' || type === 'ai')) {
+      if (runAI) {
         try {
           aiScores = await this._runAIBenchmark()
           if (aiScores.ai_tokens_per_second !== undefined && aiScores.ai_tokens_per_second !== null) {
@@ -819,6 +877,8 @@ export class BenchmarkService {
           }
           // For full benchmarks, AI is optional - continue without it
           logger.warn(`AI benchmark skipped: ${error.message}`)
+          // Op BOREAL: say so on screen too, not only in the log.
+          this._updateStatus('running_ai', 'server:benchmark.progress.aiSkipped', { reason: error.message })
         }
       }
 
@@ -908,6 +968,7 @@ export class BenchmarkService {
       this.telemetry?.stop()
       this.telemetry = null
       this.currentStages = []
+      activeRun = null
     }
   }
 
@@ -925,14 +986,20 @@ export class BenchmarkService {
     // Ensure sysbench image is available
     await this._ensureSysbenchImage()
 
+    // Op BOREAL: clear sysbench containers a crash or reboot left behind.
+    await this._removeStaleSysbenchContainers()
+
     // Run CPU benchmarks: single-thread then all-thread.
+    await this._coolDownIfHot('running_cpu')
     this._updateStatus('running_cpu', 'server:benchmark.progress.cpuSingle')
     const cpuSingle = await this._runSysbenchCpu(1)
 
+    await this._coolDownIfHot('running_cpu')
     this._updateStatus('running_cpu', 'server:benchmark.progress.cpuMulti', { threads: multiThreads })
     const cpuMulti = await this._runSysbenchCpu(multiThreads)
 
     // Run memory benchmark
+    await this._coolDownIfHot('running_memory')
     this._updateStatus('running_memory', 'server:benchmark.progress.memory')
     const memoryResult = await this._runSysbenchMemory()
     this._emitPartialResult({
@@ -943,6 +1010,7 @@ export class BenchmarkService {
     })
 
     // Run disk benchmarks
+    await this._coolDownIfHot('running_disk_read')
     this._updateStatus('running_disk_read', 'server:benchmark.progress.diskRead')
     const diskReadResult = await this._runSysbenchDiskRead()
     this._emitPartialResult({
@@ -952,6 +1020,7 @@ export class BenchmarkService {
       unit: 'MB/s',
     })
 
+    await this._coolDownIfHot('running_disk_write')
     this._updateStatus('running_disk_write', 'server:benchmark.progress.diskWrite')
     const diskWriteResult = await this._runSysbenchDiskWrite()
     this._emitPartialResult({
@@ -1052,6 +1121,7 @@ export class BenchmarkService {
    */
   private async _runAIBenchmark(): Promise<AIScores> {
     let gpuPollTimer: NodeJS.Timeout | null = null
+    let watchdog: { signal: AbortSignal; tripped: () => boolean; stop: () => void } | null = null
     try {
       // Live GPU-util overlay poller. Side-effect-only: it feeds telemetry frames
       // and is cleared in the finally below so it never outlives the AI stage.
@@ -1098,6 +1168,11 @@ export class BenchmarkService {
         // GPU overlay is cosmetic; ignore probe failures entirely.
       }
 
+      // Op BOREAL (2026-12-27): don't download or load an ~6 GB model into a
+      // machine that can't hold it. Counts RAM that unloading other models frees.
+      const memoryBeforePull = await this._aiMemoryProblem({ ollamaAPIURL })
+      if (memoryBeforePull) throw new Error(memoryBeforePull)
+
       // Check if the benchmark model is available, pull if not
       const ollamaService = new (await import('./ollama_service.js')).OllamaService()
       const modelResponse = await ollamaService.downloadModel(AI_BENCHMARK_MODEL)
@@ -1110,6 +1185,18 @@ export class BenchmarkService {
       // offloads layers to CPU → a low, non-comparable score. Give the benchmark
       // model the whole GPU. Best-effort: never fail the run on an eviction hiccup.
       await this._unloadResidentModels(ollamaAPIURL)
+
+      // Op BOREAL (2026-12-27): check again now other models are out of RAM,
+      // and let a hot CPU cool before several minutes of full-CPU inference.
+      const memoryBeforeLoad = await this._aiMemoryProblem({})
+      if (memoryBeforeLoad) throw new Error(memoryBeforeLoad)
+      await this._coolDownIfHot('running_ai')
+
+      // Op BOREAL (2026-12-27): from here the model loads and runs. Watch memory
+      // pressure the whole time and stop (and unload) before Ubuntu's systemd-oomd
+      // starts killing the desktop session, as it did on the test laptop.
+      watchdog = this._startPressureWatchdog(ollamaAPIURL)
+      const pressureError = async () => new Error(await tNode('server:benchmark.errors.memoryPressure'))
 
       // Warm-up pass (result discarded). The eviction above forces the benchmark
       // model cold, so without this the first *timed* inference would pay the full
@@ -1126,12 +1213,13 @@ export class BenchmarkService {
       // a clean one after the fact. Matches _unloadResidentModels, the sibling
       // best-effort helper, which already warns on every swallowed error.
       this._updateStatus('running_ai', 'server:benchmark.progress.aiWarmup')
-      await this._runSingleAIInference(ollamaAPIURL).catch((error) => {
+      await this._runSingleAIInference(ollamaAPIURL, watchdog.signal).catch((error) => {
         logger.warn(
           `[BenchmarkService] AI warm-up failed (${error?.message ?? error}); the first timed run may be cold.`
         )
         return null
       })
+      if (watchdog.tripped()) throw await pressureError()
 
       // Run inference AI_BENCHMARK_RUNS times and take the median run by tok/s (W7).
       // A single inference is noisy (scheduler, thermal, cache); the median damps
@@ -1142,8 +1230,14 @@ export class BenchmarkService {
       const runs: { tps: number; ttft: number }[] = []
       for (let i = 0; i < AI_BENCHMARK_RUNS; i++) {
         this._updateStatus('running_ai', 'server:benchmark.progress.aiRun', { run: i + 1, total: AI_BENCHMARK_RUNS })
-        runs.push(await this._runSingleAIInference(ollamaAPIURL))
+        try {
+          runs.push(await this._runSingleAIInference(ollamaAPIURL, watchdog.signal))
+        } catch (error) {
+          if (watchdog.tripped()) throw await pressureError()
+          throw error
+        }
       }
+      watchdog.stop()
 
       // Median by tok/s (odd count → middle element).
       runs.sort((a, b) => a.tps - b.tps)
@@ -1163,10 +1257,51 @@ export class BenchmarkService {
     } catch (error: any) {
       throw new Error(await tNode('server:benchmark.errors.aiFailed', { error: error.message }))
     } finally {
+      watchdog?.stop()
       if (gpuPollTimer) {
         clearInterval(gpuPollTimer)
       }
       this.telemetry?.setGpuStats(null)
+    }
+  }
+
+  /**
+   * Op BOREAL (2026-12-27): poll Linux memory pressure (/proc/pressure/memory)
+   * while the AI model loads and runs. When it gets high, abort the request in
+   * flight and unload every model, so the machine gets its memory back before
+   * systemd-oomd acts. A machine without PSI is simply not watched.
+   */
+  private _startPressureWatchdog(ollamaAPIURL: string) {
+    const controller = new AbortController()
+    let tripped = false
+    let busy = false
+    const timer: NodeJS.Timeout = setInterval(() => {
+      if (busy || tripped) return
+      busy = true
+      readFile('/proc/pressure/memory', 'utf8')
+        .then(async (text) => {
+          const pressure = parseMemoryPressure(text)
+          if (!pressureTooHigh(pressure)) return
+          tripped = true
+          clearInterval(timer)
+          logger.warn(
+            `[BenchmarkService] Memory pressure ${pressure?.someAvg10}% (full ${pressure?.fullAvg10 ?? '?'}%): stopping the AI test and unloading the model`
+          )
+          controller.abort()
+          await this._unloadResidentModels(ollamaAPIURL)
+        })
+        .catch(() => {
+          // No PSI here (older kernel, or not Linux): nothing to watch.
+          clearInterval(timer)
+        })
+        .finally(() => {
+          busy = false
+        })
+    }, PRESSURE_POLL_MS)
+    return {
+      signal: controller.signal,
+      tripped: () => tripped,
+      stop: () => clearInterval(timer),
     }
   }
 
@@ -1177,7 +1312,8 @@ export class BenchmarkService {
    * word-count estimation if those fields are absent.
    */
   private async _runSingleAIInference(
-    ollamaAPIURL: string
+    ollamaAPIURL: string,
+    signal?: AbortSignal
   ): Promise<{ tps: number; ttft: number }> {
     const startTime = Date.now()
 
@@ -1187,9 +1323,9 @@ export class BenchmarkService {
         model: AI_BENCHMARK_MODEL,
         prompt: AI_BENCHMARK_PROMPT,
         stream: false,
-        options: { num_predict: AI_BENCHMARK_NUM_PREDICT },
+        options: { num_predict: AI_BENCHMARK_NUM_PREDICT, num_ctx: AI_BENCHMARK_NUM_CTX },
       },
-      { timeout: 120000 }
+      { timeout: 120000, signal }
     )
 
     const endTime = Date.now()
@@ -1258,6 +1394,135 @@ export class BenchmarkService {
           `About ${gib(AI_BENCHMARK_MODEL_MIN_FREE_BYTES)} is required but only ${gib(freeBytes)} is free. ` +
           `Free up some space and try again.`
       )
+    }
+  }
+
+  /**
+   * Op BOREAL (2026-12-27): why the AI benchmark model can't safely be loaded on
+   * this machine right now, as a message in the node's language, or null if it can.
+   *
+   * Skipped (null) when the AI runs on another machine (ai.remoteOllamaUrl pointing
+   * elsewhere), since then this machine's RAM is not the question. With
+   * `ollamaAPIURL`, RAM held by models Ollama has loaded counts as free, because
+   * the AI stage unloads them before loading the benchmark model. Best-effort:
+   * if memory can't be read, it does not block.
+   */
+  private async _aiMemoryProblem(options: { early?: boolean; ollamaAPIURL?: string }): Promise<string | null> {
+    try {
+      const remoteOllamaUrl = await KVStore.getValue('ai.remoteOllamaUrl')
+      if (remoteOllamaUrl && !isSelfHostedOllamaUrl(remoteOllamaUrl)) return null
+
+      const mem = await si.mem()
+      let available = mem.available
+      if (options.ollamaAPIURL) available += await this._residentModelBytes(options.ollamaAPIURL)
+
+      const verdict: AiMemoryVerdict = aiMemoryVerdict(mem.total, available, {
+        checkAvailable: !options.early,
+      })
+      if (verdict.ok) return null
+
+      const params = { need: gb(verdict.needBytes), have: gb(verdict.haveBytes) }
+      logger.warn(
+        `[BenchmarkService] Not loading the AI benchmark model: ${verdict.reason} memory ${params.have} GB, needs ${params.need} GB`
+      )
+      return await tNode(
+        verdict.reason === 'total'
+          ? 'server:benchmark.errors.aiNotEnoughRam'
+          : 'server:benchmark.errors.aiNotEnoughFreeRam',
+        params
+      )
+    } catch (error: any) {
+      logger.warn(`[BenchmarkService] Could not check memory before the AI benchmark: ${error?.message ?? error}`)
+      return null
+    }
+  }
+
+  /** Op BOREAL: bytes held by models Ollama has loaded (0 if it can't tell). */
+  private async _residentModelBytes(ollamaAPIURL: string): Promise<number> {
+    try {
+      const ps = await axios.get(`${ollamaAPIURL}/api/ps`, { timeout: 5000 })
+      return (ps.data?.models ?? []).reduce(
+        (sum: number, m: { size?: number }) => sum + (Number.isFinite(m.size) && m.size! > 0 ? m.size! : 0),
+        0
+      )
+    } catch {
+      return 0
+    }
+  }
+
+  /**
+   * Op BOREAL (2026-12-27): before a heavy stage, wait for a hot CPU to cool
+   * (up to COOL_DOWN_MAX_WAIT_MS), and stop the benchmark if it stays near its
+   * limit. Old laptops with tired fans can shut down at full load. Machines that
+   * report no temperature go straight on.
+   */
+  private async _coolDownIfHot(stage: BenchmarkStatus): Promise<void> {
+    const readTemp = async (): Promise<number | null> => {
+      try {
+        const t = await si.cpuTemperature()
+        return typeof t.main === 'number' ? t.main : null
+      } catch {
+        return null
+      }
+    }
+
+    let temp = await readTemp()
+    if (thermalAction(temp) !== 'cool_down') return
+
+    const started = Date.now()
+    while (!cooledEnough(temp) && Date.now() - started < COOL_DOWN_MAX_WAIT_MS) {
+      this._updateStatus(stage, 'server:benchmark.progress.coolingDown', { temp: Math.round(temp ?? 0) })
+      await new Promise((resolve) => setTimeout(resolve, 5000))
+      temp = await readTemp()
+    }
+
+    if (thermalAction(temp, true) === 'stop') {
+      throw new Error(await tNode('server:benchmark.errors.tooHot', { temp: Math.round(temp ?? 0) }))
+    }
+  }
+
+  /**
+   * Op BOREAL (2026-12-27): remove sysbench containers left from an earlier run
+   * (Exited or Dead after a crash). Only one run goes at a time, so any found here
+   * belong to no live run. Best-effort.
+   */
+  private async _removeStaleSysbenchContainers(): Promise<void> {
+    try {
+      const list = await this.dockerService.docker.listContainers({
+        all: true,
+        filters: { name: [SYSBENCH_CONTAINER_NAME] },
+      })
+      for (const info of list) {
+        const name = (info.Names?.[0] ?? '').replace(/^\//, '')
+        if (!name.startsWith(`${SYSBENCH_CONTAINER_NAME}_`)) continue
+        await this.dockerService.docker
+          .getContainer(info.Id)
+          .remove({ force: true })
+          .then(() => logger.info(`[BenchmarkService] Removed leftover ${name} (${info.State})`))
+          .catch((e: any) => logger.warn(`[BenchmarkService] Could not remove leftover ${name}: ${e?.message ?? e}`))
+      }
+    } catch (error: any) {
+      logger.warn(`[BenchmarkService] Could not list leftover sysbench containers: ${error?.message ?? error}`)
+    }
+  }
+
+  /**
+   * Op BOREAL (2026-12-27): wait for a sysbench container, but not forever.
+   * On timeout the container is killed and the stage fails with a clear error.
+   */
+  private async _waitForSysbench(container: Dockerode.Container): Promise<void> {
+    let timer: NodeJS.Timeout | null = null
+    const timeout = new Promise<'timeout'>((resolve) => {
+      timer = setTimeout(() => resolve('timeout'), SYSBENCH_MAX_WAIT_MS)
+    })
+    try {
+      const outcome = await Promise.race([container.wait().then(() => 'done' as const), timeout])
+      if (outcome === 'timeout') {
+        await container.kill().catch(() => {})
+        throw new Error(`sysbench did not finish within ${SYSBENCH_MAX_WAIT_MS / 60000} minutes`)
+      }
+    } finally {
+      if (timer) clearTimeout(timer)
     }
   }
 
@@ -1664,14 +1929,17 @@ export class BenchmarkService {
         Tty: true, // Important: prevents multiplexed stdout/stderr headers
         HostConfig: {
           AutoRemove: false, // Don't auto-remove to avoid race condition with fetching logs
+          // Op BOREAL: cap memory (no swap on top); CPU is left free so scores stay comparable.
+          Memory: SYSBENCH_MEMORY_LIMIT_BYTES,
+          MemorySwap: SYSBENCH_MEMORY_LIMIT_BYTES,
         },
       })
 
       // Start container
       await container.start()
 
-      // Wait for completion
-      await container.wait()
+      // Wait for completion (Op BOREAL: with a time limit)
+      await this._waitForSysbench(container)
       
       // Get logs after container has finished
       const logs = await container.logs({
@@ -1729,6 +1997,8 @@ export class BenchmarkService {
         Tty: true, // Important: prevents multiplexed stdout/stderr headers
         HostConfig: {
           AutoRemove: false, // Don't auto-remove to avoid race condition with output capture
+          Memory: SYSBENCH_MEMORY_LIMIT_BYTES,
+          MemorySwap: SYSBENCH_MEMORY_LIMIT_BYTES,
         },
       })
 
@@ -1755,7 +2025,7 @@ export class BenchmarkService {
       })
 
       await container.start()
-      await container.wait()
+      await this._waitForSysbench(container)
 
       // Flush any trailing partial line through onLine (best-effort).
       if (buffer.length > 0) {
@@ -1844,6 +2114,7 @@ export class BenchmarkService {
   private _broadcastChain: Promise<void> = Promise.resolve()
   private _updateStatus(status: BenchmarkStatus, key: string, options?: TOptions) {
     this.currentStatus = status
+    if (activeRun && activeRun.id === this.currentBenchmarkId) activeRun.status = status
     this.telemetry?.setStage(status)
 
     const progress: BenchmarkProgress = {

@@ -69,9 +69,9 @@ fi
 
 containers=$(docker ps -a --format '{{.Names}}' | grep '^boreal_' || true)
 network=$(docker network ls --format '{{.Name}}' | grep -x 'boreal_default' || true)
-# Images BOREAL's containers use, plus every boreal/base-node tag.
+# Images BOREAL's containers use, plus every boreal/base-node and ghcr.io/opboreal/base-node tag.
 boreal_images=$( { for c in $containers; do docker inspect -f '{{.Config.Image}}' "$c"; done
-                   docker images --format '{{.Repository}}:{{.Tag}}' | grep '^boreal/base-node:' || true ; } 2>/dev/null | sort -u )
+                   docker images --format '{{.Repository}}:{{.Tag}}' | grep -E '^(boreal|ghcr\.io/opboreal)/base-node:' || true ; } 2>/dev/null | sort -u )
 nomad_compose_images=""
 if [ -f /opt/project-nomad/compose.yml ]; then
   nomad_compose_images=$(grep -E '^\s*image:' /opt/project-nomad/compose.yml | awk '{print $2}' | tr -d "\"'" || true)
@@ -105,6 +105,7 @@ echo "Images to remove:";            for i in ${remove_images:-"(none)"}; do ech
 [ -d "$BOREAL_DATA" ] && echo "Data folder to remove: $BOREAL_DATA (database, settings, notes, uploads)"
 [ "$BOREAL_STORAGE" != "$BOREAL_DATA/storage" ] && [ -d "$BOREAL_STORAGE" ] && echo "Storage folder to remove: $BOREAL_STORAGE"
 [ -f .env ] && echo "Settings file to remove: bench/.env (the next ./up.sh writes new secrets)"
+[ -n "${SUDO_USER:-}" ] && echo "Desktop icon to remove: Op BOREAL, for $SUDO_USER (the next sudo ./up.sh adds it back)"
 echo
 if [ -n "$zims$maps_dir" ]; then
   echo "Downloaded packs and maps (${content_size:-?}):"
@@ -168,6 +169,8 @@ else
   echo "Removed $BOREAL_DATA."
 fi
 rm -f .env
+# Op BOREAL (2026-12-27): the desktop icon, for the person who ran sudo.
+[ -f launcher/install-launcher.sh ] && { bash launcher/install-launcher.sh --remove || true; }
 echo
 echo "Done. NOMAD's containers now:"
 docker ps -a --filter name='^nomad_' --format '  {{.Names}}\t{{.Status}}'

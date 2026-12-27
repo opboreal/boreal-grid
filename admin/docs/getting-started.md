@@ -59,15 +59,16 @@ If this is your first time using Op BOREAL, the Easy Setup wizard will help you 
 
 **[Launch Easy Setup →](/easy-setup)**
 
-![Easy Setup Wizard — Step 1: Choose your capabilities](/docs/easy-setup-step1.webp)
+![Easy Setup wizard, step 1: choose your language and apps](/docs/easy-setup-step1.webp)
 
-The wizard walks you through four simple steps:
-1. **Capabilities** — Choose what to enable: Information Library, AI Assistant, Education Platform, Maps, Data Tools, and Notes
-2. **Maps** — Select geographic regions for offline maps
-3. **Content** — Choose curated content collections with Essential, Standard, or Comprehensive tiers
+The wizard walks you through a few short steps:
+1. **Apps** — Pick the node's language, then the core apps: Information Library, Education Platform and AI Assistant. Notes, data tools and other add-ons are in the [Supply Depot](/supply-depot) any time
+2. **Maps** — Select the regions you want offline maps for
+3. **Content** — Choose a Wikipedia package and curated collections. Most collections come in tiers, such as Essential and Standard; a higher tier includes everything in the one below it
 
-![Content tiers — Essential, Standard, and Comprehensive](/docs/easy-setup-tiers.webp)
-4. **Review** — Confirm your selections and start downloading
+![Curated collections with a tier chosen on some of them](/docs/easy-setup-tiers.webp)
+4. **AI** — Choose AI models to download (this step appears only if you picked the AI Assistant)
+5. **Review** — Confirm your selections and start downloading
 
 Depending on what you selected, downloads may take a while. You can monitor progress in the Settings area, continue using features that are already installed, or leave your node running overnight for large downloads.
 
@@ -131,6 +132,8 @@ Op BOREAL includes a built-in AI chat interface powered by Ollama. It runs entir
 
 **Tip:** Be specific in your questions. Instead of "tell me about plants," try "what vegetables grow well in shade?"
 
+**Tip:** Answers use metric units and a Canadian context unless you ask for something else. You can give the assistant your own name under **Models & Settings → Assistant Name**; the picture above shows one renamed "Betchly".
+
 **Note:** The AI Assistant must be installed first. Enable it during Easy Setup or install it from the [Supply Depot](/supply-depot).
 
 **GPU Acceleration:** With an NVIDIA GPU, AI responses are dramatically faster (10-20x improvement). Op BOREAL's install doesn't set it up: install the NVIDIA driver and the NVIDIA Container Toolkit on the host (see the note on GPU drivers above), then go to the [Supply Depot](/supply-depot) and **Force Reinstall** the AI Assistant to enable it.
@@ -164,7 +167,7 @@ The Knowledge Base lets you upload documents so the AI can reference them when a
 
 ### Maps — Offline Navigation
 
-![Offline maps viewer](/docs/maps.webp)
+![Offline maps viewer, centred on Toronto](/docs/maps.webp)
 
 View maps without internet. Download the regions you need before going offline.
 
@@ -197,7 +200,7 @@ As your needs change, you can add more content anytime:
 
 ### Wikipedia Selector
 
-![Content Explorer — browse and download Wikipedia packages and curated collections](/docs/content-explorer.webp)
+![Content Explorer: browse and download Wikipedia packages and curated collections](/docs/content-explorer.webp)
 
 Op BOREAL includes a dedicated Wikipedia content management tool for browsing and downloading Wikipedia packages.
 

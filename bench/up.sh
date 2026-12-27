@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Start the BOREAL bench Base node (Op BOREAL). Creates .env with random
-# secrets on first run, then builds and starts the stack.
+# secrets on first run, then gets the dashboard image (downloads it in a
+# release copy, builds it in a development copy) and starts the stack.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -42,10 +43,38 @@ fi
 
 mkdir -p "$BOREAL_STORAGE" "$BOREAL_DATA/mysql" "$BOREAL_DATA/redis"
 
+# Where the dashboard image comes from, first match wins:
+#   BOREAL_PREBUILT=1   an image you built yourself (./build-multiarch.sh), used as is
+#   BOREAL_BUILD=1      build it here from this copy
+#   bench/prebuilt-image (only in release copies from boreal-grid): download the
+#                       release's image for this VERSION, and build here if that fails
+#   otherwise           build it here (a development copy)
+image_repo=""
+if [ -f prebuilt-image ]; then
+  image_repo=$(grep -vE '^\s*(#|$)' prebuilt-image | head -n 1 | tr -d '[:space:]' || true)
+fi
+
 if [ "${BOREAL_PREBUILT:-0}" = 1 ]; then
-  # Image already built by ./build-prebuilt.sh
   docker compose up -d --no-build "$@"
+elif [ "${BOREAL_BUILD:-0}" != 1 ] && [ -n "$image_repo" ]; then
+  echo "Downloading the Op BOREAL $BOREAL_VERSION image ($image_repo:$BOREAL_VERSION)..."
+  if docker pull "$image_repo:$BOREAL_VERSION" && docker tag "$image_repo:$BOREAL_VERSION" boreal/base-node:bench; then
+    docker compose up -d --no-build "$@"
+  else
+    echo "Couldn't download the image, so building it here instead (this can take an hour or more on small machines)." >&2
+    docker compose up -d --build "$@"
+  fi
 else
   docker compose up -d --build "$@"
 fi
 echo "Dashboard: ${BOREAL_URL:-http://localhost:${BOREAL_PORT:-1867}}  (run ./smoke-test.sh to check it)"
+
+# Op BOREAL (2026-12-27): put an "Op BOREAL" icon in the menu and on the desktop
+# for the person who ran sudo, on machines with a desktop. The icon only starts
+# the node and opens the dashboard; it never rebuilds (that stays ./up.sh).
+# Skip with BOREAL_LAUNCHER=0 in bench/.env.
+if [ "${BOREAL_LAUNCHER:-1}" != 0 ] && [ -n "${SUDO_USER:-}" ] && [ "$SUDO_USER" != root ] \
+   && { [ -d /usr/share/xsessions ] || [ -d /usr/share/wayland-sessions ]; } \
+   && [ -f launcher/install-launcher.sh ]; then
+  bash launcher/install-launcher.sh || echo "Couldn't add the desktop icon; run ./launcher/install-launcher.sh later." >&2
+fi

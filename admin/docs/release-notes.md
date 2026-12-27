@@ -4,6 +4,43 @@
 
 Op BOREAL's own versions. How to update is in each version's notes and in the [Updates guide](/docs/updates). The full history is in [CHANGELOG.md](https://github.com/opboreal/boreal-grid/blob/main/CHANGELOG.md).
 
+### 0.4.2 (2026-12-27)
+
+Op BOREAL™ 0.4.2 is a pre-release of the BOREAL Grid Base node for testers.
+Security fixes from Project NOMAD, a safer benchmark, a desktop start icon and updated docs.
+
+Correctifs de sécurité de Project NOMAD, un banc d'essai plus sûr, une icône de démarrage et une documentation à jour.
+
+The install run sheet and the French text are drafts, and there is no dashboard login yet. USE AT YOUR OWN RISK.
+
+#### Install or update
+
+New install: follow the draft run sheet, [docs/run-sheet/INSTALL.en.md](https://github.com/opboreal/boreal-grid/blob/v0.4.2/docs/run-sheet/INSTALL.en.md).
+
+## What's new in 0.4.2 (2026-12-27)
+
+Full history: [CHANGELOG.md](https://github.com/opboreal/boreal-grid/blob/v0.4.2/CHANGELOG.md).
+
+## Before you rely on it
+
+- The hospital list comes from Statistics Canada's Open Database of Healthcare Facilities, collected in 2019 and 2020, the newest published. Some facilities will have closed or moved. In an emergency call 911, and confirm services by phone when you can.
+- Distances are in a straight line, not by road.
+- No login: anyone on your network can use the dashboard. Use a network you trust, and don't expose port 1867 to the internet.
+- First-time setup needs internet.
+- The French text, including drug and safety text, has not been reviewed by a fluent reader yet.
+- Map base files, the benchmark tool and parts of the AI assistant still download from Project NOMAD's servers.
+- Tested on one Intel laptop with Ubuntu 26.04.1 so far; no Raspberry Pi 5 or N100 install yet.
+
+#### Before you rely on it
+
+- The hospital list comes from Statistics Canada's Open Database of Healthcare Facilities, collected in 2019 and 2020, the newest published. Some facilities will have closed or moved. In an emergency call 911, and confirm services by phone when you can.
+- Distances are in a straight line, not by road.
+- No login: anyone on your network can use the dashboard. Use a network you trust, and don't expose port 1867 to the internet.
+- First-time setup needs internet.
+- The French text, including drug and safety text, has not been reviewed by a fluent reader yet.
+- Map base files, the benchmark tool and parts of the AI assistant still download from Project NOMAD's servers.
+- Tested on one Intel laptop with Ubuntu 26.04.1 so far; no Raspberry Pi 5 or N100 install yet.
+
 ### 0.4.1
 
 Op BOREAL™ 0.4.1 is a pre-release of the BOREAL Grid Base node for testers. It fixes small problems found in 0.4.0 and makes the help pages and Settings describe Op BOREAL, with credit to Project NOMAD®. The install run sheet and the French text are drafts, and there is no dashboard login yet. USE AT YOUR OWN RISK.

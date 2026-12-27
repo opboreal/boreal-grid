@@ -26,7 +26,9 @@
       "ai": "Test de l’IA en cours…",
       "aiWarmup": "Préchauffage du modèle d’IA…",
       "aiRun": "Test de l’IA en cours ({{run}}/{{total}})…",
-      "pullingSysbench": "Téléchargement de l’image sysbench…"
+      "pullingSysbench": "Téléchargement de l’image sysbench…",
+      "aiSkipped": "On continue sans le test de l’IA. {{reason}}",
+      "coolingDown": "Refroidissement du processeur ({{temp}} °C)…"
     },
     "stage": {
       "idle": "Inactif",
@@ -47,7 +49,11 @@
       "aiLocationUnknown": "Impossible de déterminer l’emplacement du service Assistant IA. Assurez-vous que l’Assistant IA est installé et en marche.",
       "ollamaUnreachable": "Ollama n’est pas en marche ou n’est pas accessible ({{code}}). Assurez-vous que l’Assistant IA est installé et en marche.",
       "modelDownloadFailed": "Le modèle n’existe pas et son téléchargement a échoué : {{error}}",
-      "aiFailed": "Échec du test de l’IA : {{error}}"
+      "aiFailed": "Échec du test de l’IA : {{error}}",
+      "aiNotEnoughRam": "Cet appareil a {{have}} Go de mémoire, et le test de l’IA demande au moins {{need}} Go.",
+      "aiNotEnoughFreeRam": "Seulement {{have}} Go de mémoire sont libres, et le test de l’IA demande environ {{need}} Go. Fermez les autres programmes et applications, puis réessayez.",
+      "tooHot": "Le processeur est encore à {{temp}} °C, alors le test de performance s’est arrêté pour protéger l’appareil. Laissez-le refroidir et vérifiez que son ventilateur est dégagé, puis réessayez.",
+      "memoryPressure": "La mémoire est devenue insuffisante pendant le test de l’IA, alors il s’est arrêté et a déchargé le modèle pour que l’appareil continue de répondre. Fermez les autres programmes et applications, puis réessayez."
     },
     "submit": {
       "noResult": "Aucun résultat de test de performance à soumettre",
@@ -112,6 +118,7 @@
       "timeWindow": "Les heures de la plage doivent être au format 24 heures HH:MM (p. ex. « 20:00 »).",
       "cooloff": "Le délai d’attente doit être un nombre entier d’heures entre 0 et 8760.",
       "testUrlString": "L’URL de test doit être une chaîne de caractères.",
+      "remoteOllamaUrl": "L’adresse du serveur d’IA distant ne peut pas être définie ici. Définissez-la dans les paramètres des modèles d’IA (POST /api/ollama/configure-remote).",
       "testUrlScheme": "L’URL de test doit utiliser http ou https.",
       "testUrlInvalid": "L’URL de test doit être une URL valide (p. ex. « https://example.com »).",
       "logsUrlString": "L’URL des journaux de service doit être une chaîne de caractères.",
@@ -524,6 +531,7 @@
     "dockerSocket": "Le montage du socket Docker (« {{path}} ») n’est pas permis : il donne le contrôle complet de l’hôte.",
     "systemDirectory": "Le montage du répertoire système « {{path}} » n’est pas permis.",
     "installTree": "Le montage de « {{path}} » exposerait les fichiers d’Op BOREAL et n’est pas permis.",
+    "symlinkEscape": "Le volume « {{path}} » sort du dossier de stockage par un lien symbolique et n’est pas permis.",
     "outsideStorageRoot": "Le volume « {{path}} » est hors de la racine de stockage gérée ({{root}}). Assurez-vous de faire confiance à cette image avant de lui donner accès à ce chemin.",
     "invalidImage": "« {{image}} » n’est pas une référence d’image valide.",
     "untrustedRegistry": "L’image provient de « {{registry}} », qui ne fait pas partie des registres de confiance d’Op BOREAL. N’installez que des images auxquelles vous faites confiance.",

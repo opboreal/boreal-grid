@@ -54,7 +54,8 @@ type MapLocationParams = {
 }
 
 const SAVED_MAP_VIEW_KEY = 'nomad:map-view'
-const DEFAULT_MAP_VIEW = { longitude: -101, latitude: 40, zoom: 3.5 }
+// Op BOREAL: open on Toronto and southern Ontario (NOMAD opened on the central US)
+const DEFAULT_MAP_VIEW = { longitude: -79.3832, latitude: 43.6532, zoom: 6 }
 
 type SavedMapView = { longitude: number; latitude: number; zoom: number }
 
@@ -108,7 +109,7 @@ const getMapLocationParams = (): MapLocationParams | null => {
 }
 
 // Restore the last map position/zoom from localStorage so a refresh of /maps doesn't snap back
-// to the default US-wide view. Bounds-checked so a corrupt or out-of-range value falls through
+// to the default view (Toronto). Bounds-checked so a corrupt or out-of-range value falls through
 // to the default instead of throwing.
 const getSavedMapView = (): SavedMapView | null => {
   try {

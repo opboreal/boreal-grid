@@ -290,11 +290,23 @@ sudo docker network ls | grep -E 'boreal|nomad'     # project-nomad_default and 
 
 | To | Run (in `~/boreal-grid/bench`) |
 | --- | --- |
+| Start it and open the dashboard | Click the **Op BOREAL** icon (applications menu or desktop). It asks for your password if Docker needs it. Right-click it for **Stop Op BOREAL** |
 | Check it | `sudo ./smoke-test.sh` |
 | Stop it (data stays) | `sudo ./down.sh` |
 | Start it again | `sudo BOREAL_PREBUILT=1 ./up.sh`, then reinstall apps from the dashboard (see Known issues) |
 | See logs | http://localhost:19999, or `sudo docker logs --tail 100 boreal_admin` |
 | Update to a new version | Section E with "keep packs", then `git pull --ff-only`, then B3 to B5 |
+
+`sudo ./up.sh` adds the **Op BOREAL** icon for you on a machine with a desktop. To add it by hand:
+`./launcher/install-launcher.sh`; to take it away: `./launcher/install-launcher.sh --remove`. The icon
+never rebuilds or updates anything; it starts stopped containers and opens http://localhost:1867.
+If GNOME shows the desktop icon as a plain file, right-click it once and choose **Allow Launching**.
+
+The benchmark (Settings > Benchmark) skips its AI test when the machine can't hold the AI model in
+memory (it needs about 8 GB free, on a machine with at least 9 GB), stops the AI test and unloads the
+model if memory starts to run short while it runs, and waits for a hot processor to cool between tests.
+On a laptop, stop Project NOMAD's AI model, or Project NOMAD itself, and close the browser tabs you
+don't need before a benchmark.
 
 Updating keeps downloaded packs and maps but not settings, notes or installed apps, because
 versions before 1.0 need a fresh install (see Known issues).

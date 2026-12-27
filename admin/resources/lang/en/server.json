@@ -26,7 +26,9 @@
       "ai": "Running AI benchmark…",
       "aiWarmup": "Warming up AI model…",
       "aiRun": "Running AI benchmark ({{run}}/{{total}})…",
-      "pullingSysbench": "Pulling sysbench image…"
+      "pullingSysbench": "Pulling sysbench image…",
+      "aiSkipped": "Going on without the AI test. {{reason}}",
+      "coolingDown": "Letting the processor cool down ({{temp}} °C)…"
     },
     "stage": {
       "idle": "Idle",
@@ -47,7 +49,11 @@
       "aiLocationUnknown": "AI Assistant service location could not be determined. Ensure AI Assistant is installed and running.",
       "ollamaUnreachable": "Ollama is not running or not accessible ({{code}}). Ensure AI Assistant is installed and running.",
       "modelDownloadFailed": "Model does not exist and failed to download: {{error}}",
-      "aiFailed": "AI benchmark failed: {{error}}"
+      "aiFailed": "AI benchmark failed: {{error}}",
+      "aiNotEnoughRam": "This machine has {{have}} GB of memory, and the AI test needs at least {{need}} GB.",
+      "aiNotEnoughFreeRam": "Only {{have}} GB of memory is free, and the AI test needs about {{need}} GB. Close other programs and apps, then try again.",
+      "tooHot": "The processor is still at {{temp}} °C, so the benchmark stopped to protect the machine. Let it cool and check that its fan is clear, then try again.",
+      "memoryPressure": "Memory ran short during the AI test, so it stopped and unloaded the model to keep this machine responsive. Close other programs and apps, then try again."
     },
     "submit": {
       "noResult": "No benchmark result found to submit",
@@ -112,6 +118,7 @@
       "timeWindow": "Time window values must be in 24-hour HH:MM format (e.g. \"20:00\").",
       "cooloff": "Cool-off must be a whole number of hours between 0 and 8760.",
       "testUrlString": "Test URL must be a string.",
+      "remoteOllamaUrl": "The remote AI server address can't be set here. Set it on the AI models settings page (POST /api/ollama/configure-remote).",
       "testUrlScheme": "Test URL must use http or https.",
       "testUrlInvalid": "Test URL must be a valid URL (e.g. \"https://example.com\").",
       "logsUrlString": "Service logs URL must be a string.",
@@ -509,6 +516,7 @@
     "dockerSocket": "Mounting the Docker socket (\"{{path}}\") is not allowed — it grants full host control.",
     "systemDirectory": "Mounting system directory \"{{path}}\" is not allowed.",
     "installTree": "Mounting \"{{path}}\" would expose Op BOREAL's own files and is not allowed.",
+    "symlinkEscape": "Volume \"{{path}}\" leads outside the storage folder through a symbolic link and is not allowed.",
     "outsideStorageRoot": "Volume \"{{path}}\" is outside the managed storage root ({{root}}). Make sure you trust this image with access to that path.",
     "invalidImage": "\"{{image}}\" is not a valid image reference.",
     "untrustedRegistry": "Image is from \"{{registry}}\", which is outside Op BOREAL's trusted registries. Only install images you trust.",

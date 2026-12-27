@@ -139,6 +139,8 @@ export type RunBenchmarkResponse = {
   job_id: string
   benchmark_id: string
   message: string
+  /** Op BOREAL: set when the run was refused (409, e.g. one is already running). */
+  error?: string
 }
 
 export type BenchmarkResultsResponse = {

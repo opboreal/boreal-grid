@@ -8,7 +8,11 @@ import {
 import axios from 'axios'
 import * as cheerio from 'cheerio'
 import { XMLParser } from 'fast-xml-parser'
-import { isRawListRemoteZimFilesResponse, isRawRemoteZimFileEntry } from '../../util/zim.js'
+import {
+  isRawListRemoteZimFilesResponse,
+  isRawRemoteZimFileEntry,
+  zimUrlFromOpdsHref,
+} from '../../util/zim.js'
 import {
   findReplacedWikipediaFiles,
   isWikipediaSelectorFile,
@@ -43,7 +47,8 @@ import { RagService } from './rag_service.js'
 import { OllamaService } from './ollama_service.js'
 import type { CategoryWithStatus } from '../../types/collections.js'
 import CustomLibrarySource from '#models/custom_library_source'
-import { assertNotPrivateUrl } from '#validators/common'
+import { assertNotPrivateUrl, ssrfSafeRequestOptions } from '#validators/common'
+import { filenameFromUrl, resolveInside } from '../utils/remote_filename.js'
 import { resolveZimDownload } from '../utils/zim_download_resolution.js'
 import { getHostedContentHeaders } from '../utils/hosted_content_auth.js'
 import { KIWIX_CATALOG_BASE_URL } from '../../constants/kiwix.js'
@@ -173,9 +178,8 @@ export class ZimService {
         )
         if (!downloadLink) continue
 
-        // downloadLink['href'] ends with .meta4; strip that to get the actual .zim URL.
-        const download_url = downloadLink['href'].substring(0, downloadLink['href'].length - 6)
-        const file_name = download_url.split('/').pop() || `${entry.title}.zim`
+        const download_url = zimUrlFromOpdsHref(downloadLink['href'])
+        const file_name = filenameFromUrl(download_url) || `${entry.title}.zim`
         if (existingKeys.has(file_name)) continue
         if (seenIds.has(entry.id)) continue
         seenIds.add(entry.id)
@@ -269,8 +273,10 @@ export class ZimService {
   }
 
   async downloadRemote(url: string, metadata?: { title?: string; summary?: string; author?: string; size_bytes?: number }): Promise<{ filename: string; jobId?: string }> {
-    const parsed = new URL(url)
-    if (!parsed.pathname.endsWith('.zim')) {
+    // Name the file from the decoded pathname only (never ?query/#fragment), and
+    // re-check the extension on that name.
+    const filename = filenameFromUrl(url, '.zim')
+    if (!filename) {
       throw new Error(`Invalid ZIM file URL: ${url}. URL must end with .zim`)
     }
 
@@ -279,13 +285,7 @@ export class ZimService {
       throw new Error('A download for this URL is already in progress')
     }
 
-    // Extract the filename from the URL
-    const filename = url.split('/').pop()
-    if (!filename) {
-      throw new Error('Could not determine filename from URL')
-    }
-
-    const filepath = join(process.cwd(), ZIM_STORAGE_PATH, filename)
+    const filepath = resolveInside(join(process.cwd(), ZIM_STORAGE_PATH), filename)
 
     // Parse resource metadata for the download job
     const parsedFilename = CollectionManifestService.parseZimFilename(filename)
@@ -416,11 +416,11 @@ export class ZimService {
         continue
       }
 
-      const filename = resolved.url.split('/').pop()
+      const filename = filenameFromUrl(resolved.url, '.zim')
       if (!filename) continue
 
       downloadFilenames.push(filename)
-      const filepath = join(process.cwd(), ZIM_STORAGE_PATH, filename)
+      const filepath = resolveInside(join(process.cwd(), ZIM_STORAGE_PATH), filename)
 
       await RunDownloadJob.dispatch({
         url: resolved.url,
@@ -471,7 +471,7 @@ export class ZimService {
     const selection = await this.getWikipediaSelection()
     const selectionStem = selection?.filename ? zimFilenameStem(selection.filename) : null
     const isSelectorWikipedia = (url: string) => {
-      const name = url.split('/').pop() ?? ''
+      const name = filenameFromUrl(url) ?? ''
       return (
         isWikipediaSelectorFile(name, wikipediaOptionUrls) ||
         (!!selectionStem && zimFilenameStem(name) === selectionStem)
@@ -549,7 +549,7 @@ export class ZimService {
       // Skip the selector's Wikipedia files (managed separately)
       if (isSelectorWikipedia(url)) continue
 
-      const filename = url.split('/').pop()
+      const filename = filenameFromUrl(url)
       if (!filename) continue
 
       const parsed = CollectionManifestService.parseZimFilename(filename)
@@ -689,7 +689,7 @@ export class ZimService {
       if (manifest) {
         const spec = manifest.spec_data as { options: Array<{ id: string; url: string | null }> }
         const matchedOption = spec.options.find(
-          (opt) => opt.url && opt.url.split('/').pop() === filename
+          (opt) => opt.url && filenameFromUrl(opt.url) === filename
         )
         if (matchedOption && matchedOption.url) {
           const existing = await WikipediaSelection.query().first()
@@ -950,12 +950,12 @@ export class ZimService {
     }
 
     // Extract filename from URL
-    const filename = selectedOption.url.split('/').pop()
+    const filename = filenameFromUrl(selectedOption.url, '.zim')
     if (!filename) {
       throw new Error('Could not determine filename from URL')
     }
 
-    const filepath = join(process.cwd(), ZIM_STORAGE_PATH, filename)
+    const filepath = resolveInside(join(process.cwd(), ZIM_STORAGE_PATH), filename)
 
     // Update or create selection record to show downloading status
     let selection: WikipediaSelection
@@ -1009,7 +1009,7 @@ export class ZimService {
   }
 
   async onWikipediaDownloadComplete(url: string, success: boolean): Promise<void> {
-    const filename = url.split('/').pop() || ''
+    const filename = filenameFromUrl(url) || ''
     const selection = await this.getWikipediaSelection()
 
     // Determine which Wikipedia option this file belongs to: same variant stem, so a newer
@@ -1128,6 +1128,10 @@ export class ZimService {
     const res = await axios.get(normalizedUrl, {
       responseType: 'text',
       timeout: 15000,
+      // Resolved addresses and every redirect hop are re-checked; a listing page
+      // has no business being larger than a few MB.
+      ...ssrfSafeRequestOptions,
+      maxContentLength: 5 * 1024 * 1024,
       headers: {
         'Accept': 'text/html',
       },

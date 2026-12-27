@@ -34,5 +34,5 @@ export const SETTINGS_KEYS: KVStoreKey[] = [
     'contentAutoUpdate.maxBytesPerWindow',
     'content.allowedDownloadSites',
     'benchmark.rerunBannerDismissed',
-    'apps.homebox.apiKeyPepper'
+    // 'apps.homebox.apiKeyPepper' is a secret: never expose it through the settings endpoint.
 ];

@@ -1,3 +1,4 @@
+// Modified by Op BOREAL (2026-12-27): passes the benchmark queue to the stall options
 import { BaseCommand, flags } from '@adonisjs/core/ace'
 import type { CommandOptions } from '@adonisjs/core/types/ace'
 import { Worker } from 'bullmq'
@@ -229,6 +230,7 @@ export default class QueueWork extends BaseCommand {
       download: RunDownloadJob.queue,
       drugDownload: DownloadDrugDataJob.queue,
       drugIngest: IngestDrugDataJob.queue,
+      benchmark: RunBenchmarkJob.queue,
     })
   }
 

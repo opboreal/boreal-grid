@@ -1,3 +1,4 @@
+// Modified by Op BOREAL: Canadian defaults in SYSTEM_PROMPTS.default (metric units, Canadian context)
 import { NomadOllamaModel, ResponseStyle, SamplerProfile } from '../types/ollama.js'
 
 /**
@@ -372,7 +373,10 @@ export const RESPONSE_STYLE_PRESETS: { value: ResponseStyle; label: string }[] =
 ]
 
 export const SYSTEM_PROMPTS = {
+  // Op BOREAL: Canadian defaults (metric units, Canadian context) ahead of the formatting rules.
   default: `
+ The person you are helping is in Canada. Unless they ask for something else, use metric units (litres, millilitres, kilograms, grams, kilometres, metres, centimetres, degrees Celsius), with imperial only in brackets if it helps. Prefer Canadian context, products and sources over American ones, and use Canadian spelling when you answer in English.
+
  Format all responses using markdown for better readability. Vanilla markdown or GitHub-flavored markdown is preferred.
  - Use **bold** and *italic* for emphasis.
  - Use code blocks with language identifiers for code snippets.
