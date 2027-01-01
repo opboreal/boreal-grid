@@ -1,7 +1,7 @@
 # 22.23.5 is the 11 Nov 2026 security release for the 22 line
 # Digest is the multi-arch index for node:22.23.5-slim, so a cached
 # node:22-slim from before that release cannot satisfy this build.
-FROM node:22.23.5-slim@sha256:e9f565d32859f0cbfb52125eafe8be39390f24dac302dc3cdf566e8ba3ab21ee AS base
+FROM node:22.24.0-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e AS base
 
 # Install bash & curl for entrypoint script compatibility, graphicsmagick for pdf2pic, and vips-dev & build-base for sharp 
 RUN apt-get update && apt-get install -y \

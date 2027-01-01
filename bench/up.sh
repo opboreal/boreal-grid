@@ -5,6 +5,11 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
+# Docker, the Compose v2 plugin and the Docker service, before anything is written.
+# shellcheck source-path=SCRIPTDIR
+. ./docker-check.sh
+boreal_docker_check || exit 1
+
 if [ ! -f .env ]; then
   rand() { head -c 32 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c "$1"; }
   {

@@ -1,6 +1,7 @@
-// Modified by Op BOREAL: BOREAL name and logo (see inertia/lib/brand.ts); strings moved to language files (ADR 0006).
+// Modified by Op BOREAL: BOREAL name and logo (see inertia/lib/brand.ts); strings moved to language files (ADR 0006); Beacon/Relay tile when one runs beside the node (ADR 0002).
 import {
   IconBolt,
+  IconBroadcast,
   IconBox,
   IconHelp,
   IconMapRoute,
@@ -125,6 +126,8 @@ export default function Home(props: {
   // installing (curated Medicine tier). Gates the two medical-reference tiles
   // below so they only appear once the data exists.
   drugReferenceInstalled: boolean
+  // Op BOREAL Beacon or Relay beside this node (app/boreal/mesh_probe.ts); null when none answers.
+  mesh: { mode: 'beacon' | 'relay'; port: number } | null
 }) {
   const { t } = useTranslation('home')
   const items: DashboardItem[] = []
@@ -226,6 +229,23 @@ export default function Home(props: {
   // same drug_labels table, so they gate together off one server-computed flag.
   if (props.drugReferenceInstalled) {
     items.push(localize(DRUG_REFERENCE_ITEM))
+  }
+
+  // Op BOREAL Beacon or Relay (ADR 0002): a standalone product that shows here
+  // when it runs beside this node. Opens on its own port on the same host.
+  if (props.mesh) {
+    items.push(
+      localize({
+        label: `tiles.${props.mesh.mode}.label`,
+        to: getServiceLink(String(props.mesh.port)),
+        target: '_blank',
+        description: `tiles.${props.mesh.mode}.description`,
+        icon: <IconBroadcast size={48} />,
+        installed: true,
+        displayOrder: 6,
+        poweredBy: null,
+      })
+    )
   }
 
   // Add system items

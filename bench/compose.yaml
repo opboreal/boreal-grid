@@ -75,6 +75,9 @@ services:
       - BOREAL_BENCHMARK_URL=${BOREAL_BENCHMARK_URL:-https://benchmarks.opboreal.ca}
       # Hidden: also offer NOMAD's community leaderboard (off until agreed with NOMAD).
       - BOREAL_NOMAD_LEADERBOARD=${BOREAL_NOMAD_LEADERBOARD:-false}
+      # Op BOREAL Beacon/Relay on this machine (services/mesh, ADR 0002): the home
+      # page shows its tile when it answers here. Empty turns the check off.
+      - BOREAL_MESH_URL=${BOREAL_MESH_URL-http://host.docker.internal:1869}
     depends_on:
       mysql:
         condition: service_healthy

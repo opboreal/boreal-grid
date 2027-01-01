@@ -114,3 +114,14 @@ export const BOREAL_BENCHMARK_PAGE_URL = envString(
   'BOREAL_BENCHMARK_PAGE_URL',
   'https://opboreal.ca/benchmarks/'
 )
+
+/**
+ * Op BOREAL Beacon or Relay on this machine (services/mesh, ADR 0002). The
+ * dashboard asks it for /api/info and shows a tile when it answers. The
+ * default reaches a Beacon started with services/mesh/up.sh on the same host;
+ * empty turns the check off. (app/boreal/mesh_probe.ts)
+ */
+export const BOREAL_MESH_URL = envString('BOREAL_MESH_URL', 'http://host.docker.internal:1869').replace(
+  /\/+$/,
+  ''
+)

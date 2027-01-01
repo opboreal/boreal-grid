@@ -28,7 +28,15 @@
     "serviceDescription": "Access the {{name}} application",
     "linkTileDescription": "Opens in a new tab",
     "poweredBy": "Powered by {{name}}",
-    "startHere": "Start here!"
+    "startHere": "Start here!",
+    "beacon": {
+      "label": "Beacon",
+      "description": "Family mesh inbox, check-ins and radios"
+    },
+    "relay": {
+      "label": "Relay",
+      "description": "Neighbourhood mesh hub: inbox, check-ins and radios"
+    }
   },
   "linkTiles": {
     "marker": "A shortcut you added. Op BOREAL does not manage this.",

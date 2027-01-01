@@ -1,5 +1,7 @@
 import { SystemService } from '#services/system_service'
 import { DrugReferenceService } from '#services/drug_reference_service'
+import { BOREAL_MESH_URL } from '../boreal/config.js'
+import { probeMesh } from '../boreal/mesh_probe.js'
 import logger from '@adonisjs/core/services/logger'
 import { inject } from '@adonisjs/core'
 import type { HttpContext } from '@adonisjs/core/http'
@@ -27,6 +29,8 @@ export default class HomeController {
             // so the tile appears the moment the user opts in and persists through
             // the long install, rather than popping in only at the very end.
             drugReferenceInstalled: await this.computeDrugReferenceInstalled(),
+            // Op BOREAL Beacon or Relay beside this node (ADR 0002): a tile when it answers.
+            mesh: await probeMesh(BOREAL_MESH_URL),
         })
     }
 

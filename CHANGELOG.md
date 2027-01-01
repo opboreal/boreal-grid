@@ -8,6 +8,18 @@ this was forked from).
 Numbering: `0.MINOR.PATCH` until the first field release. A new MINOR for each set of changes that is
 tested on the bench (or that needs a fresh install); a new PATCH for fixes on top of it.
 
+## 0.4.3
+
+### How to update
+On the node: `git pull --ff-only`, then `sudo ./up.sh` from `bench/`. It downloads the 0.4.3 image. No database migration.
+
+### Fixes
+- `up.sh` and `down.sh` check for Docker, Docker Compose v2 and a running Docker service before they write `.env` or start anything, with the package to install for the Linux in use. A machine without Compose v2 used to stop with "unknown shorthand flag: 'd' in -d". The run sheet's Docker step says the same.
+
+### Security
+- Dashboard image on Node.js 22.24.0.
+- 49 dashboard library updates (minor and patch). Left out: the Qdrant client 1.21 (it drops a call the AI search uses), Markdoc 0.7 and Chonkie 0.0.12. npm audit: 47 findings down to 34.
+
 ## 0.4.2 (2026-12-27)
 
 ### How to update

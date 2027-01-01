@@ -13,7 +13,8 @@ compose file runs on either.
 
 - Docker Engine with the compose plugin, on any 64-bit Linux (Ubuntu, Debian,
   Mint, Raspberry Pi OS, Fedora, Arch...; distributions other than Ubuntu,
-  Debian and Raspberry Pi OS are community supported)
+  Debian and Raspberry Pi OS are community supported). `docker compose version` must print a version.
+  `up.sh` and `down.sh` check this first (`docker-check.sh`) and say which package to install if it's missing.
 - About 10 GB free disk to start (more as you add content)
 - Internet the first time (to download or build the image and pull MySQL, Redis and nginx).
   After that the node runs offline, apart from content you choose to download.

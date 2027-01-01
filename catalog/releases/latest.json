@@ -1,9 +1,9 @@
 {
-	"version": "0.4.2",
-	"released": null,
-	"notes_url": "https://github.com/opboreal/boreal-grid/releases/tag/v0.4.2",
-	"summary": {
-		"en": "Security fixes from Project NOMAD, a safer benchmark, a desktop start icon and updated docs.",
-		"fr": "Correctifs de sécurité de Project NOMAD, un banc d'essai plus sûr, une icône de démarrage et une documentation à jour."
-	}
+  "version": "0.4.3",
+  "released": null,
+  "notes_url": "https://github.com/opboreal/boreal-grid/releases/tag/v0.4.3",
+  "summary": {
+    "en": "Checks for Docker and Docker Compose before installing, a Node.js security update, and dashboard library updates.",
+    "fr": "Vérifie Docker et Docker Compose avant l'installation, une mise à jour de sécurité de Node.js et des bibliothèques du tableau de bord à jour."
+  }
 }

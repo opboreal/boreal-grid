@@ -94,7 +94,10 @@ sudo docker compose version           # prints "Docker Compose version v2..."
 ```
 
 **If it fails:** `sudo systemctl status docker` shows why Docker isn't running. A "permission denied"
-error means `sudo` was left off.
+error means `sudo` was left off. If `docker compose version` says "unknown" (or `./up.sh` later stops with
+"unknown shorthand flag: 'd'"), Docker is there without its Compose v2 plugin. On Ubuntu, Mint and Debian
+with the system's Docker: `sudo apt install docker-compose-v2`; with Docker's own repository:
+`sudo apt install docker-compose-plugin`. `up.sh` checks this before it starts and prints the same advice.
 
 ### A3. Check the machine is ready
 
