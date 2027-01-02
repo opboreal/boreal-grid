@@ -8,7 +8,28 @@ this was forked from).
 Numbering: `0.MINOR.PATCH` until the first field release. A new MINOR for each set of changes that is
 tested on the bench (or that needs a fresh install); a new PATCH for fixes on top of it.
 
-## 0.4.3
+## 0.5.0
+
+### How to update
+A one-time fresh install with the new one-command installer (`docs/install/QUICK-INSTALL.en.md`). On a node running 0.4.x: `sudo ./uninstall.sh --keep-content` from `bench/`, then the two install commands. Packs and maps stay; settings, notes and installed apps don't carry over. From 0.5.0 on, new versions install from Settings > Check for Updates.
+
+### New
+- One-command install: `bench/install-opboreal.sh` checks the machine (64-bit Linux, Docker, Compose, disk space), downloads the release from GitHub, checks every file against the signed release list, downloads the containers by fingerprint and starts Op BOREAL. A cut-off download picks up where it stopped. Messages in English and French. Installs to `/opt/opboreal`, one folder per version.
+- Updates from Settings: on nodes installed with the new installer, Settings > Check for Updates installs the next version behind a six-digit update PIN (five wrong tries lock it for ten minutes). It backs up the dashboard's database first, starts the new version, and goes back by itself if the new version doesn't come up healthy. **Go back to** returns to the previous version.
+- Meshtastic Web also served over HTTPS (port 18451, with a certificate the node makes itself), so Bluetooth and USB radios work in Chrome and Edge. Plain HTTP stays on 18450. Installed it on an earlier version? Uninstall and install it again from the Supply Depot.
+
+### Security
+- Signed releases: each release carries a list of every file and container image with its SHA-256 fingerprint, signed with the Op BOREAL release key (Ed25519, minisign format). The installer and the updater check the signature and every file before anything is installed. Nodes carry only the public key.
+- Containers are pulled by fingerprint, not by name, so a changed image on a registry can't slip into an install.
+
+### Docs
+- New one-command install guides in English and French (`docs/install/`).
+- How signed releases work (`docs/boreal/SIGNED-RELEASES.md`).
+- The Updates help page describes updating from Settings.
+- Supply Depot help: Meshtastic Web's two addresses and when to use each.
+
+
+## 0.4.3 (2027-01-01)
 
 ### How to update
 On the node: `git pull --ff-only`, then `sudo ./up.sh` from `bench/`. It downloads the 0.4.3 image. No database migration.

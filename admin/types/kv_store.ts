@@ -25,6 +25,8 @@ export const KV_STORE_SCHEMA = {
   // Op BOREAL: last result of the update check against Op BOREAL's release file,
   // as JSON (app/boreal/release_check.ts BorealReleaseState).
   'system.borealRelease':       'string',
+  // Op BOREAL (ADR 0008): a next release key, vouched for by a stamped manifest.
+  'boreal.release.nextKey':     'string',
   'autoUpdate.enabled':         'boolean',
   'autoUpdate.windowStart':     'string',
   'autoUpdate.windowEnd':       'string',

@@ -22,6 +22,8 @@ export const VAULTWARDEN_STORAGE_PATH = '/storage/vaultwarden'
 // served over HTTPS — required for its Web Bluetooth/Serial connections. See
 // _runPreinstallActions__MeshCoreWeb.
 export const MESHCORE_WEB_STORAGE_PATH = '/storage/meshcore-web'
+// Op BOREAL: HTTPS certificate and config for Meshtastic Web (Bluetooth and USB need HTTPS).
+export const MESHTASTIC_WEB_STORAGE_PATH = '/storage/meshtastic-web'
 
 export async function listDirectoryContents(path: string): Promise<FileEntry[]> {
   const entries = await readdir(path, { withFileTypes: true })

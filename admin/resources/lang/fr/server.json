@@ -401,6 +401,10 @@
         "ready": "Le certificat HTTPS et la configuration de MeshCore Web sont prêts.",
         "failed": "Échec de la préparation de MeshCore Web : {{error}}"
       },
+      "meshtastic": {
+        "ready": "Le certificat HTTPS et la configuration de Meshtastic Web sont prêts.",
+        "failed": "Échec de la préparation de Meshtastic Web : {{error}}"
+      },
       "jellyfin": {
         "ready": "Dossiers multimédias préparés : {{folders}}.",
         "failed": "Échec de la préparation des dossiers multimédias de Jellyfin : {{error}}"
@@ -471,6 +475,20 @@
     "started": "Mise à jour du système lancée. Le conteneur d’administration redémarrera pendant l’opération.",
     "requestFailed": "Impossible de demander la mise à jour du système. Consultez les journaux du serveur pour plus de détails.",
     "couldNotCheck": "Impossible de joindre les informations de mise à jour d’Op BOREAL. C’est normal quand le nœud est hors ligne."
+  },
+  "borealUpdate": {
+    "started": "Mise à jour lancée. Le tableau de bord redémarre pendant la mise à jour; cette page se reconnecte d'elle-même.",
+    "notManaged": "Ce nœud n'a pas été installé avec le programme d'installation d'Op BOREAL; il se met à jour à la main (voir Comment mettre à jour).",
+    "pin": {
+      "wrong": "Ce NIP n'est pas le bon.",
+      "locked": "Trop de NIP erronés. Réessayez dans 10 minutes.",
+      "unset": "Ce nœud n'a pas encore de NIP de mise à jour. Lancez ./up.sh une fois pour en créer un."
+    },
+    "busy": "Une mise à jour est déjà en cours.",
+    "notNewer": "Il n'y a pas de version plus récente à installer.",
+    "nothingToRollBack": "Il n'y a pas de version précédente où revenir.",
+    "manifest": "Le manifeste scellé de la version installée ne se vérifie pas; rien n'a été changé.",
+    "failed": "La mise à jour n'a pas pu démarrer."
   },
   "drugJobs": {
     "storageUnavailable": "Disque de stockage non disponible : impossible d’écrire dans {{path}} ({{error}})",

@@ -3,3 +3,8 @@
 # the container exits immediately. Checkouts on Windows would otherwise convert
 # them, which only shows up when building an image locally rather than in CI.
 *.sh text eol=lf
+
+# ADR 0008: release manifests and stamps are signed byte for byte; never convert their line endings.
+catalog/releases/*/manifest.json -text
+*.minisig -text
+*.pub -text

@@ -143,6 +143,9 @@ export default class SettingsController {
         checkFailed: updateInfo.checkFailed ?? false,
         releaseNotesUrl: updateInfo.releaseNotesUrl ?? null,
         releaseSummary: updateInfo.releaseSummary ?? null,
+        // Op BOREAL (ADR 0008): install and roll back from here on installer-managed nodes.
+        managed: updateInfo.managed ?? false,
+        rollbackTo: updateInfo.rollbackTo ?? null,
       },
     })
   }

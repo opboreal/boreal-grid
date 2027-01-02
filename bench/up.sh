@@ -23,6 +23,11 @@ if [ ! -f .env ]; then
   echo "Wrote bench/.env (keep it out of git)."
 fi
 
+# ADR 0008: a PIN for installing and rolling back updates from Settings, made once.
+if ! grep -q '^BOREAL_UPDATE_PIN=' .env; then
+  echo "BOREAL_UPDATE_PIN=$(od -An -N4 -tu4 /dev/urandom | tr -d ' ' | tail -c 7 | sed 's/^/000000/' | tail -c 7)" >> .env
+fi
+
 set -a; . ./.env; set +a
 
 # The version shown in the dashboard footer comes from the VERSION file at the repo root.
@@ -60,10 +65,15 @@ if [ -f prebuilt-image ]; then
 fi
 
 if [ "${BOREAL_PREBUILT:-0}" = 1 ]; then
+  # Images built by hand (build-prebuilt.sh, older builds) may carry the old :bench tag.
+  if ! docker image inspect "boreal/base-node:$BOREAL_VERSION" >/dev/null 2>&1 \
+     && docker image inspect boreal/base-node:bench >/dev/null 2>&1; then
+    docker tag boreal/base-node:bench "boreal/base-node:$BOREAL_VERSION"
+  fi
   docker compose up -d --no-build "$@"
 elif [ "${BOREAL_BUILD:-0}" != 1 ] && [ -n "$image_repo" ]; then
   echo "Downloading the Op BOREAL $BOREAL_VERSION image ($image_repo:$BOREAL_VERSION)..."
-  if docker pull "$image_repo:$BOREAL_VERSION" && docker tag "$image_repo:$BOREAL_VERSION" boreal/base-node:bench; then
+  if docker pull "$image_repo:$BOREAL_VERSION" && docker tag "$image_repo:$BOREAL_VERSION" "boreal/base-node:$BOREAL_VERSION"; then
     docker compose up -d --no-build "$@"
   else
     echo "Couldn't download the image, so building it here instead (this can take an hour or more on small machines)." >&2

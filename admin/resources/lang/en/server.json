@@ -388,6 +388,10 @@
         "ready": "MeshCore Web HTTPS certificate and config are ready.",
         "failed": "Failed to prepare MeshCore Web: {{error}}"
       },
+      "meshtastic": {
+        "ready": "Meshtastic Web HTTPS certificate and config are ready.",
+        "failed": "Failed to prepare Meshtastic Web: {{error}}"
+      },
       "jellyfin": {
         "ready": "Prepared media folders: {{folders}}.",
         "failed": "Failed to prepare the Jellyfin media folders: {{error}}"
@@ -458,6 +462,20 @@
     "started": "System update initiated. The admin container will restart during the process.",
     "requestFailed": "Failed to request system update. Check server logs for details.",
     "couldNotCheck": "Couldn't reach Op BOREAL's update information. This is normal when the node is offline."
+  },
+  "borealUpdate": {
+    "started": "Update started. The dashboard restarts during the update; this page reconnects by itself.",
+    "notManaged": "This node wasn't installed with the Op BOREAL installer, so it is updated by hand (see How to update).",
+    "pin": {
+      "wrong": "That PIN is not right.",
+      "locked": "Too many wrong PINs. Try again in 10 minutes.",
+      "unset": "This node has no update PIN yet. Run ./up.sh once to make one."
+    },
+    "busy": "An update is already running.",
+    "notNewer": "There is no newer version to install.",
+    "nothingToRollBack": "There is no earlier version to go back to.",
+    "manifest": "The installed version's stamped manifest doesn't check out, so nothing was changed.",
+    "failed": "The update couldn't start."
   },
   "drugJobs": {
     "storageUnavailable": "Storage drive not available: cannot write to {{path}} ({{error}})",

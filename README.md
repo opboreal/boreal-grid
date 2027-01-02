@@ -13,12 +13,23 @@ Our mission is to keep knowledge accessible and communities connected without re
 - **BOREAL Relay** — decentralised communications integrations.
 
 ## Status
-Early testing. Version 0.4.3 is a **pre-release** for testers: a Base node with offline reference packs, maps, notes and other tools, served from a small computer on your own network, in English and French. The install run sheet and the French text are drafts. There is no login yet, so run it only on a network you trust.
+Early testing. Version 0.5.0 is a **pre-release** for testers: a Base node with offline reference packs, maps, notes and other tools, served from a small computer on your own network, in English and French. The install run sheet and the French text are drafts. There is no login yet, so run it only on a network you trust.
 
 Op BOREAL is a downstream distribution of [Project NOMAD®](https://github.com/Crosstalk-Solutions/project-nomad) (Apache 2.0). What Op BOREAL changed is listed in [docs/boreal/CHANGES-FROM-NOMAD.md](docs/boreal/CHANGES-FROM-NOMAD.md). Op BOREAL is not affiliated with or endorsed by Crosstalk Solutions.
 
 ## Install
 Follow the draft run sheet: [docs/run-sheet/INSTALL.en.md](docs/run-sheet/INSTALL.en.md). It needs a 64-bit Linux machine with Docker; supported kits are a Raspberry Pi 5 8 GB with NVMe or an Intel N100-class mini PC. Every install is still a test run, so please record what happened in the run sheet's dry-run record or in an issue.
+
+## Release key
+
+From 0.5.0, each release is stamped with the Op BOREAL release key (minisign, Ed25519). The installer and the updater check the stamp before they use anything. The public key, ID `23F2E7A0A7DA2A0C`:
+
+```
+untrusted comment: minisign public key 23F2E7A0A7DA2A0C
+RWQMKtqnoOfyI2OLm6AB0AMx4lCjZmgKe+jTOb/di3vnZNkpnw9XftnU
+```
+
+It also ships as `bench/opboreal-release.pub`. How to check a release yourself: `docs/boreal/SIGNED-RELEASES.md`.
 
 ## Principles
 Offline-first, Canadian-first, open-source, modular, privacy-preserving, affordable, interoperable, and designed for English and French accessibility.

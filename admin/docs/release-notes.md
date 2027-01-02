@@ -4,6 +4,36 @@
 
 Op BOREAL's own versions. How to update is in each version's notes and in the [Updates guide](/docs/updates). The full history is in [CHANGELOG.md](https://github.com/opboreal/boreal-grid/blob/main/CHANGELOG.md).
 
+### 0.5.0
+
+Op BOREAL™ 0.5.0 is a pre-release of the BOREAL Grid Base node for testers. It installs with two commands from GitHub, checks every file against the signed Op BOREAL release list, and from now on updates itself from Settings, going back by itself if an update doesn't start. The French text is a draft, and there is no dashboard login yet. USE AT YOUR OWN RISK.
+
+#### Install or update
+
+New install: two commands, in [docs/install/QUICK-INSTALL.en.md](https://github.com/opboreal/boreal-grid/blob/v0.5.0/docs/install/QUICK-INSTALL.en.md) (en français : [QUICK-INSTALL.fr-CA.md](https://github.com/opboreal/boreal-grid/blob/v0.5.0/docs/install/QUICK-INSTALL.fr-CA.md)). You need a 64-bit Linux computer with Docker Engine and its Compose plugin.
+
+From 0.4.3 or earlier: a one-time fresh install, so the node can update itself from now on. In your copy, `cd bench && sudo ./uninstall.sh --keep-content`, then run the two install commands. Your packs and maps stay. Settings, notes and installed apps don't carry over, so reinstall apps from the Supply Depot afterwards. Later versions install from **Settings > Check for Updates**.
+
+#### What's new in 0.5.0
+
+- **One-command install:** two commands download Op BOREAL from GitHub, check it and start it. If the connection drops, run the same command again and it picks up where it stopped. Messages in English and French.
+- **Signed releases:** every file and container in a release is listed with its fingerprint, and the list is signed with the Op BOREAL release key. The installer and the updater refuse a download that doesn't match, before anything is installed.
+- **Updates from Settings:** on a node installed with the new installer, **Settings > Check for Updates** installs the next version when you type your update PIN. The node backs up the dashboard's database first and goes back by itself if the new version doesn't start. **Go back to** returns to the previous version. Downloaded content, notes and Beacon messages are not touched.
+- **Meshtastic Web over HTTPS:** Bluetooth and USB radios now work in Chrome and Edge. Plain HTTP stays on port 18450 for radios on your Wi-Fi. Installed it on an earlier version? Uninstall it and install it again from the Supply Depot.
+
+Full history: [CHANGELOG.md](https://github.com/opboreal/boreal-grid/blob/v0.5.0/CHANGELOG.md).
+
+#### Before you rely on it
+
+- The hospital list comes from Statistics Canada's Open Database of Healthcare Facilities, collected in 2019 and 2020, the newest published. Some facilities will have closed or moved. In an emergency call 911, and confirm services by phone when you can.
+- Distances are in a straight line, not by road.
+- No login: anyone on your network can use the dashboard. Use a network you trust, and don't expose port 1867 to the internet.
+- First-time setup needs internet.
+- Keep the update PIN the installer shows. It stops others on your network from installing or rolling back an update. It is also in `/opt/opboreal/config/bench.env`.
+- The French text, including drug and safety text, has not been reviewed by a fluent reader yet.
+- Map base files, the benchmark tool and parts of the AI assistant still download from Project NOMAD's servers.
+- Tested on one Intel laptop with Ubuntu 26.04.1 so far; no Raspberry Pi 5 or N100 install yet.
+
 ### 0.4.3
 
 Op BOREAL™ 0.4.3 is a pre-release of the BOREAL Grid Base node for testers. It checks for Docker and Docker Compose before it installs anything, and updates Node.js and the dashboard's libraries. The install run sheet and the French text are drafts, and there is no dashboard login yet. USE AT YOUR OWN RISK.

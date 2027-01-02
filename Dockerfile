@@ -115,6 +115,9 @@ COPY install/calibre-empty-library/metadata.db /app/assets/calibre/metadata.db
 # (see DockerService._runPreinstallActions__KiwixServe)
 COPY install/wikipedia_en_100_mini_2026-01.zim /app/assets/seed/wikipedia_en_100_mini_2026-01.zim
 
+# Op BOREAL (ADR 0008): the release public key this image trusts for updates.
+COPY bench/opboreal-release.pub /app/opboreal-release.pub
+
 # Copy entrypoint script and ensure it's executable
 COPY install/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh

@@ -235,13 +235,18 @@ A browser-based control panel for [Meshtastic](https://meshtastic.org) devices. 
 
 **First time you open it:** It opens straight in, no login. Click **New Connection** and you'll see three ways to connect to your radio:
 
-- **HTTP** - connect to a radio that's already joined to your Wi-Fi, by typing its IP address. **This is the method to use on Op BOREAL** (see below).
+- **HTTP** - connect to a radio that's already joined to your Wi-Fi, by typing its IP address.
 - **Bluetooth** - pair with a nearby radio over Bluetooth.
 - **Serial** - connect to a radio plugged into a USB port.
 
-**The Op BOREAL catch (Bluetooth and Serial need HTTPS):** Browsers only allow a website to use Bluetooth or USB when the page is loaded over a secure (HTTPS) connection. Op BOREAL serves Meshtastic Web over plain HTTP, so on Op BOREAL the **Bluetooth and Serial options won't connect**, your browser blocks them. The one that works is **HTTP**: put your Meshtastic radio on the same Wi-Fi network (Meshtastic radios can join Wi-Fi), then connect to it here by its IP address. If you specifically need to pair over USB or Bluetooth, do that from the official Meshtastic phone app or the Meshtastic website instead.
+**Two addresses on Op BOREAL:** Browsers only let a page use Bluetooth or USB when it is loaded over a secure (HTTPS) connection, and an HTTPS page can't reach a radio's own plain-HTTP address. So Op BOREAL serves Meshtastic Web both ways:
 
-**Your data:** There's nothing to set up or store on your node for this app. Your radio's settings live on the radio itself, and this app's preferences live in your browser. There's no folder on your node to manage.
+- **Open** (HTTPS, port 18451) for **Bluetooth** and **Serial** (USB). The first time, your browser warns that the certificate isn't trusted, because your node made it itself. That's expected on your own network: choose to continue. Bluetooth and Serial need a Chromium-based browser (Chrome, Edge); Firefox and Safari don't offer them.
+- **http://your-node:18450** (plain HTTP) for **HTTP**: a radio on the same Wi-Fi, by its IP address.
+
+Installed Meshtastic Web on an earlier Op BOREAL version? It keeps the plain-HTTP address only. Uninstall and install it again to get the HTTPS one (your radio's settings live on the radio, so nothing is lost).
+
+**Your data:** Your radio's settings live on the radio itself, and this app's preferences live in your browser. The node keeps only the HTTPS certificate for this app, in its `meshtastic-web` storage folder.
 
 **Works offline:** Fully offline, which is the entire point of Meshtastic. The app is served from your node, and talking to your radios happens over your local network or radio, never the internet. The only online bits are the links in the footer (Vercel, legal), which don't matter for using your mesh.
 

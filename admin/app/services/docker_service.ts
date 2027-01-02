@@ -16,6 +16,7 @@ import {
   CALIBRE_EMPTY_LIBRARY_ASSET_PATH,
   VAULTWARDEN_STORAGE_PATH,
   MESHCORE_WEB_STORAGE_PATH,
+  MESHTASTIC_WEB_STORAGE_PATH,
   MEDIA_STORAGE_PATH,
   JELLYFIN_MEDIA_SUBFOLDERS,
   getFileStatsIfExists,
@@ -787,6 +788,15 @@ export class DockerService {
         )
       }
 
+      if (service.service_name === SERVICE_NAMES.MESHTASTIC_WEB) {
+        await this._runPreinstallActions__MeshtasticWeb()
+        this._broadcast(
+          service.service_name,
+          'preinstall-complete',
+          'server:docker.progress.preinstallDone', { app: 'Meshtastic Web' }
+        )
+      }
+
       if (service.service_name === SERVICE_NAMES.MESHCORE_WEB) {
         await this._runPreinstallActions__MeshCoreWeb()
         this._broadcast(
@@ -1352,6 +1362,64 @@ export class DockerService {
         SERVICE_NAMES.MESHCORE_WEB,
         'preinstall-error',
         'server:docker.progress.meshcore.failed', { error: error.message }
+      )
+      throw new Error(`Pre-install action failed: ${error.message}`)
+    }
+  }
+
+  /**
+   * Op BOREAL (2027-01-01): Meshtastic Web over HTTPS as well as HTTP. Browsers allow Web
+   * Bluetooth and Web Serial only on a secure page, so over plain HTTP only a radio on the
+   * same Wi-Fi can be reached. We add a second nginx server (conf.d, loaded after the image's
+   * own) that listens on 8443 with a self-signed cert and proxies to the image's server on
+   * 8080 inside the same container. It relies only on the image being nginx with conf.d
+   * included, not on where the image keeps its files. The image's nginx does not run as root,
+   * so the key is made readable to it (0644): it is a self-signed key that only protects the
+   * link between a browser and this node, in the node's own storage folder.
+   */
+  private async _runPreinstallActions__MeshtasticWeb(): Promise<void> {
+    const appDir = join(process.cwd(), MESHTASTIC_WEB_STORAGE_PATH)
+    const certDir = join(appDir, 'certs')
+    const confPath = join(appDir, 'boreal-https.conf')
+
+    this._broadcast(
+      SERVICE_NAMES.MESHTASTIC_WEB,
+      'preinstall',
+      'server:docker.progress.preinstallRunning', { app: 'Meshtastic Web' }
+    )
+
+    try {
+      const { keyPath } = await this._ensureSelfSignedCert(certDir, 'Op BOREAL Meshtastic Web')
+      await chmod(keyPath, 0o644)
+      await chmod(certDir, 0o755)
+
+      const conf =
+        [
+          '# Op BOREAL: HTTPS for Meshtastic Web (Bluetooth and USB need a secure page).',
+          'server {',
+          '    listen 8443 ssl;',
+          '    server_name _;',
+          '    ssl_certificate     /boreal-certs/cert.pem;',
+          '    ssl_certificate_key /boreal-certs/key.pem;',
+          '    location / {',
+          '        proxy_pass http://127.0.0.1:8080;',
+          '        proxy_set_header Host $host;',
+          '    }',
+          '}',
+        ].join('\n') + '\n'
+      await writeFile(confPath, conf)
+      await chmod(confPath, 0o644)
+
+      this._broadcast(
+        SERVICE_NAMES.MESHTASTIC_WEB,
+        'preinstall',
+        'server:docker.progress.meshtastic.ready'
+      )
+    } catch (error: any) {
+      this._broadcast(
+        SERVICE_NAMES.MESHTASTIC_WEB,
+        'preinstall-error',
+        'server:docker.progress.meshtastic.failed', { error: error.message }
       )
       throw new Error(`Pre-install action failed: ${error.message}`)
     }

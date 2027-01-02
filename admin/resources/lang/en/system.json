@@ -165,7 +165,13 @@
       "lastChecked": "Last checked {{when}}",
       "readNotes": "Read the release notes",
       "howHeading": "How Op BOREAL is updated",
-      "howText": "This node only checks whether a newer version exists. It never downloads or installs anything by itself. During testing, you update a node by hand on the node itself, following the steps in the release notes."
+      "howText": "This node only checks whether a newer version exists. It never downloads or installs anything by itself. During testing, you update a node by hand on the node itself, following the steps in the release notes.",
+      "pinLabel": "Update PIN",
+      "install": "Install {{version}}",
+      "howTextManaged": "Install checks that the new version is genuine (its Op BOREAL stamp and every file), backs up the dashboard's database, starts the new version and keeps the old one. If the new version doesn't start cleanly, the node goes back by itself. Downloaded content, notes and Beacon messages are never touched. The PIN was shown at the end of the install and is in /opt/opboreal/config/bench.env.",
+      "rollbackText": "The previous version, {{version}}, is kept. Going back restores the dashboard's database from just before the update, so dashboard settings changed since then are lost. Downloaded content, notes and Beacon messages are kept.",
+      "rollback": "Go back to {{version}}",
+      "rollbackConfirm": "Go back to Op BOREAL {{version}}? Dashboard settings changed since the update will be lost."
     }
   },
   "autoUpdate": {

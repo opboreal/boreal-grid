@@ -713,6 +713,10 @@ router
       summary: 'Request a system update',
       tags: ['system'],
     })
+    documented(router.post('/update/rollback', [SystemController, 'rollbackSystemUpdate']), {
+      summary: 'Op BOREAL: go back to the version before the last update (needs the update PIN)',
+      tags: ['system'],
+    })
     documented(router.get('/update/status', [SystemController, 'getSystemUpdateStatus']), {
       summary: 'Get system update status',
       tags: ['system'],

@@ -1024,11 +1024,20 @@ class API {
     })()
   }
 
-  async startSystemUpdate() {
+  // Op BOREAL (ADR 0008): the update PIN guards install and roll back on installer-managed nodes.
+  async startSystemUpdate(pin?: string) {
     return catchInternal(async () => {
       const response = await this.client.post<{ success: boolean; message: string }>(
-        '/system/update'
+        '/system/update',
+        pin !== undefined ? { pin } : undefined
       )
+      return response.data
+    })()
+  }
+
+  async rollbackSystemUpdate(pin: string) {
+    return catchInternal(async () => {
+      const response = await this.client.post<{ success: boolean; message: string }>('/system/update/rollback', { pin })
       return response.data
     })()
   }

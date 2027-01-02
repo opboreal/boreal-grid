@@ -31,6 +31,9 @@ type Props = {
   checkFailed?: boolean
   releaseNotesUrl?: string | null
   releaseSummary?: { en: string | null; fr: string | null } | null
+  // Op BOREAL (ADR 0008): installed with the Op BOREAL installer; version Roll back returns to.
+  managed?: boolean
+  rollbackTo?: string | null
 }
 
 // Translation keys (system namespace) for each update stage.
@@ -65,6 +68,8 @@ export default function SystemUpdatePage(props: { system: Props }) {
   const [email, setEmail] = useState('')
   const [versionInfo, setVersionInfo] = useState<Omit<Props, 'earlyAccess'>>(props.system)
   const [showConnectionLostNotice, setShowConnectionLostNotice] = useState(false)
+  const [pin, setPin] = useState('')
+  const managed = borealMode && props.system.managed === true
   // Tracks whether this update session has progressed past 'idle'/'starting'.
   // The sidecar sits on 'complete' for ~5s before resetting to 'idle' (see
   // install/sidecar-updater/update-watcher.sh), and the SPA can miss that
@@ -137,10 +142,25 @@ export default function SystemUpdatePage(props: { system: Props }) {
       setError(null)
       seenAdvancedStageRef.current = false
       setIsUpdating(true)
-      const response = await api.startSystemUpdate()
+      const response = await api.startSystemUpdate(managed ? pin : undefined)
       if (!response || !response.success) {
         throw new Error(t('update.errors.startFailed'))
       }
+    } catch (err: any) {
+      setIsUpdating(false)
+      setError(err.response?.data?.error || err.message || t('update.errors.startFailed'))
+    }
+  }
+
+  // Op BOREAL (ADR 0008): back to the version before the last update.
+  const handleRollback = async () => {
+    if (!window.confirm(t('update.boreal.rollbackConfirm', { version: props.system.rollbackTo }))) return
+    try {
+      setError(null)
+      seenAdvancedStageRef.current = false
+      setIsUpdating(true)
+      const response = await api.rollbackSystemUpdate(pin)
+      if (!response || !response.success) throw new Error(t('update.errors.startFailed'))
     } catch (err: any) {
       setIsUpdating(false)
       setError(err.response?.data?.error || err.message || t('update.errors.startFailed'))
@@ -407,14 +427,38 @@ export default function SystemUpdatePage(props: { system: Props }) {
               {!isUpdating && (
                 <div className="flex justify-center gap-4">
                   {borealMode ? (
-                    versionInfo.updateAvailable &&
-                    versionInfo.releaseNotesUrl && (
-                      <a href={versionInfo.releaseNotesUrl} target="_blank" rel="noopener noreferrer">
-                        <StyledButton variant="primary" size="lg" icon="IconExternalLink">
-                          {t('update.boreal.readNotes')}
-                        </StyledButton>
-                      </a>
-                    )
+                    <>
+                      {managed && versionInfo.updateAvailable && (
+                        <div className="flex items-end gap-2">
+                          <Input
+                            name="update-pin"
+                            label={t('update.boreal.pinLabel')}
+                            type="password"
+                            inputMode="numeric"
+                            autoComplete="off"
+                            value={pin}
+                            onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))}
+                            className="w-32"
+                          />
+                          <StyledButton
+                            variant="primary"
+                            size="lg"
+                            icon="IconDownload"
+                            onClick={handleStartUpdate}
+                            disabled={pin.length < 4}
+                          >
+                            {t('update.boreal.install', { version: versionInfo.latestVersion })}
+                          </StyledButton>
+                        </div>
+                      )}
+                      {versionInfo.updateAvailable && versionInfo.releaseNotesUrl && (
+                        <a href={versionInfo.releaseNotesUrl} target="_blank" rel="noopener noreferrer">
+                          <StyledButton variant={managed ? 'ghost' : 'primary'} size="lg" icon="IconExternalLink">
+                            {t('update.boreal.readNotes')}
+                          </StyledButton>
+                        </a>
+                      )}
+                    </>
                   ) : (
                   <StyledButton
                     variant="primary"
@@ -441,7 +485,29 @@ export default function SystemUpdatePage(props: { system: Props }) {
             {borealMode && (
               <div className="border-t bg-surface-primary p-6 text-left">
                 <h3 className="text-lg font-semibold text-desert-green mb-2">{t('update.boreal.howHeading')}</h3>
-                <p className="text-sm text-desert-stone-dark">{t('update.boreal.howText')}</p>
+                <p className="text-sm text-desert-stone-dark">
+                  {managed ? t('update.boreal.howTextManaged') : t('update.boreal.howText')}
+                </p>
+                {managed && props.system.rollbackTo && !isUpdating && (
+                  <div className="mt-4 flex flex-wrap items-end gap-2">
+                    <p className="text-sm text-desert-stone-dark w-full">
+                      {t('update.boreal.rollbackText', { version: props.system.rollbackTo })}
+                    </p>
+                    <Input
+                      name="rollback-pin"
+                      label={t('update.boreal.pinLabel')}
+                      type="password"
+                      inputMode="numeric"
+                      autoComplete="off"
+                      value={pin}
+                      onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))}
+                      className="w-32"
+                    />
+                    <StyledButton variant="ghost" icon="IconArrowBackUp" onClick={handleRollback} disabled={pin.length < 4}>
+                      {t('update.boreal.rollback', { version: props.system.rollbackTo })}
+                    </StyledButton>
+                  </div>
+                )}
               </div>
             )}
             {!borealMode && (

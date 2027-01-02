@@ -401,11 +401,23 @@ export default class ServiceSeeder extends BaseSeeder {
         HostConfig: {
           RestartPolicy: { Name: 'unless-stopped' },
           // meshtastic/web serves on 8080 inside the container, not 80.
-          PortBindings: { '8080/tcp': [{ HostPort: '18450' }] },
+          // Op BOREAL (2027-01-01): also HTTPS on 8443, because browsers allow Web Bluetooth
+          // and Web Serial only on a secure page. _runPreinstallActions__MeshtasticWeb writes a
+          // self-signed cert and an extra nginx server that proxies 8443 to the image's own
+          // 8080 server, so nothing depends on where the image keeps its files. Plain HTTP
+          // stays on 18450: an https page can't reach a radio's own http:// address.
+          PortBindings: {
+            '8080/tcp': [{ HostPort: '18450' }],
+            '8443/tcp': [{ HostPort: '18451' }],
+          },
+          Binds: [
+            `${ServiceSeeder.NOMAD_STORAGE_ABS_PATH}/meshtastic-web/boreal-https.conf:/etc/nginx/conf.d/zz-boreal-https.conf:ro`,
+            `${ServiceSeeder.NOMAD_STORAGE_ABS_PATH}/meshtastic-web/certs:/boreal-certs:ro`,
+          ],
         },
-        ExposedPorts: { '8080/tcp': {} },
+        ExposedPorts: { '8080/tcp': {}, '8443/tcp': {} },
       }),
-      ui_location: '18450',
+      ui_location: 'https:18451',
       installed: false,
       installation_status: 'idle',
       is_dependency_service: false,

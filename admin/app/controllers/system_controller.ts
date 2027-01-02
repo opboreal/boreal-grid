@@ -43,6 +43,8 @@ import logger from '@adonisjs/core/services/logger'
 import Service from '#models/service'
 import { DEFAULT_LINK_TILE_COLOR } from '../../constants/link_tile_colors.js'
 import { tr } from '../boreal/i18n.js'
+import { BOREAL_UPSTREAM_UPDATES } from '../boreal/config.js'
+import { borealUpdater } from '../boreal/updater.js'
 import { BOREAL_CONTAINER_PREFIX } from '../boreal/names.js'
 
 /** Op BOREAL: translate custom-app guard messages into the request's language (English fallback). */
@@ -118,7 +120,13 @@ export default class SystemController {
     }
 
     async requestSystemUpdate(ctx: HttpContext) {
-        const { response } = ctx
+        const { response, request } = ctx
+        // Op BOREAL (ADR 0008): installer-managed nodes update from the stamped manifest.
+        if (!BOREAL_UPSTREAM_UPDATES) {
+            const latest = await this.systemService.checkLatestVersion(false)
+            const r = await borealUpdater().start(latest.latestVersion, request.input('pin'))
+            return this.borealUpdateAnswer(ctx, r)
+        }
         if (!this.systemUpdateService.isSidecarAvailable()) {
             response.status(503).send({
                 success: false,
@@ -143,8 +151,29 @@ export default class SystemController {
         }
     }
 
+    /** Op BOREAL (ADR 0008): go back to the version before the last update. */
+    async rollbackSystemUpdate(ctx: HttpContext) {
+        const r = await borealUpdater().rollback(ctx.request.input('pin'))
+        return this.borealUpdateAnswer(ctx, r)
+    }
+
+    private async borealUpdateAnswer(ctx: HttpContext, r: { ok: boolean; code?: string }) {
+        if (r.ok) {
+            return ctx.response.send({ success: true, message: await tr(ctx, 'server:borealUpdate.started') })
+        }
+        const statusCode = r.code?.startsWith('pin.') ? 403 : r.code === 'busy' ? 409 : 400
+        return ctx.response.status(statusCode).send({
+            success: false,
+            code: r.code,
+            error: await tr(ctx, `server:borealUpdate.${r.code ?? 'failed'}`),
+        })
+    }
+
     async getSystemUpdateStatus(ctx: HttpContext) {
         const { response } = ctx
+        if (!BOREAL_UPSTREAM_UPDATES && borealUpdater().isManaged()) {
+            return response.send(borealUpdater().status())
+        }
         const status = this.systemUpdateService.getUpdateStatus();
 
         if (!status) {
@@ -158,6 +187,9 @@ export default class SystemController {
     }
 
     async getSystemUpdateLogs({ response }: HttpContext) {
+        if (!BOREAL_UPSTREAM_UPDATES && borealUpdater().isManaged()) {
+            return response.send({ logs: borealUpdater().logs() })
+        }
         const logs = this.systemUpdateService.getUpdateLogs();
         response.send({ logs });
     }

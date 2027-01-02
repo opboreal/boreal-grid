@@ -1,9 +1,9 @@
 {
-  "version": "0.4.3",
+  "version": "0.5.0",
   "released": null,
-  "notes_url": "https://github.com/opboreal/boreal-grid/releases/tag/v0.4.3",
+  "notes_url": "https://github.com/opboreal/boreal-grid/releases/tag/v0.5.0",
   "summary": {
-    "en": "Checks for Docker and Docker Compose before installing, a Node.js security update, and dashboard library updates.",
-    "fr": "Vérifie Docker et Docker Compose avant l'installation, une mise à jour de sécurité de Node.js et des bibliothèques du tableau de bord à jour."
+    "en": "A one-command install, signed releases, and updates with automatic rollback from Settings. Meshtastic Web now works with Bluetooth and USB radios.",
+    "fr": "Installation en une commande, versions signées et mises à jour avec retour automatique depuis les Paramètres. Meshtastic Web fonctionne maintenant avec les radios Bluetooth et USB."
   }
 }

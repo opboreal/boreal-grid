@@ -1,6 +1,7 @@
 // Modified by Op BOREAL (ADR 0006): strings moved to language files
 import Service from '#models/service'
 import { BOREAL_RELEASES_URL, BOREAL_UPSTREAM_UPDATES } from '../boreal/config.js'
+import { borealUpdater } from '../boreal/updater.js'
 import {
   fetchLatestRelease,
   isUpdateAvailable,
@@ -736,6 +737,9 @@ export class SystemService {
       checkFailed,
       releaseNotesUrl: state.latest?.notesUrl ?? null,
       releaseSummary: state.latest?.summary ?? null,
+      // ADR 0008: installed with the Op BOREAL installer, so Settings can install and roll back.
+      managed: borealUpdater().isManaged(),
+      rollbackTo: borealUpdater().rollbackTarget(),
     }
   }
 

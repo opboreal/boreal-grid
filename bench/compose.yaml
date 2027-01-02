@@ -23,7 +23,11 @@ x-logging: &default-logging
 
 services:
   admin:
-    image: boreal/base-node:bench
+    # Tagged by version (ADR 0008), so the updater can keep the previous version's
+    # image for rollback. Never pulled by this name: a release install tags it from
+    # the stamped digest, a development copy builds it.
+    image: boreal/base-node:${BOREAL_VERSION:-bench}
+    pull_policy: never
     build:
       context: ..
       dockerfile: Dockerfile
@@ -39,6 +43,9 @@ services:
     volumes:
       - ${BOREAL_STORAGE:-/opt/boreal-bench/storage}:/app/storage
       - /var/run/docker.sock:/var/run/docker.sock
+      # ADR 0008: the installer's folder (releases, current, config, state), at the
+      # same path as on the host so the updater can hand it to Docker as is.
+      - ${BOREAL_HOME:-/opt/opboreal}:${BOREAL_HOME:-/opt/opboreal}
     environment:
       - NODE_ENV=production
       - NOMAD_STORAGE_PATH=${BOREAL_STORAGE:-/opt/boreal-bench/storage}
@@ -78,6 +85,10 @@ services:
       # Op BOREAL Beacon/Relay on this machine (services/mesh, ADR 0002): the home
       # page shows its tile when it answers here. Empty turns the check off.
       - BOREAL_MESH_URL=${BOREAL_MESH_URL-http://host.docker.internal:1869}
+      # ADR 0008: install and roll back updates from Settings. The PIN guards those
+      # buttons while the dashboard has no login (up.sh writes one into bench/.env).
+      - BOREAL_HOME=${BOREAL_HOME:-/opt/opboreal}
+      - BOREAL_UPDATE_PIN=${BOREAL_UPDATE_PIN:-}
     depends_on:
       mysql:
         condition: service_healthy

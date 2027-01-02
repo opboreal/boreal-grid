@@ -166,7 +166,13 @@
       "lastChecked": "Dernière vérification : {{when}}",
       "readNotes": "Lire les notes de version",
       "howHeading": "Comment Op BOREAL est mis à jour",
-      "howText": "Ce nœud vérifie seulement s’il existe une version plus récente. Il ne télécharge et n’installe jamais rien de lui-même. Pendant la phase d’essai, on met un nœud à jour à la main, sur le nœud lui-même, en suivant les étapes des notes de version."
+      "howText": "Ce nœud vérifie seulement s’il existe une version plus récente. Il ne télécharge et n’installe jamais rien de lui-même. Pendant la phase d’essai, on met un nœud à jour à la main, sur le nœud lui-même, en suivant les étapes des notes de version.",
+      "pinLabel": "NIP de mise à jour",
+      "install": "Installer {{version}}",
+      "howTextManaged": "L’installation vérifie que la nouvelle version est authentique (son sceau Op BOREAL et chaque fichier), sauvegarde la base de données du tableau de bord, démarre la nouvelle version et garde l’ancienne. Si la nouvelle version ne démarre pas correctement, le nœud revient en arrière de lui-même. Le contenu téléchargé, les notes et les messages de Beacon ne sont jamais touchés. Le NIP a été affiché à la fin de l’installation et se trouve dans /opt/opboreal/config/bench.env.",
+      "rollbackText": "La version précédente, {{version}}, est conservée. Revenir en arrière restaure la base de données du tableau de bord telle qu’elle était juste avant la mise à jour : les réglages modifiés depuis sont perdus. Le contenu téléchargé, les notes et les messages de Beacon sont conservés.",
+      "rollback": "Revenir à {{version}}",
+      "rollbackConfirm": "Revenir à Op BOREAL {{version}}? Les réglages du tableau de bord modifiés depuis la mise à jour seront perdus."
     }
   },
   "autoUpdate": {

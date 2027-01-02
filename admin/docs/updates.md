@@ -16,19 +16,22 @@ There are three separate things that can be updated, and you control each one in
 
 ## Updating Op BOREAL itself
 
-**Op BOREAL never downloads or installs a new version by itself.** **[Settings → Check for Updates](/settings/update)** only checks whether a newer version exists, using Op BOREAL's release file on content.opboreal.ca. When one does, the page links to its release notes. When the node is offline, the page says it couldn't check and shows the result of the last good check.
+**Op BOREAL never installs a new version by itself.** **[Settings → Check for Updates](/settings/update)** checks whether a newer version exists, using Op BOREAL's release file on content.opboreal.ca. When one does, the page links to its release notes. When the node is offline, the page says it couldn't check and shows the result of the last good check.
 
-During testing (versions before 1.0), you update a node by hand on the node itself, and **each version's release notes say how**. Usually it's a pull of the new version and a restart, in a terminal on the node:
+### Nodes installed with the one-command installer (0.5.0 and later)
 
-```bash
-cd ~/boreal-grid
-git switch main && git pull --ff-only
-cd bench
-sudo ./up.sh
-sudo ./smoke-test.sh
-```
+On the Check for Updates page, type the **update PIN** the installer showed you (it is also in `/opt/opboreal/config/bench.env`) and press **Install**. The node then:
 
-Some versions need a fresh install instead: uninstall with `sudo ./uninstall.sh` (answer Y to keep your downloaded packs and maps), pull the new version, then start it with `sudo ./up.sh`. Settings, notes and installed apps don't carry over a fresh install, so reinstall apps from the Supply Depot afterwards. The [install run sheet](https://github.com/opboreal/boreal-grid/blob/main/docs/run-sheet/INSTALL.en.md) has each step with what to expect.
+1. Downloads the new version's list of files and checks its Op BOREAL signature. A download that isn't genuine stops here.
+2. Downloads the new files and containers and checks each one against that list.
+3. Backs up the dashboard's database, starts the new version and keeps the old one.
+4. If the new version doesn't start cleanly, restores the backup and goes back to the old version by itself.
+
+**Go back to** on the same page returns to the previous version. Downloaded content, notes and Beacon messages are never touched. Five wrong PINs lock updates for ten minutes.
+
+### Nodes installed before 0.5.0
+
+Nodes set up with `git clone` and `./up.sh` can't update from Settings. Move them to the one-command installer once: in a terminal on the node, run `cd ~/boreal-grid/bench && sudo ./uninstall.sh --keep-content`, then the two commands in the [install guide](https://github.com/opboreal/boreal-grid/blob/main/docs/install/QUICK-INSTALL.en.md). Your downloaded packs and maps stay. Settings, notes and installed apps don't carry over, so reinstall apps from the Supply Depot afterwards. After that, updates come from Settings.
 
 Project NOMAD®'s own updater, early access channel and automatic core updates are switched off in Op BOREAL, because they would replace Op BOREAL with Project NOMAD.
 

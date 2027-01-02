@@ -113,6 +113,9 @@ export type CheckLatestVersionResult = {
   checkFailed?: boolean
   releaseNotesUrl?: string | null
   releaseSummary?: { en: string | null; fr: string | null } | null
+  // Op BOREAL (ADR 0008): installer-managed node, and the version Roll back returns to.
+  managed?: boolean
+  rollbackTo?: string | null
 }
 
 export type AutoUpdateEligibleTarget = {
